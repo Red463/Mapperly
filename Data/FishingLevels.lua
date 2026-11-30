@@ -18,4 +18,5 @@ maps[1444].maximum=326;maps[1444].recommendedMaximum=425
 maps[1444].waters='Jademir Lake: minimum 326; recommended 425.'
 maps[1447].maximum=326;maps[1447].recommendedMaximum=425
 maps[1447].waters="Hetaera's Clutch, Bay of Storms and Scalebeard's Cave: minimum 326; recommended 425."
+maps[2548]={observed=true}
 A.FishingLevelsData={maps=maps,checked='2026-11-24',source='WCLBox Forever fishing reference'}

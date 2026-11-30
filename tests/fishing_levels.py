@@ -7,8 +7,13 @@ l.execute('''
 assert(type(A.FishingRange)=='function','Fishing reference data and formatter are missing')
 local count=0
 for id,row in pairs(A.FishingLevelsData.maps)do
- count=count+1;assert(type(id)=='number' and row.minimum>=1 and row.recommended>=row.minimum)
- assert((row.maximum or row.minimum)>=row.minimum and (row.recommendedMaximum or row.recommended)>=row.recommended)
+ assert(type(id)=='number')
+ if row.minimum then
+  count=count+1;assert(row.minimum>=1 and row.recommended>=row.minimum)
+  assert((row.maximum or row.minimum)>=row.minimum and (row.recommendedMaximum or row.recommended)>=row.recommended)
+ else
+  assert(row.observed and not row.recommended,'Observation-only waters must not imply a skill value')
+ end
 end
 assert(count==43,'Keep the published coverage explicit')
 local oldInfo=C_Map.GetMapInfo;local oldID=A.map.GetMapID
@@ -37,6 +42,13 @@ assert(GameTooltip:GetText()=='Fishing skill')
 local tip=table.concat(lines,' ')
 assert(tip:find('51',1,true) and tip:find('150',1,true) and tip:find('lure',1,true))
 for _,word in ipairs({'WCLBox','checked','published','Published','server','2026-'})do assert(not tip:find(word,1,true),'Tooltip should omit source/date and server-reference wording')end
+A.map.GetMapID=function()return 2548 end;A.UpdateNavigation()
+assert(f:IsShown() and f.text:GetText()=='Fishing: skill requirements unconfirmed')
+local minimum,recommended=A.FishingRange(2548)
+assert(minimum==nil and recommended==nil,'Riverglades observations must not invent skill thresholds')
+lines={};f:GetScript('OnEnter')(f)
+assert(table.concat(lines,' '):find('Players have caught fish here',1,true))
+A.map.GetMapID=function()return 1431 end;A.UpdateNavigation()
 A.Theme.Set('original');assert(f.point[1]=='TOPLEFT' and f.point[2]==A.map.ScrollContainer,'Charcoal fishing row must sit below header')
 A.Theme.Set('gatherly');assert(f.point[1]=='TOP' and f:IsShown())
 A.map.GetMapID=function()return 999999 end;A.UpdateNavigation();assert(not f:IsShown(),'Clear stale zone fishing data')

@@ -8,7 +8,8 @@ function A.FishingRange(map)
     return row.minimum,row.recommended,row.maximum or row.minimum,row.recommendedMaximum or row.recommended,row
 end
 function A.FishingLabel(map)
-    local lo,rec,hi,highRec=A.FishingRange(map)
+    local lo,rec,hi,highRec,row=A.FishingRange(map)
+    if row and row.observed and not lo then return 'Fishing: skill requirements unconfirmed' end
     if not lo then return end
     local minimum=lo==hi and tostring(lo) or lo..'–'..hi
     local recommended=rec==highRec and tostring(rec) or rec..'–'..highRec
@@ -62,9 +63,14 @@ function A.UpdateHoverFishing(label,map)
 end
 local function tooltip(f)
     local lo,rec,hi,highRec,row=A.FishingRange(f.mapID)
-    if not lo then return end
+    if not row then return end
     GameTooltip:SetOwner(f,'ANCHOR_BOTTOM')
     GameTooltip:SetText('Fishing skill')
+    if not lo then
+        GameTooltip:AddLine('Players have caught fish here. Minimum and recommended skill are unconfirmed.',1,1,1,true)
+        GameTooltip:Show()
+        return
+    end
     GameTooltip:AddLine('Minimum to fish: '..lo..(lo~=hi and '–'..hi or '')..'.',1,1,1,true)
     GameTooltip:AddLine('Recommended for reliable catches: '..rec..(rec~=highRec and '–'..highRec or '')..'.',1,1,1,true)
     if row.waters then GameTooltip:AddLine('Varies by water. '..row.waters,1,.82,0,true) end

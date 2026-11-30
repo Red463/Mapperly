@@ -3,6 +3,7 @@
 ## 1.2.10 - 2026-11-30
 
 - The map toolbar’s Location filters now labels the Spirit healers row. The Show all and Hide all buttons sit below the list so Custom notes stays visible.
+- The Riverglades map now shows that its fishing skill requirements are unconfirmed.
 
 ## 1.2.9 - 2026-11-30
 
