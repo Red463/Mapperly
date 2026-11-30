@@ -193,8 +193,25 @@ end} end
 A.PlacesForMap(1431)
 assert(calls[1][1]==1571.6 and calls[1][2]==-231,'game north/east coordinates must be swapped for HBD horizontal/vertical projection')
 LibStub=function() return nil end
+local filterLabels, filterActions = {}, {}
+local originalLabel, originalAction = A.Dialogs.Label, A.Dialogs.Action
+A.Dialogs.Label=function(parent,text,...)
+ if A.filterWindow and parent:GetParent()==A.filterWindow and text~='' then filterLabels[parent]=text end
+ return originalLabel(parent,text,...)
+end
+A.Dialogs.Action=function(parent,text,x,y,...)
+ if parent==A.filterWindow then filterActions[text]=y end
+ return originalAction(parent,text,x,y,...)
+end
 A.controls.filters:GetScript('OnClick')()
-for _,k in ipairs(A.categories) do assert(A.filterWindow.rows[k]:GetChecked()==A.db.filters[k]) end
+A.Dialogs.Label,A.Dialogs.Action=originalLabel,originalAction
+for _,k in ipairs(A.categories) do
+ local row=A.filterWindow.rows[k]
+ assert(row:GetChecked()==A.db.filters[k])
+ assert(-row.point[5]+row:GetHeight()<filterActions['Show all'],'filter row must clear footer: '..k)
+ assert(-row.point[5]+row:GetHeight()<filterActions['Hide all'],'filter row must clear footer: '..k)
+end
+assert(filterLabels[A.filterWindow.rows.spirithealer]=='Spirit healers','toolbar filter must label the spirit healer row')
 A.controls.filters:GetScript('OnClick')()
 assert(A.controls.quests and A.controls.notes and A.controls.reveal and A.controls.settings)
 local savedPosition=C_Map.GetPlayerMapPosition

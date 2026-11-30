@@ -1,3 +1,3 @@
 -- Generated from docs/release-highlights.md; keep current with the TOC.
 local _,A=...
-A.ReleaseNotes={version="1.2.9",changes={"Find 83 bundled spirit healer locations on the world map, including two in Riverglades. Look for the new winged spirit icon and hover for coordinates.","Spirit healers appear on zone maps by default. Use **Filters → Layers → Spirit healers** to hide them or show them on continent maps."}}
+A.ReleaseNotes={version="1.2.10",changes={"The map toolbar’s Location filters now labels the Spirit healers row. The Show all and Hide all buttons sit below the list so Custom notes stays visible."}}

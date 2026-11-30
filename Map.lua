@@ -80,7 +80,7 @@ local function current()
         end
     end
 end
-local labels={mail='Mailboxes',inn='Inns',dungeon='Dungeon entrances',flight='Flight masters',transport='Boats, zeppelins and airships',portal='Portals',border='Zone exits',notes='Custom notes'}
+local labels={mail='Mailboxes',inn='Inns',dungeon='Dungeon entrances',spirithealer='Spirit healers',flight='Flight masters',transport='Boats, zeppelins and airships',portal='Portals',border='Zone exits',notes='Custom notes'}
 function A.RefreshFilterPanel()
     if not A.filterWindow then return end
     local map=A.map:GetMapID();local counts={}
@@ -93,12 +93,14 @@ end
 local function openFilters()
     local U=A.Dialogs
     if not A.filterWindow then
-        local f=U.ToolWindow('MapperlyFilterWindow','Location filters','Markers on the current map',333,319)
+        local firstRowY, rowSpacing = 48, 28
+        local footerY = firstRowY + #A.categories * rowSpacing + 7
+        local f=U.ToolWindow('MapperlyFilterWindow','Location filters','Markers on the current map',333,footerY+40)
         A.filterWindow=f;f.rows={}
         for index,k in ipairs(A.categories) do
             local row=CreateFrame('CheckButton',nil,f,'UICheckButtonTemplate')
             f.rows[k]=row
-            row:SetSize(24,24);row:SetPoint('TOPLEFT',f,'TOPLEFT',16,-48-(index-1)*28)
+            row:SetSize(24,24);row:SetPoint('TOPLEFT',f,'TOPLEFT',16,-(firstRowY+(index-1)*rowSpacing))
             row:SetHitRectInsets(0,-265,0,0)
             local icon=row:CreateTexture(nil,'ARTWORK');icon:SetSize(18,18);icon:SetPoint('LEFT',row,'RIGHT',6,0)
             A.SetPinTexture(icon,k,nil,18)
@@ -110,8 +112,8 @@ local function openFilters()
             for _,k in ipairs(A.categories) do A.db.filters[k]=enabled end
             A.Refresh();A.SyncSettings()
         end
-        U.Action(f,'Show all',14,279,148,function() setAll(true) end)
-        U.Action(f,'Hide all',171,279,148,function() setAll(false) end)
+        U.Action(f,'Show all',14,footerY,148,function() setAll(true) end)
+        U.Action(f,'Hide all',171,footerY,148,function() setAll(false) end)
     end
     A.RefreshFilterPanel()
     U.Show(A.filterWindow,'filters')
