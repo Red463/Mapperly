@@ -121,8 +121,8 @@ end
 
 local function buildLayers(page)
     local U=A.Dialogs
-    local names={mail='Mailboxes',inn='Inns',dungeon='Dungeon entrances',flight='Flight masters',transport='Boats and zeppelins',portal='Portals',border='Zone exits',notes='Custom notes'}
-    local card=U.Card(page,10,83,306,200)
+    local names={mail='Mailboxes',inn='Inns',dungeon='Dungeon entrances',spirithealer='Spirit healers',flight='Flight masters',transport='Boats and zeppelins',portal='Portals',border='Zone exits',notes='Custom notes'}
+    local card=U.Card(page,10,83,306,223)
     U.Label(card,'Location',6,3,'GameFontNormalSmall')
     U.Label(card,'Show',192,3,'GameFontNormalSmall')
     U.Label(card,'Continents',240,3,'GameFontNormalSmall')
@@ -140,13 +140,13 @@ local function buildLayers(page)
         for _,key in ipairs(A.categories) do A.db.filters[key]=on end
         A.SyncSettings();changed()
     end
-    U.Action(page,'Show all',10,286,94,function() setAll(true) end)
-    U.Action(page,'Hide all',108,286,94,function() setAll(false) end)
+    U.Action(page,'Show all',10,309,94,function() setAll(true) end)
+    U.Action(page,'Hide all',108,309,94,function() setAll(false) end)
 end
 
 function A.CreateSettings()
     local U=A.Dialogs
-    local f=U.ToolWindow('MapperlySettingsWindow','Settings','Changes save automatically',333,320)
+    local f=U.ToolWindow('MapperlySettingsWindow','Settings','Changes save automatically',333,343)
     A.settingsWindow=f;A.settingsControls={};A.settingsLayerIcons={};A.markerPreviews={}
     local pages={};A.settingsTabs={}
     local function selectPage(selected)
@@ -163,7 +163,7 @@ function A.CreateSettings()
     buildDisplay(pages.display)
     buildLayers(pages.layers)
     if A.NavigationSettings then A.NavigationSettings.Build(pages.navigation) end
-    U.Action(f,'Done',215,286,101,function() f:Hide() end)
+    U.Action(f,'Done',215,309,101,function() f:Hide() end)
     selectPage('display')
     f:Hide()
 end

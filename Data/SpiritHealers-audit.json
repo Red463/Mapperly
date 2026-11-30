@@ -1,0 +1,3441 @@
+{
+  "schemaVersion": 1,
+  "complete": false,
+  "locations": [
+    {
+      "id": "community:2548:6491:-9170.3:-4900.3",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "mapID": 2548,
+      "x": 0.6203,
+      "y": 0.8362,
+      "instance": 0,
+      "worldX": -4900.3,
+      "worldY": -9170.3,
+      "source": "community-interaction",
+      "factionStatus": "unknown",
+      "sourceBuild": "1.60.1.71139"
+    },
+    {
+      "id": "observed:2548:riverglades-1",
+      "name": "Spirit Healer",
+      "mapID": 2548,
+      "x": 0.75978654623032,
+      "y": 0.54541665315628,
+      "source": "player-confirmed-release",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20002065",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": 221.621,
+      "worldY": 1788.53,
+      "z": 59.743,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20007716",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": 1557.96,
+      "worldY": -7988.49,
+      "z": 4.736,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20009386",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": -3666.04,
+      "worldY": 1978.22,
+      "z": 119.364,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20012783",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": 294.208,
+      "worldY": -10599.2,
+      "z": 31.7,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20017649",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": -1832.66,
+      "worldY": -11119.0,
+      "z": 71.948,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20017650",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": -1365.24,
+      "worldY": -9553.85,
+      "z": 51.033,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20029802",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": -1114.68,
+      "worldY": -6439.12,
+      "z": 312.16,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040519",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": 300.899,
+      "worldY": -14280.6,
+      "z": 31.203,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040520",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": -228.462,
+      "worldY": -11550.2,
+      "z": 28.285,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040521",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": -2952.57,
+      "worldY": -10836.0,
+      "z": 13.941,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040522",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": -1194.0,
+      "worldY": -10779.0,
+      "z": 35.275,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040523",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": -3377.45,
+      "worldY": -10575.2,
+      "z": 22.344,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040524",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": 1206.87,
+      "worldY": -10559.0,
+      "z": 31.476,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040525",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": -2022.0,
+      "worldY": -9394.0,
+      "z": 58.275,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040528",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": -2115.28,
+      "worldY": -7493.53,
+      "z": 136.081,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040529",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": -2284.96,
+      "worldY": -6811.41,
+      "z": 280.836,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040533",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": -2890.37,
+      "worldY": -5351.07,
+      "z": 341.881,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040535",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": -874.43,
+      "worldY": -3341.49,
+      "z": 1.052,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040536",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": -2430.98,
+      "worldY": -3297.61,
+      "z": 18.68,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040537",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": -2623.03,
+      "worldY": -1466.13,
+      "z": 48.379,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040538",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": -589.772,
+      "worldY": -722.308,
+      "z": 25.012,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040539",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": -4373.96,
+      "worldY": -280.818,
+      "z": 106.71,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040540",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": -970.476,
+      "worldY": -20.41,
+      "z": 55.656,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040541",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": -2225.2,
+      "worldY": 315.853,
+      "z": 136.471,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040542",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": 1589.08,
+      "worldY": 504.524,
+      "z": 126.79,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040543",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": -1541.12,
+      "worldY": 913.108,
+      "z": 55.159,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040544",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": -2404.1,
+      "worldY": 1227.82,
+      "z": 60.644,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040545",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": -3699.86,
+      "worldY": 1410.04,
+      "z": 76.321,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040546",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": -673.117,
+      "worldY": 1737.57,
+      "z": 45.316,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040547",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": 1622.24,
+      "worldY": 1882.78,
+      "z": 94.285,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040548",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": -5287.04,
+      "worldY": 2132.51,
+      "z": 84.439,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040549",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": 484.75,
+      "worldY": 2349.71,
+      "z": 33.454,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040550",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": -534.314,
+      "worldY": 2611.59,
+      "z": 89.083,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040551",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": -4017.2,
+      "worldY": 2659.49,
+      "z": 103.632,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040553",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": -2428.27,
+      "worldY": -7192.84,
+      "z": -217.691,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040554",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": -3940.97,
+      "worldY": -7199.64,
+      "z": 9.538,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040555",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": 898.679,
+      "worldY": -6853.79,
+      "z": 33.125,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040556",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": -274.837,
+      "worldY": -6415.84,
+      "z": 2.847,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040557",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": -3477.58,
+      "worldY": -5532.44,
+      "z": -49.538,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040559",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": -1775.79,
+      "worldY": -4656.07,
+      "z": -42.84,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040560",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": 3248.58,
+      "worldY": -4588.59,
+      "z": 9.044,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040561",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": 1632.26,
+      "worldY": -4576.97,
+      "z": 94.431,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040562",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": 370.985,
+      "worldY": -4450.49,
+      "z": 51.806,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040565",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": -142.504,
+      "worldY": -2947.77,
+      "z": 66.971,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040566",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": -1963.74,
+      "worldY": -2515.88,
+      "z": 91.867,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040567",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": -336.678,
+      "worldY": -2176.47,
+      "z": -6.024,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040568",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": 1973.57,
+      "worldY": -1433.0,
+      "z": 86.703,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040569",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": -3479.0,
+      "worldY": -1073.0,
+      "z": 63.044,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040570",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": -74.661,
+      "worldY": -972.723,
+      "z": 17.939,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040571",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": -5002.68,
+      "worldY": -774.081,
+      "z": 18.019,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040572",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": -4300.84,
+      "worldY": -637.768,
+      "z": 40.909,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040573",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": -2516.93,
+      "worldY": -590.535,
+      "z": 91.841,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040574",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": -4791.44,
+      "worldY": 241.866,
+      "z": 10.354,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040575",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": 442.058,
+      "worldY": 898.506,
+      "z": 65.666,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040576",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": -4450.08,
+      "worldY": 1188.5,
+      "z": 21.457,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040577",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": -2952.63,
+      "worldY": 2442.74,
+      "z": 123.782,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040578",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": -613.735,
+      "worldY": 2629.61,
+      "z": 107.361,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040579",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": -4014.14,
+      "worldY": 2680.21,
+      "z": 108.24,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040580",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": -6032.0,
+      "worldY": 2928.09,
+      "z": 5.491,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040581",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": -1594.08,
+      "worldY": 3812.72,
+      "z": 219.511,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040582",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": 90.721,
+      "worldY": 4302.35,
+      "z": 42.867,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040583",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": -6847.45,
+      "worldY": 4814.0,
+      "z": 90.237,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040584",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": -1207.79,
+      "worldY": 5957.41,
+      "z": 380.815,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040585",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": 195.583,
+      "worldY": 6741.53,
+      "z": 23.195,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040586",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": -4661.07,
+      "worldY": 6889.73,
+      "z": 701.771,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040587",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": -2816.22,
+      "worldY": 7418.56,
+      "z": 464.307,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20040593",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": -3497.08,
+      "worldY": -6298.81,
+      "z": 250.634,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20079628",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": 165.021,
+      "worldY": -9341.0,
+      "z": 61.641,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20084656",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": -4313.3,
+      "worldY": -3540.33,
+      "z": 7.213,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20084826",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": -3059.42,
+      "worldY": -3110.26,
+      "z": 33.755,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20087044",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": -864.98,
+      "worldY": -5156.31,
+      "z": 507.679,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20087045",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": -514.7,
+      "worldY": -5686.38,
+      "z": 396.358,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20087046",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": 346.844,
+      "worldY": -6169.81,
+      "z": 400.152,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20087047",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 0,
+      "worldX": -183.477,
+      "worldY": -8946.23,
+      "z": 79.995,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20087048",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": 953.23,
+      "worldY": 9683.94,
+      "z": 1291.72,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20087049",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": 2123.84,
+      "worldY": 10046.3,
+      "z": 1329.64,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:20087050",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 1,
+      "worldX": 826.415,
+      "worldY": 10391.9,
+      "z": 1317.6,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:21100000",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 2991,
+      "worldX": 1150.97,
+      "worldY": 3290.41,
+      "z": 761.644,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:21100001",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 2991,
+      "worldX": 1947.8,
+      "worldY": 4128.89,
+      "z": 975.483,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:21100002",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 2991,
+      "worldX": 1993.67,
+      "worldY": 2589.68,
+      "z": 781.893,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    },
+    {
+      "id": "spawn:21100003",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "instance": 2991,
+      "worldX": 1172.15,
+      "worldY": 2428.53,
+      "z": 679.593,
+      "source": "snapshot-npc",
+      "factionStatus": "unknown"
+    }
+  ],
+  "graveyardCandidates": [
+    {
+      "id": 3,
+      "name": "Duskwood, Darkshire",
+      "instance": 0,
+      "worldX": -1189.67,
+      "worldY": -10774.3,
+      "z": 33.1494,
+      "ghostAreas": [
+        10
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Westfall, Sentinel Hill GY",
+      "instance": 0,
+      "worldX": 1165.73,
+      "worldY": -10527.5,
+      "z": 31.9676,
+      "ghostAreas": [
+        40,
+        1581
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Loch Modan, Thelsamar",
+      "instance": 0,
+      "worldX": -2881.58,
+      "worldY": -5351.23,
+      "z": 340.942,
+      "ghostAreas": [
+        38
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Wetlands, Crossroads GY",
+      "instance": 0,
+      "worldX": -2435.99,
+      "worldY": -3289.12,
+      "z": 18.5966,
+      "ghostAreas": [
+        11
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Badlands, Graveyard NE ",
+      "instance": 0,
+      "worldX": -3493.06,
+      "worldY": -6289.85,
+      "z": 251.489,
+      "ghostAreas": [
+        3,
+        1337
+      ]
+    },
+    {
+      "id": 10,
+      "name": "The Barrens, The Crossroads",
+      "instance": 1,
+      "worldX": -2523.49,
+      "worldY": -592.601,
+      "z": 91.788,
+      "ghostAreas": [
+        17,
+        718
+      ]
+    },
+    {
+      "id": 31,
+      "name": "Desolace, Ethel Rethor GY",
+      "instance": 1,
+      "worldX": 2512.65,
+      "worldY": -448.311,
+      "z": 93.0773,
+      "ghostAreas": [
+        405,
+        2100
+      ]
+    },
+    {
+      "id": 32,
+      "name": "Durotar, Razor Hill GY",
+      "instance": 1,
+      "worldX": -4793.62,
+      "worldY": 233.264,
+      "z": 10.1872,
+      "ghostAreas": [
+        14,
+        1637,
+        2437
+      ]
+    },
+    {
+      "id": 34,
+      "name": "Mulgore, Red Cloud Mesa GY",
+      "instance": 1,
+      "worldX": -152.503,
+      "worldY": -2942.23,
+      "z": 69.9291,
+      "ghostAreas": [
+        215,
+        6452
+      ]
+    },
+    {
+      "id": 35,
+      "name": "Darkshore, New Auberdine GY",
+      "instance": 1,
+      "worldX": -486.736,
+      "worldY": 7158.04,
+      "z": 31.387,
+      "ghostAreas": [
+        148
+      ]
+    },
+    {
+      "id": 36,
+      "name": "Deadwind Pass, Morgan's Plot",
+      "instance": 0,
+      "worldX": -1833.24,
+      "worldY": -11110.4,
+      "z": 71.8642,
+      "ghostAreas": [
+        41,
+        3457
+      ]
+    },
+    {
+      "id": 39,
+      "name": "Thousand Needles, The Great Lift GY (OLD)",
+      "instance": 1,
+      "worldX": -1890.46,
+      "worldY": -4612.34,
+      "z": 85.9637,
+      "ghostAreas": [
+        400,
+        491,
+        722
+      ]
+    },
+    {
+      "id": 70,
+      "name": "Silithus, Valor's Rest",
+      "instance": 1,
+      "worldX": -278.292,
+      "worldY": -6432.26,
+      "z": 3.79411,
+      "ghostAreas": [
+        1377,
+        3478
+      ]
+    },
+    {
+      "id": 89,
+      "name": "Mulgore, Bloodhoof Village GY",
+      "instance": 1,
+      "worldX": -341.53,
+      "worldY": -2175.66,
+      "z": -5.56927,
+      "ghostAreas": [
+        215,
+        1638
+      ]
+    },
+    {
+      "id": 90,
+      "name": "Teldrassil, Darnassus GY",
+      "instance": 1,
+      "worldX": 2117.12,
+      "worldY": 10054.3,
+      "z": 1329.63,
+      "ghostAreas": [
+        141,
+        1657
+      ]
+    },
+    {
+      "id": 91,
+      "name": "Teldrassil, Dolanaar GY",
+      "instance": 1,
+      "worldX": 945.62,
+      "worldY": 9701.25,
+      "z": 1291.35,
+      "ghostAreas": [
+        141,
+        1657
+      ]
+    },
+    {
+      "id": 92,
+      "name": "Ashenvale, Astranaar GY",
+      "instance": 1,
+      "worldX": -629.735,
+      "worldY": 2633.41,
+      "z": 107.581,
+      "ghostAreas": [
+        331
+      ]
+    },
+    {
+      "id": 93,
+      "name": "Teldrassil, Aldrassil GY",
+      "instance": 1,
+      "worldX": 811.531,
+      "worldY": 10384.8,
+      "z": 1317.54,
+      "ghostAreas": [
+        141,
+        6450
+      ]
+    },
+    {
+      "id": 94,
+      "name": "Tirisfal Glades, Deathknell",
+      "instance": 0,
+      "worldX": 1629.11,
+      "worldY": 1882.94,
+      "z": 94.4175,
+      "ghostAreas": [
+        85,
+        6454
+      ]
+    },
+    {
+      "id": 97,
+      "name": "Silverpine Forest, The Sepulcher",
+      "instance": 0,
+      "worldX": 1589.81,
+      "worldY": 516.194,
+      "z": 127.545,
+      "ghostAreas": [
+        130,
+        209
+      ]
+    },
+    {
+      "id": 98,
+      "name": "Hillsbrad Foothills, Tarren Mill",
+      "instance": 0,
+      "worldX": -981.171,
+      "worldY": -18.6777,
+      "z": 55.8377,
+      "ghostAreas": [
+        36,
+        267
+      ]
+    },
+    {
+      "id": 99,
+      "name": "Arathi Highlands, Eastern Road",
+      "instance": 0,
+      "worldX": -3192.15,
+      "worldY": -1307.66,
+      "z": 37.7853,
+      "ghostAreas": [
+        45
+      ]
+    },
+    {
+      "id": 100,
+      "name": "Dun Morogh, Anvilmar",
+      "instance": 0,
+      "worldX": 336.321,
+      "worldY": -6164.23,
+      "z": 399.793,
+      "ghostAreas": [
+        1,
+        6176
+      ]
+    },
+    {
+      "id": 101,
+      "name": "Dun Morogh, Kharanos",
+      "instance": 0,
+      "worldX": -518.92,
+      "worldY": -5680.04,
+      "z": 396.274,
+      "ghostAreas": [
+        1,
+        721,
+        1537
+      ]
+    },
+    {
+      "id": 103,
+      "name": "Badlands, Kargath",
+      "instance": 0,
+      "worldX": -2332.54,
+      "worldY": -6980.51,
+      "z": 241.683,
+      "ghostAreas": [
+        3,
+        1337
+      ]
+    },
+    {
+      "id": 104,
+      "name": "Redridge Mountains, Lakeshire",
+      "instance": 0,
+      "worldX": -2026.0,
+      "worldY": -9396.77,
+      "z": 58.3642,
+      "ghostAreas": [
+        44
+      ]
+    },
+    {
+      "id": 105,
+      "name": "Elwynn Forest, Northshire",
+      "instance": 0,
+      "worldX": -185.178,
+      "worldY": -8941.31,
+      "z": 79.9153,
+      "ghostAreas": [
+        12,
+        6170
+      ]
+    },
+    {
+      "id": 106,
+      "name": "Elwynn Forest, Goldshire",
+      "instance": 0,
+      "worldX": 170.2,
+      "worldY": -9339.72,
+      "z": 61.5622,
+      "ghostAreas": [
+        12,
+        717,
+        1519,
+        2257,
+        2918
+      ]
+    },
+    {
+      "id": 108,
+      "name": "Swamp of Sorrows, Stonard GY",
+      "instance": 0,
+      "worldX": -3377.2,
+      "worldY": -10567.8,
+      "z": 22.2532,
+      "ghostAreas": [
+        8,
+        1417,
+        1477
+      ]
+    },
+    {
+      "id": 109,
+      "name": "Stranglethorn Vale, Booty Bay GY",
+      "instance": 0,
+      "worldX": 293.406,
+      "worldY": -14283.4,
+      "z": 31.9437,
+      "ghostAreas": [
+        33,
+        5339
+      ]
+    },
+    {
+      "id": 149,
+      "name": "Hillsbrad Foothills, Southshore",
+      "instance": 0,
+      "worldX": -592.502,
+      "worldY": -732.799,
+      "z": 22.663,
+      "ghostAreas": [
+        36,
+        130,
+        209,
+        267
+      ]
+    },
+    {
+      "id": 189,
+      "name": "Dustwallow Marsh, Theramore Isle GY",
+      "instance": 1,
+      "worldX": -4315.37,
+      "worldY": -3525.74,
+      "z": 6.99304,
+      "ghostAreas": [
+        15,
+        2159
+      ]
+    },
+    {
+      "id": 209,
+      "name": "Tanaris, Gadgetzan GY",
+      "instance": 1,
+      "worldX": -3885.3,
+      "worldY": -7142.87,
+      "z": 9.89312,
+      "ghostAreas": [
+        440,
+        1176,
+        1941
+      ]
+    },
+    {
+      "id": 229,
+      "name": "The Barrens, Camp Taurajo GY",
+      "instance": 1,
+      "worldX": -1971.0,
+      "worldY": -2517.65,
+      "z": 91.784,
+      "ghostAreas": [
+        17,
+        4709
+      ]
+    },
+    {
+      "id": 249,
+      "name": "The Barrens, Ratchet",
+      "instance": 1,
+      "worldX": -3478.68,
+      "worldY": -1081.4,
+      "z": 63.6066,
+      "ghostAreas": [
+        17
+      ]
+    },
+    {
+      "id": 289,
+      "name": "Tirisfal Glades, Brill",
+      "instance": 0,
+      "worldX": 492.027,
+      "worldY": 2348.67,
+      "z": 33.3665,
+      "ghostAreas": [
+        85,
+        1497
+      ]
+    },
+    {
+      "id": 309,
+      "name": "Feralas, New Feathermoon Stronghold GY (A)",
+      "instance": 1,
+      "worldX": 2142.23,
+      "worldY": -4484.34,
+      "z": 7.55253,
+      "ghostAreas": [
+        357
+      ]
+    },
+    {
+      "id": 310,
+      "name": "Feralas, Camp Mojache GY (H)",
+      "instance": 1,
+      "worldX": 370.837,
+      "worldY": -4445.19,
+      "z": 51.4531,
+      "ghostAreas": [
+        357,
+        2557
+      ]
+    },
+    {
+      "id": 329,
+      "name": "Thousand Needles, Splithoof Heights GY (MOVED)",
+      "instance": 1,
+      "worldX": -3939.3,
+      "worldY": -5353.12,
+      "z": 86.1111,
+      "ghostAreas": [
+        400
+      ]
+    },
+    {
+      "id": 349,
+      "name": "The Hinterlands, Aerie Peak",
+      "instance": 0,
+      "worldX": -2227.2,
+      "worldY": 323.513,
+      "z": 137.617,
+      "ghostAreas": [
+        47
+      ]
+    },
+    {
+      "id": 369,
+      "name": "Azshara, Northern Azshara GY",
+      "instance": 1,
+      "worldX": -5954.72,
+      "worldY": 4719.67,
+      "z": 105.196,
+      "ghostAreas": [
+        16
+      ]
+    },
+    {
+      "id": 370,
+      "name": "Blasted Lands, Dreadmaul Hold GY",
+      "instance": 0,
+      "worldX": -2949.34,
+      "worldY": -10846.6,
+      "z": 13.2298,
+      "ghostAreas": [
+        4
+      ]
+    },
+    {
+      "id": 389,
+      "name": "Stranglethorn Vale, Northern Stranglethorn GY",
+      "instance": 0,
+      "worldX": -228.464,
+      "worldY": -11542.5,
+      "z": 27.8458,
+      "ghostAreas": [
+        33,
+        1581,
+        1977,
+        5339
+      ]
+    },
+    {
+      "id": 409,
+      "name": "Stonetalon Mountains, Webwinder Path GY",
+      "instance": 1,
+      "worldX": 383.877,
+      "worldY": 773.663,
+      "z": 71.0626,
+      "ghostAreas": [
+        406
+      ]
+    },
+    {
+      "id": 429,
+      "name": "Tirisfal Glades, Faol's Rest",
+      "instance": 0,
+      "worldX": -543.39,
+      "worldY": 2604.52,
+      "z": 88.9996,
+      "ghostAreas": [
+        85,
+        796,
+        1497
+      ]
+    },
+    {
+      "id": 449,
+      "name": "Felwood, Morlos'Aran",
+      "instance": 1,
+      "worldX": -1597.65,
+      "worldY": 3809.43,
+      "z": 219.11,
+      "ghostAreas": [
+        361
+      ]
+    },
+    {
+      "id": 450,
+      "name": "Un'Goro Crater, The Marshlands",
+      "instance": 1,
+      "worldX": -2404.27,
+      "worldY": -7078.07,
+      "z": -165.558,
+      "ghostAreas": [
+        490
+      ]
+    },
+    {
+      "id": 469,
+      "name": "Darkshore, Twilight Vale GY",
+      "instance": 1,
+      "worldX": 180.932,
+      "worldY": 5243.96,
+      "z": 16.9118,
+      "ghostAreas": [
+        148,
+        719
+      ]
+    },
+    {
+      "id": 489,
+      "name": "Wetlands, Baradin Bay GY",
+      "instance": 0,
+      "worldX": -856.713,
+      "worldY": -3347.72,
+      "z": 1.05955,
+      "ghostAreas": [
+        11
+      ]
+    },
+    {
+      "id": 509,
+      "name": "Western Plaguelands, Chillwind Camp",
+      "instance": 0,
+      "worldX": -1520.29,
+      "worldY": 908.323,
+      "z": 55.0372,
+      "ghostAreas": [
+        28,
+        2057
+      ]
+    },
+    {
+      "id": 510,
+      "name": "Eastern Plaguelands, Pestilent Scar",
+      "instance": 0,
+      "worldX": -5021.54,
+      "worldY": 2054.92,
+      "z": 74.3608,
+      "ghostAreas": [
+        139,
+        2017
+      ]
+    },
+    {
+      "id": 511,
+      "name": "Winterspring, Everlook GY",
+      "instance": 1,
+      "worldX": -4660.73,
+      "worldY": 6876.94,
+      "z": 701.287,
+      "ghostAreas": [
+        618
+      ]
+    },
+    {
+      "id": 512,
+      "name": "Ashenvale, Kargathia GY",
+      "instance": 1,
+      "worldX": -2953.62,
+      "worldY": 2421.72,
+      "z": 123.474,
+      "ghostAreas": [
+        331,
+        719
+      ]
+    },
+    {
+      "id": 569,
+      "name": "Western Plaguelands, Bulwark",
+      "instance": 0,
+      "worldX": -669.79,
+      "worldY": 1750.34,
+      "z": 44.5698,
+      "ghostAreas": [
+        28,
+        85,
+        2057
+      ]
+    },
+    {
+      "id": 609,
+      "name": "Azshara, (Overlooks) The Shattered Strand GY",
+      "instance": 1,
+      "worldX": -5441.57,
+      "worldY": 4028.3,
+      "z": 115.798,
+      "ghostAreas": [
+        16
+      ]
+    },
+    {
+      "id": 630,
+      "name": "Azshara, Bitter Reaches GY",
+      "instance": 1,
+      "worldX": -6845.92,
+      "worldY": 4793.11,
+      "z": 90.1736,
+      "ghostAreas": [
+        16
+      ]
+    },
+    {
+      "id": 631,
+      "name": "Dustwallow Marsh, Brackenwall Village GY",
+      "instance": 1,
+      "worldX": -3046.75,
+      "worldY": -3127.59,
+      "z": 33.8449,
+      "ghostAreas": [
+        15,
+        2159
+      ]
+    },
+    {
+      "id": 633,
+      "name": "Moonglade GY",
+      "instance": 1,
+      "worldX": -2808.89,
+      "worldY": 7425.87,
+      "z": 463.973,
+      "ghostAreas": [
+        493
+      ]
+    },
+    {
+      "id": 634,
+      "name": "Eastern Plaguelands, Darrowshire",
+      "instance": 0,
+      "worldX": -3699.5,
+      "worldY": 1390.18,
+      "z": 76.5121,
+      "ghostAreas": [
+        139
+      ]
+    },
+    {
+      "id": 635,
+      "name": "Felwood, Irontree Woods",
+      "instance": 1,
+      "worldX": -1208.6,
+      "worldY": 5953.01,
+      "z": 381.283,
+      "ghostAreas": [
+        361
+      ]
+    },
+    {
+      "id": 636,
+      "name": "Searing Gorge, Thorium Point",
+      "instance": 0,
+      "worldX": -1113.51,
+      "worldY": -6450.61,
+      "z": 308.022,
+      "ghostAreas": [
+        25,
+        51,
+        1583,
+        1584,
+        2677,
+        2717
+      ]
+    },
+    {
+      "id": 649,
+      "name": "Durotar, Sen'jin Village GY",
+      "instance": 1,
+      "worldX": -4984.78,
+      "worldY": -777.983,
+      "z": 18.9616,
+      "ghostAreas": [
+        14
+      ]
+    },
+    {
+      "id": 709,
+      "name": "Durotar, Valley of Trials GY",
+      "instance": 1,
+      "worldX": -4292.55,
+      "worldY": -636.502,
+      "z": 40.3022,
+      "ghostAreas": [
+        14,
+        6145,
+        6451
+      ]
+    },
+    {
+      "id": 789,
+      "name": "The Hinterlands, The Overlook Cliffs",
+      "instance": 0,
+      "worldX": -4340.86,
+      "worldY": -191.966,
+      "z": 113.259,
+      "ghostAreas": [
+        47
+      ]
+    },
+    {
+      "id": 809,
+      "name": "Warsong Gulch - Horde Exit Loc",
+      "instance": 1,
+      "worldX": -2104.28,
+      "worldY": 1035.27,
+      "z": 122.945,
+      "ghostAreas": [
+        3277
+      ]
+    },
+    {
+      "id": 810,
+      "name": "Warsong Gulch - Alliance Exit Loc",
+      "instance": 1,
+      "worldX": -1858.67,
+      "worldY": 1459.17,
+      "z": 124.762,
+      "ghostAreas": [
+        3277
+      ]
+    },
+    {
+      "id": 829,
+      "name": "Alterac Valley, Alliance Exit",
+      "instance": 0,
+      "worldX": -184.934,
+      "worldY": 101.144,
+      "z": 127.344,
+      "ghostAreas": [
+        28,
+        2597
+      ]
+    },
+    {
+      "id": 830,
+      "name": "Alterac Valley, Horde Exit",
+      "instance": 0,
+      "worldX": -1085.72,
+      "worldY": 536.495,
+      "z": 106.27,
+      "ghostAreas": [
+        2597
+      ]
+    },
+    {
+      "id": 849,
+      "name": "Feralas, Dire Maul Stonemaul Hold GY",
+      "instance": 1,
+      "worldX": 1633.19,
+      "worldY": -4586.25,
+      "z": 94.086,
+      "ghostAreas": [
+        357,
+        2557
+      ]
+    },
+    {
+      "id": 850,
+      "name": "Durotar, Northern Durotar GY",
+      "instance": 1,
+      "worldX": -4464.07,
+      "worldY": 1177.69,
+      "z": 21.3552,
+      "ghostAreas": [
+        14,
+        1637,
+        2437,
+        2917
+      ]
+    },
+    {
+      "id": 851,
+      "name": "Mulgore, Thunder Bluff GY",
+      "instance": 1,
+      "worldX": -74.6372,
+      "worldY": -981.783,
+      "z": 20.0945,
+      "ghostAreas": [
+        215,
+        1638
+      ]
+    },
+    {
+      "id": 852,
+      "name": "Dun Morogh, Gates of Ironforge",
+      "instance": 0,
+      "worldX": -874.664,
+      "worldY": -5165.52,
+      "z": 507.177,
+      "ghostAreas": [
+        1,
+        1537,
+        16919
+      ]
+    },
+    {
+      "id": 853,
+      "name": "Tirisfal Glades, Ruins of Lordaeron",
+      "instance": 0,
+      "worldX": 221.761,
+      "worldY": 1780.11,
+      "z": 59.6169,
+      "ghostAreas": [
+        85,
+        1497,
+        16611
+      ]
+    },
+    {
+      "id": 854,
+      "name": "Elwynn Forest, Eastvale Logging Camp",
+      "instance": 0,
+      "worldX": -1374.05,
+      "worldY": -9552.46,
+      "z": 51.2332,
+      "ghostAreas": [
+        12,
+        717,
+        1519,
+        2257
+      ]
+    },
+    {
+      "id": 869,
+      "name": "Western Plaguelands, Caer Darrow",
+      "instance": 0,
+      "worldX": -2411.99,
+      "worldY": 1236.89,
+      "z": 60.68,
+      "ghostAreas": [
+        28,
+        2057
+      ]
+    },
+    {
+      "id": 891,
+      "name": "Arathi Basin - Horde Exit",
+      "instance": 0,
+      "worldX": -3518.52,
+      "worldY": -831.881,
+      "z": 72.4831,
+      "ghostAreas": [
+        3358
+      ]
+    },
+    {
+      "id": 892,
+      "name": "Arathi Basin - Alliance Exit",
+      "instance": 0,
+      "worldX": -2531.75,
+      "worldY": -1215.59,
+      "z": 21.6734,
+      "ghostAreas": [
+        3358
+      ]
+    },
+    {
+      "id": 909,
+      "name": "Eastern Plaguelands, Blackwood Lake",
+      "instance": 0,
+      "worldX": -4014.39,
+      "worldY": 2647.55,
+      "z": 105.938,
+      "ghostAreas": [
+        139,
+        2017,
+        3456
+      ]
+    },
+    {
+      "id": 910,
+      "name": "Silithus, Cenarion Hold",
+      "instance": 1,
+      "worldX": 891.437,
+      "worldY": -6831.32,
+      "z": 33.8663,
+      "ghostAreas": [
+        1377,
+        3478
+      ]
+    },
+    {
+      "id": 911,
+      "name": "Duskwood, Ravenhill",
+      "instance": 0,
+      "worldX": 294.048,
+      "worldY": -10606.8,
+      "z": 31.8007,
+      "ghostAreas": [
+        10
+      ]
+    },
+    {
+      "id": 913,
+      "name": "Silithus, Scarab Wall (AQ Only)",
+      "instance": 1,
+      "worldX": 1557.8,
+      "worldY": -7991.57,
+      "z": 4.97419,
+      "ghostAreas": [
+        3428,
+        3429
+      ]
+    },
+    {
+      "id": 927,
+      "name": "Eastern Plaguelands, Graveyard CG Tower",
+      "instance": 0,
+      "worldX": -3654.6,
+      "worldY": 1980.12,
+      "z": 119.948,
+      "ghostAreas": [
+        139
+      ]
+    },
+    {
+      "id": 1249,
+      "name": "Tanaris, CoT GY",
+      "instance": 1,
+      "worldX": -4470.85,
+      "worldY": -8557.23,
+      "z": -213.483,
+      "ghostAreas": [
+        2366,
+        2367,
+        3606,
+        4100,
+        5788,
+        5789,
+        5844,
+        5892
+      ]
+    },
+    {
+      "id": 1289,
+      "name": "The Barrens, South GY",
+      "instance": 1,
+      "worldX": -2014.05,
+      "worldY": -3971.57,
+      "z": 96.5808,
+      "ghostAreas": [
+        4709
+      ]
+    },
+    {
+      "id": 1432,
+      "name": "The Barrens, Raptor Grounds",
+      "instance": 1,
+      "worldX": -3055.97,
+      "worldY": -1887.99,
+      "z": 91.6667,
+      "ghostAreas": [
+        4709
+      ]
+    },
+    {
+      "id": 1433,
+      "name": "The Barrens, Central GY",
+      "instance": 1,
+      "worldX": -2143.87,
+      "worldY": -1480.13,
+      "z": 92.8206,
+      "ghostAreas": [
+        4709
+      ]
+    },
+    {
+      "id": 1458,
+      "name": "AAA - Arena (Dev Test)",
+      "instance": 0,
+      "worldX": 272.703,
+      "worldY": -13205.6,
+      "z": 21.8571,
+      "ghostAreas": [
+        5339
+      ]
+    },
+    {
+      "id": 1459,
+      "name": "Stranglethorn Vale, Central GY",
+      "instance": 0,
+      "worldX": -587.828,
+      "worldY": -12549.0,
+      "z": 39.1731,
+      "ghostAreas": [
+        5339
+      ]
+    },
+    {
+      "id": 1460,
+      "name": "Stranglethorn Vale, Savage Coast GY",
+      "instance": 0,
+      "worldX": 429.637,
+      "worldY": -12000.9,
+      "z": 2.8964,
+      "ghostAreas": [
+        5339
+      ]
+    },
+    {
+      "id": 1469,
+      "name": "Burning Steppes, Blackrock Mountain",
+      "instance": 0,
+      "worldX": -1353.22,
+      "worldY": -7923.56,
+      "z": 134.079,
+      "ghostAreas": [
+        46
+      ]
+    },
+    {
+      "id": 1470,
+      "name": "Burning Steppes, East GY",
+      "instance": 0,
+      "worldX": -1103.78,
+      "worldY": -7596.94,
+      "z": 250.207,
+      "ghostAreas": [
+        46
+      ]
+    },
+    {
+      "id": 1700,
+      "name": "Durotar, Echo Isles GY",
+      "instance": 1,
+      "worldX": -5417.07,
+      "worldY": -1044.98,
+      "z": 11.9356,
+      "ghostAreas": [
+        6453
+      ]
+    },
+    {
+      "id": 1706,
+      "name": "South Barrens 4.x - Overgrowth GY",
+      "instance": 1,
+      "worldX": -2143.7,
+      "worldY": -1483.2,
+      "z": 89.5979,
+      "ghostAreas": [
+        4709
+      ]
+    },
+    {
+      "id": 1707,
+      "name": "South Barrens 4.x - East Overgrowth",
+      "instance": 1,
+      "worldX": -3054.27,
+      "worldY": -1886.52,
+      "z": 91.616,
+      "ghostAreas": [
+        4709
+      ]
+    },
+    {
+      "id": 1709,
+      "name": "South Barrens 4.x - Firestone Point Graveyard",
+      "instance": 1,
+      "worldX": -2013.13,
+      "worldY": -3970.92,
+      "z": 96.6821,
+      "ghostAreas": [
+        4709
+      ]
+    },
+    {
+      "id": 1710,
+      "name": "South Barrens 4.x - Camp Taurajo Graveyard",
+      "instance": 1,
+      "worldX": -1965.89,
+      "worldY": -2514.78,
+      "z": 91.7837,
+      "ghostAreas": [
+        4709
+      ]
+    },
+    {
+      "id": 1721,
+      "name": "Vashj'ir, Central Ruins GY",
+      "instance": 0,
+      "worldX": 4561.22,
+      "worldY": -6800.42,
+      "z": -604.364,
+      "ghostAreas": [
+        5146
+      ]
+    },
+    {
+      "id": 1722,
+      "name": "Vashj'ir, Silver Tide Trench GY",
+      "instance": 0,
+      "worldX": 4113.7,
+      "worldY": -6118.9,
+      "z": -508.93,
+      "ghostAreas": [
+        5146
+      ]
+    },
+    {
+      "id": 1723,
+      "name": "Vashj'ir, Mid Kelp Shelf GY",
+      "instance": 0,
+      "worldX": 3444.67,
+      "worldY": -5001.81,
+      "z": -126.063,
+      "ghostAreas": [
+        5146
+      ]
+    },
+    {
+      "id": 1724,
+      "name": "Vashj'ir, Early Kelp Shelf GY",
+      "instance": 0,
+      "worldX": 3796.37,
+      "worldY": -4630.96,
+      "z": -119.192,
+      "ghostAreas": [
+        5146
+      ]
+    },
+    {
+      "id": 1725,
+      "name": "Vashj'ir, Vrykul Shelf GY",
+      "instance": 0,
+      "worldX": 4284.52,
+      "worldY": -7227.22,
+      "z": -274.37,
+      "ghostAreas": [
+        5146
+      ]
+    },
+    {
+      "id": 1741,
+      "name": "Mount Hyjal 4.x - Aessina GY",
+      "instance": 1,
+      "worldX": -1872.78,
+      "worldY": 4954.35,
+      "z": 1325.0,
+      "ghostAreas": [
+        616
+      ]
+    },
+    {
+      "id": 1742,
+      "name": "Mount Hyjal 4.x - Crater GY",
+      "instance": 1,
+      "worldX": -3190.72,
+      "worldY": 5417.88,
+      "z": 1580.12,
+      "ghostAreas": [
+        616
+      ]
+    },
+    {
+      "id": 1743,
+      "name": "Mount Hyjal 4.x - Darkwhisper Gorge GY",
+      "instance": 1,
+      "worldX": -4548.93,
+      "worldY": 4640.7,
+      "z": 887.908,
+      "ghostAreas": [
+        616
+      ]
+    },
+    {
+      "id": 1744,
+      "name": "Mount Hyjal 4.x - Ascendant's Circle GY",
+      "instance": 1,
+      "worldX": -3323.99,
+      "worldY": 3741.4,
+      "z": 1011.33,
+      "ghostAreas": [
+        616,
+        5723
+      ]
+    },
+    {
+      "id": 1745,
+      "name": "Vashj'ir, Marianas Face GY",
+      "instance": 0,
+      "worldX": 6046.69,
+      "worldY": -6296.77,
+      "z": -788.547,
+      "ghostAreas": [
+        5146
+      ]
+    },
+    {
+      "id": 1746,
+      "name": "Vashj'ir, Korthun's End GY",
+      "instance": 0,
+      "worldX": 6121.64,
+      "worldY": -6820.06,
+      "z": -616.392,
+      "ghostAreas": [
+        5146
+      ]
+    },
+    {
+      "id": 1747,
+      "name": "Vashj'ir, Deepfin Ridge GY",
+      "instance": 0,
+      "worldX": 6797.46,
+      "worldY": -5845.6,
+      "z": -1015.16,
+      "ghostAreas": [
+        5146
+      ]
+    },
+    {
+      "id": 1753,
+      "name": "Burning Steppes, Forgewright's Tomb",
+      "instance": 0,
+      "worldX": -1114.68,
+      "worldY": -7588.82,
+      "z": 250.207,
+      "ghostAreas": [
+        4926
+      ]
+    },
+    {
+      "id": 1755,
+      "name": "Mount Hyjal 4.x - Aviana GY",
+      "instance": 1,
+      "worldX": -2647.89,
+      "worldY": 4943.25,
+      "z": 1426.31,
+      "ghostAreas": [
+        616
+      ]
+    },
+    {
+      "id": 1768,
+      "name": "South Barrens 4.x - Western Overgrowth GY",
+      "instance": 1,
+      "worldX": -1715.43,
+      "worldY": -1169.13,
+      "z": 91.659,
+      "ghostAreas": [
+        4709
+      ]
+    },
+    {
+      "id": 1769,
+      "name": "South Barrens 4.x - Fort Triumph GY",
+      "instance": 1,
+      "worldX": -2229.46,
+      "worldY": -3335.26,
+      "z": 91.6988,
+      "ghostAreas": [
+        4709
+      ]
+    },
+    {
+      "id": 1778,
+      "name": "Vashj'ir, The Abyssal Maw",
+      "instance": 0,
+      "worldX": 5456.67,
+      "worldY": -5587.1,
+      "z": -1799.19,
+      "ghostAreas": [
+        5004,
+        5146
+      ]
+    },
+    {
+      "id": 1800,
+      "name": "Twilight Highlands, Vermillion Redoubt GY",
+      "instance": 0,
+      "worldX": -4090.78,
+      "worldY": -3064.45,
+      "z": 265.559,
+      "ghostAreas": [
+        4922
+      ]
+    },
+    {
+      "id": 1801,
+      "name": "Twilight Highlands, Kirthaven GY",
+      "instance": 0,
+      "worldX": -5637.99,
+      "worldY": -2721.93,
+      "z": 377.711,
+      "ghostAreas": [
+        4922
+      ]
+    },
+    {
+      "id": 1802,
+      "name": "Twilight Highlands, Krazzworks GY",
+      "instance": 0,
+      "worldX": -5936.39,
+      "worldY": -2733.64,
+      "z": 87.6831,
+      "ghostAreas": [
+        4922
+      ]
+    },
+    {
+      "id": 1803,
+      "name": "Twilight Highlands, Dragonmaw Port GY",
+      "instance": 0,
+      "worldX": -6230.07,
+      "worldY": -3897.87,
+      "z": 27.497,
+      "ghostAreas": [
+        4922
+      ]
+    },
+    {
+      "id": 1804,
+      "name": "Twilight Highlands, Smoot's Patrol GY",
+      "instance": 0,
+      "worldX": -5461.91,
+      "worldY": -4204.08,
+      "z": 20.1605,
+      "ghostAreas": [
+        4922
+      ]
+    },
+    {
+      "id": 1805,
+      "name": "Twilight Highlands, Twilight Shore GY",
+      "instance": 0,
+      "worldX": -6372.62,
+      "worldY": -4674.14,
+      "z": 12.2487,
+      "ghostAreas": [
+        4922
+      ]
+    },
+    {
+      "id": 1810,
+      "name": "Ruins of Gilneas, Forward Command GY",
+      "instance": 0,
+      "worldX": 1625.82,
+      "worldY": -908.714,
+      "z": 68.321,
+      "ghostAreas": [
+        4706
+      ]
+    },
+    {
+      "id": 1811,
+      "name": "Ruins of Gilneas, Emberstone Village GY",
+      "instance": 0,
+      "worldX": 1153.47,
+      "worldY": -1189.59,
+      "z": 24.2826,
+      "ghostAreas": [
+        4706
+      ]
+    },
+    {
+      "id": 1812,
+      "name": "Twilight Highlands, Grim Batol GY",
+      "instance": 0,
+      "worldX": -3690.4,
+      "worldY": -4153.02,
+      "z": 207.425,
+      "ghostAreas": [
+        4922,
+        4950
+      ]
+    },
+    {
+      "id": 1814,
+      "name": "Twilight Highlands, Victory Point GY",
+      "instance": 0,
+      "worldX": -4775.14,
+      "worldY": -4146.43,
+      "z": 119.027,
+      "ghostAreas": [
+        4922
+      ]
+    },
+    {
+      "id": 1815,
+      "name": "Twilight Highlands, Crushblow GY",
+      "instance": 0,
+      "worldX": -4870.53,
+      "worldY": -4796.93,
+      "z": 192.11,
+      "ghostAreas": [
+        4922
+      ]
+    },
+    {
+      "id": 1816,
+      "name": "Twilight Highlands, Bloodgulch GY",
+      "instance": 0,
+      "worldX": -5189.95,
+      "worldY": -3720.15,
+      "z": 40.9509,
+      "ghostAreas": [
+        4922
+      ]
+    },
+    {
+      "id": 1818,
+      "name": "Uldum Graveyard 000",
+      "instance": 1,
+      "worldX": 417.073,
+      "worldY": -10000.1,
+      "z": 28.638,
+      "ghostAreas": [
+        5034
+      ]
+    },
+    {
+      "id": 1819,
+      "name": "Uldum Graveyard 001",
+      "instance": 1,
+      "worldX": -1615.96,
+      "worldY": -8800.29,
+      "z": 103.638,
+      "ghostAreas": [
+        5034
+      ]
+    },
+    {
+      "id": 1820,
+      "name": "Uldum Graveyard 002",
+      "instance": 1,
+      "worldX": -1550.27,
+      "worldY": -10720.0,
+      "z": 1.91467,
+      "ghostAreas": [
+        5034,
+        5396
+      ]
+    },
+    {
+      "id": 1821,
+      "name": "Uldum Graveyard 003",
+      "instance": 1,
+      "worldX": -1066.89,
+      "worldY": -9338.98,
+      "z": 110.27,
+      "ghostAreas": [
+        5034
+      ]
+    },
+    {
+      "id": 1822,
+      "name": "Uldum Graveyard 004",
+      "instance": 1,
+      "worldX": 90.3212,
+      "worldY": -8814.3,
+      "z": 131.178,
+      "ghostAreas": [
+        5034
+      ]
+    },
+    {
+      "id": 1823,
+      "name": "Uldum Graveyard 005",
+      "instance": 1,
+      "worldX": -2112.89,
+      "worldY": -10249.0,
+      "z": 27.6544,
+      "ghostAreas": [
+        4945,
+        5034
+      ]
+    },
+    {
+      "id": 1824,
+      "name": "Uldum Graveyard 006",
+      "instance": 1,
+      "worldX": -592.602,
+      "worldY": -11195.9,
+      "z": 35.4625,
+      "ghostAreas": [
+        5034,
+        5638
+      ]
+    },
+    {
+      "id": 1844,
+      "name": "Burning Steppes, Center East GY",
+      "instance": 0,
+      "worldX": -2369.32,
+      "worldY": -7987.38,
+      "z": 123.984,
+      "ghostAreas": [
+        46
+      ]
+    },
+    {
+      "id": 1846,
+      "name": "Twilight Highlands, The Twilight Citadel GY",
+      "instance": 0,
+      "worldX": -4040.62,
+      "worldY": -4637.22,
+      "z": 339.726,
+      "ghostAreas": [
+        4922,
+        5334
+      ]
+    },
+    {
+      "id": 1848,
+      "name": "Searing Gorge, Sea of Cinders GY",
+      "instance": 0,
+      "worldX": -1648.84,
+      "worldY": -7316.97,
+      "z": 282.085,
+      "ghostAreas": [
+        5094
+      ]
+    },
+    {
+      "id": 1853,
+      "name": "Ahn'Qiraj:TFK - Terrace GY",
+      "instance": 1,
+      "worldX": 1602.22,
+      "worldY": -9167.94,
+      "z": 26.1867,
+      "ghostAreas": [
+        5695
+      ]
+    },
+    {
+      "id": 1856,
+      "name": "Uldum - Vortex Pinnacle GY",
+      "instance": 1,
+      "worldX": -2145.89,
+      "worldY": -11481.5,
+      "z": 493.674,
+      "ghostAreas": [
+        5034,
+        5035
+      ]
+    },
+    {
+      "id": 1872,
+      "name": "South Barrens 4.x - Razorfen Kraul GY",
+      "instance": 1,
+      "worldX": -1711.04,
+      "worldY": -4497.7,
+      "z": 90.2297,
+      "ghostAreas": [
+        4709
+      ]
+    },
+    {
+      "id": 1873,
+      "name": "South Barrens 4.x - Razorfen Downs (Micro) GY",
+      "instance": 1,
+      "worldX": -2509.52,
+      "worldY": -4672.3,
+      "z": 79.5745,
+      "ghostAreas": [
+        4709
+      ]
+    },
+    {
+      "id": 1961,
+      "name": "Twilight Highlands, Forbidding Sea (Obsidian Forest) GY",
+      "instance": 0,
+      "worldX": -5852.63,
+      "worldY": -5092.17,
+      "z": 16.6122,
+      "ghostAreas": [
+        308
+      ]
+    },
+    {
+      "id": 1962,
+      "name": "Badlands, Forbidding Sea GY",
+      "instance": 0,
+      "worldX": -4681.54,
+      "worldY": -6550.59,
+      "z": 9.74865,
+      "ghostAreas": [
+        308
+      ]
+    },
+    {
+      "id": 10912,
+      "name": "Zephras Isle - graveyard (sniffed release point)",
+      "instance": 2991,
+      "worldX": 1982.4,
+      "worldY": 2598.8,
+      "z": 781.1,
+      "ghostAreas": [
+        16593
+      ]
+    },
+    {
+      "id": 11031,
+      "name": "Zephras Isle - starting village",
+      "instance": 2991,
+      "worldX": 1939.0,
+      "worldY": 4122.5,
+      "z": 974.6,
+      "ghostAreas": [
+        16593
+      ]
+    },
+    {
+      "id": 11032,
+      "name": "Zephras Isle - graveyard (sniffed release point)",
+      "instance": 2991,
+      "worldX": 1167.7,
+      "worldY": 2419.8,
+      "z": 677.5,
+      "ghostAreas": [
+        16593
+      ]
+    },
+    {
+      "id": 11033,
+      "name": "Zephras Isle - Spirit Healer",
+      "instance": 2991,
+      "worldX": 1150.8,
+      "worldY": 3284.6,
+      "z": 759.4,
+      "ghostAreas": [
+        16593
+      ]
+    },
+    {
+      "id": 100109,
+      "name": "Eversong Woods - Sunstrider Isle GY",
+      "instance": 0,
+      "worldX": -3909.01,
+      "worldY": 9376.21,
+      "z": 48.2837,
+      "ghostAreas": [
+        15968
+      ]
+    },
+    {
+      "id": 100110,
+      "name": "Eversong Woods - West Sanctum GY",
+      "instance": 0,
+      "worldX": -3428.51,
+      "worldY": 7803.98,
+      "z": 59.9622,
+      "ghostAreas": [
+        15968
+      ]
+    },
+    {
+      "id": 100111,
+      "name": "Eversong Woods - Stillwhisper Pond GY",
+      "instance": 0,
+      "worldX": -3624.55,
+      "worldY": 6958.78,
+      "z": 70.2722,
+      "ghostAreas": [
+        15968
+      ]
+    },
+    {
+      "id": 100112,
+      "name": "Eversong Woods - Goldenmist Village GY",
+      "instance": 0,
+      "worldX": -3482.78,
+      "worldY": 5930.8,
+      "z": 9.1327,
+      "ghostAreas": [
+        15968
+      ]
+    },
+    {
+      "id": 100113,
+      "name": "Eversong Woods - Sunsail Anchorage GY",
+      "instance": 0,
+      "worldX": -4024.44,
+      "worldY": 5368.39,
+      "z": 27.75,
+      "ghostAreas": [
+        15968
+      ]
+    },
+    {
+      "id": 100114,
+      "name": "Eversong Woods - South GY",
+      "instance": 0,
+      "worldX": -5005.27,
+      "worldY": 5216.33,
+      "z": 86.502,
+      "ghostAreas": [
+        15968
+      ]
+    },
+    {
+      "id": 100115,
+      "name": "Eversong Woods - Far South GY",
+      "instance": 0,
+      "worldX": -5670.85,
+      "worldY": 5905.02,
+      "z": 215.54,
+      "ghostAreas": [
+        15968
+      ]
+    },
+    {
+      "id": 100116,
+      "name": "Eversong Woods - Fairbreeze Village GY",
+      "instance": 0,
+      "worldX": -4335.91,
+      "worldY": 6197.66,
+      "z": 58.1032,
+      "ghostAreas": [
+        15968
+      ]
+    },
+    {
+      "id": 100117,
+      "name": "Eversong Woods - Central GY",
+      "instance": 0,
+      "worldX": -4345.84,
+      "worldY": 7217.15,
+      "z": 118.035,
+      "ghostAreas": [
+        15968
+      ]
+    },
+    {
+      "id": 100118,
+      "name": "Eversong Woods - Farstrider Hold GY",
+      "instance": 0,
+      "worldX": -5170.35,
+      "worldY": 7569.73,
+      "z": 102.914,
+      "ghostAreas": [
+        15968
+      ]
+    },
+    {
+      "id": 100119,
+      "name": "Eversong Woods - Dawnstar Spire GY",
+      "instance": 0,
+      "worldX": -4469.37,
+      "worldY": 7997.83,
+      "z": 26.8877,
+      "ghostAreas": [
+        15968
+      ]
+    },
+    {
+      "id": 100120,
+      "name": "Zul'Aman - Revantusk Sedge - GY",
+      "instance": 0,
+      "worldX": -5850.12,
+      "worldY": 4327.96,
+      "z": 315.719,
+      "ghostAreas": [
+        15947
+      ]
+    },
+    {
+      "id": 100121,
+      "name": "Zul'Aman - Torntusk Overlook - GY",
+      "instance": 0,
+      "worldX": -6569.97,
+      "worldY": 3790.05,
+      "z": 278.449,
+      "ghostAreas": [
+        15947
+      ]
+    },
+    {
+      "id": 100122,
+      "name": "Zul'Aman - Amani'Zar Village - GY",
+      "instance": 0,
+      "worldX": -7882.38,
+      "worldY": 4020.17,
+      "z": 137.26,
+      "ghostAreas": [
+        15947
+      ]
+    },
+    {
+      "id": 100123,
+      "name": "Zul'Aman - Leech Bog - GY",
+      "instance": 0,
+      "worldX": -7728.4,
+      "worldY": 4893.78,
+      "z": 24.079,
+      "ghostAreas": [
+        15947
+      ]
+    },
+    {
+      "id": 100124,
+      "name": "Zul'Aman - Shadebasin Watch - GY",
+      "instance": 0,
+      "worldX": -7599.76,
+      "worldY": 6316.86,
+      "z": 109.01,
+      "ghostAreas": [
+        15947
+      ]
+    },
+    {
+      "id": 100125,
+      "name": "Zul'Aman - Camp Stonewash - GY",
+      "instance": 0,
+      "worldX": -7911.44,
+      "worldY": 6900.1,
+      "z": 17.1595,
+      "ghostAreas": [
+        15947
+      ]
+    },
+    {
+      "id": 100126,
+      "name": "Zul'Aman - Witherbark Bluffs - GY",
+      "instance": 0,
+      "worldX": -6894.66,
+      "worldY": 6680.79,
+      "z": 228.458,
+      "ghostAreas": [
+        15947
+      ]
+    }
+  ],
+  "statistics": {
+    "linkedGraveyards": 163,
+    "linksWithoutSafeLocation": 4,
+    "observedHealers": 1,
+    "snapshotHealers": 81,
+    "communityHealers": 1
+  },
+  "communityAudit": {
+    "repository": "JIVESCORP/eg-link-output-wowf",
+    "commit": "7ade9ee34008a898c5ae9eba388e0b2017b6fcf8",
+    "matchYards": 15,
+    "statistics": {
+      "inputPositions": 35,
+      "matchedPositions": 29,
+      "addedLocations": 1,
+      "excludedPrelaunchPositions": 5
+    },
+    "evidence": [
+      {
+        "path": "data/wowf/1.60.1.71139/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 0,
+        "position": {
+          "instance": 0,
+          "mapX": 0.4436,
+          "mapY": 0.4158,
+          "uiMap": 1421,
+          "worldX": 502.4,
+          "worldY": 1586.9
+        },
+        "sourceSha256": "50a11b56fb8001784b9eb8bb1b96ca7d02ac8a50cb4762d2705bab1db9ae9b4c",
+        "mapWorldErrorYards": 0.033,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040542",
+        "distanceYards": 3.044
+      },
+      {
+        "path": "data/wowf/1.60.1.71139/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 1,
+        "position": {
+          "instance": 0,
+          "mapX": 0.3013,
+          "mapY": 0.732,
+          "uiMap": 1434,
+          "worldX": -14282.7,
+          "worldY": 298.4
+        },
+        "sourceSha256": "50a11b56fb8001784b9eb8bb1b96ca7d02ac8a50cb4762d2705bab1db9ae9b4c",
+        "mapWorldErrorYards": 0.257,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040519",
+        "distanceYards": 3.264
+      },
+      {
+        "path": "data/wowf/1.60.1.71139/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 2,
+        "position": {
+          "instance": 0,
+          "mapX": 0.6203,
+          "mapY": 0.8362,
+          "uiMap": 2548,
+          "worldX": -9170.3,
+          "worldY": -4900.3
+        },
+        "sourceSha256": "50a11b56fb8001784b9eb8bb1b96ca7d02ac8a50cb4762d2705bab1db9ae9b4c",
+        "mapWorldErrorYards": 0.196,
+        "decision": "added",
+        "locationID": "community:2548:6491:-9170.3:-4900.3"
+      },
+      {
+        "path": "data/wowf/1.60.1.71139/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 3,
+        "position": {
+          "instance": 0,
+          "mapX": 0.7595,
+          "mapY": 0.5459,
+          "uiMap": 2548,
+          "worldX": -8231.8,
+          "worldY": -5575.2
+        },
+        "sourceSha256": "50a11b56fb8001784b9eb8bb1b96ca7d02ac8a50cb4762d2705bab1db9ae9b4c",
+        "mapWorldErrorYards": 0.07,
+        "decision": "corroborates-existing",
+        "locationID": "observed:2548:riverglades-1",
+        "distanceYards": 2.161
+      },
+      {
+        "path": "data/wowf/1.60.1.71139/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 4,
+        "position": {
+          "instance": 1,
+          "mapX": 0.548,
+          "mapY": 0.4769,
+          "uiMap": 1444,
+          "worldX": -4576.3,
+          "worldY": 1632.9
+        },
+        "sourceSha256": "50a11b56fb8001784b9eb8bb1b96ca7d02ac8a50cb4762d2705bab1db9ae9b4c",
+        "mapWorldErrorYards": 0.167,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040561",
+        "distanceYards": 0.927
+      },
+      {
+        "path": "data/wowf/1.60.1.71139/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 5,
+        "position": {
+          "instance": 1,
+          "mapX": 0.7295,
+          "mapY": 0.449,
+          "uiMap": 1444,
+          "worldX": -4447.2,
+          "worldY": 371.4
+        },
+        "sourceSha256": "50a11b56fb8001784b9eb8bb1b96ca7d02ac8a50cb4762d2705bab1db9ae9b4c",
+        "mapWorldErrorYards": 0.294,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040562",
+        "distanceYards": 3.316
+      },
+      {
+        "path": "data/wowf/1.60.1.71139/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 6,
+        "position": {
+          "instance": 2991,
+          "mapX": 0.4027,
+          "mapY": 0.6378,
+          "uiMap": 2521,
+          "worldX": 2591.2,
+          "worldY": 1991.5
+        },
+        "sourceSha256": "50a11b56fb8001784b9eb8bb1b96ca7d02ac8a50cb4762d2705bab1db9ae9b4c",
+        "mapWorldErrorYards": 0.296,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:21100002",
+        "distanceYards": 2.649
+      },
+      {
+        "path": "data/wowf/1.60.1.71037/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 0,
+        "position": {
+          "instance": 0,
+          "mapX": 0.4873,
+          "mapY": 0.5559,
+          "uiMap": 1417,
+          "worldX": -1467.5,
+          "worldY": -2621.1
+        },
+        "sourceSha256": "107412300bfd7c6b1e039e18828554c1878be31fd4aa026cecf9c87adb107fb5",
+        "mapWorldErrorYards": 0.154,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040537",
+        "distanceYards": 2.367
+      },
+      {
+        "path": "data/wowf/1.60.1.71037/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 1,
+        "position": {
+          "instance": 0,
+          "mapX": 0.3838,
+          "mapY": 0.089,
+          "uiMap": 1434,
+          "worldX": -11547.3,
+          "worldY": -228.5
+        },
+        "sourceSha256": "107412300bfd7c6b1e039e18828554c1878be31fd4aa026cecf9c87adb107fb5",
+        "mapWorldErrorYards": 0.221,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040520",
+        "distanceYards": 2.9
+      },
+      {
+        "path": "data/wowf/1.60.1.70959/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 0,
+        "position": {
+          "instance": 0,
+          "mapX": 0.1582,
+          "mapY": 0.5671,
+          "uiMap": 1433,
+          "worldX": -9396,
+          "worldY": -2024.7
+        },
+        "sourceSha256": "e6e0c78bdc6159efd17c83112497e3d7a562a722d4c2ed31256a4feb5abd1245",
+        "mapWorldErrorYards": 0.116,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040525",
+        "distanceYards": 3.36
+      },
+      {
+        "path": "data/wowf/1.60.1.70959/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 1,
+        "position": {
+          "instance": 0,
+          "mapX": 0.3838,
+          "mapY": 0.0894,
+          "uiMap": 1434,
+          "worldX": -11549.3,
+          "worldY": -228.5
+        },
+        "sourceSha256": "e6e0c78bdc6159efd17c83112497e3d7a562a722d4c2ed31256a4feb5abd1245",
+        "mapWorldErrorYards": 0.309,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040520",
+        "distanceYards": 0.901
+      },
+      {
+        "path": "data/wowf/1.60.1.70959/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 2,
+        "position": {
+          "instance": 0,
+          "mapX": 0.4936,
+          "mapY": 0.4168,
+          "uiMap": 1437,
+          "worldX": -3296.6,
+          "worldY": -2430.7
+        },
+        "sourceSha256": "e6e0c78bdc6159efd17c83112497e3d7a562a722d4c2ed31256a4feb5abd1245",
+        "mapWorldErrorYards": 0.174,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040536",
+        "distanceYards": 1.048
+      },
+      {
+        "path": "data/wowf/1.60.1.70959/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 3,
+        "position": {
+          "instance": 2991,
+          "mapX": 0.5499,
+          "mapY": 0.6825,
+          "uiMap": 2521,
+          "worldX": 2425.4,
+          "worldY": 1172.2
+        },
+        "sourceSha256": "e6e0c78bdc6159efd17c83112497e3d7a562a722d4c2ed31256a4feb5abd1245",
+        "mapWorldErrorYards": 0.247,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:21100003",
+        "distanceYards": 3.13
+      },
+      {
+        "path": "data/wowf/1.60.1.70959/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 4,
+        "position": {
+          "instance": 2991,
+          "mapX": 0.5534,
+          "mapY": 0.4489,
+          "uiMap": 2521,
+          "worldX": 3291.6,
+          "worldY": 1153
+        },
+        "sourceSha256": "e6e0c78bdc6159efd17c83112497e3d7a562a722d4c2ed31256a4feb5abd1245",
+        "mapWorldErrorYards": 0.043,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:21100000",
+        "distanceYards": 2.353
+      },
+      {
+        "path": "data/wowf/1.60.1.70938/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 0,
+        "position": {
+          "instance": 0,
+          "mapX": 0.7514,
+          "mapY": 0.5905,
+          "uiMap": 1431,
+          "worldX": -10779.6,
+          "worldY": -1195.5
+        },
+        "sourceSha256": "c57b5ea2c6fe59cec9a8f0a540ea910156e30e6d9ebab5de45c120ba6bbd297c",
+        "mapWorldErrorYards": 0.063,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040522",
+        "distanceYards": 1.616
+      },
+      {
+        "path": "data/wowf/1.60.1.70938/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 1,
+        "position": {
+          "instance": 0,
+          "mapX": 0.1997,
+          "mapY": 0.4916,
+          "uiMap": 1431,
+          "worldX": -10601.6,
+          "worldY": 294.3
+        },
+        "sourceSha256": "c57b5ea2c6fe59cec9a8f0a540ea910156e30e6d9ebab5de45c120ba6bbd297c",
+        "mapWorldErrorYards": 0.166,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20012783",
+        "distanceYards": 2.402
+      },
+      {
+        "path": "data/wowf/1.60.1.70938/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 2,
+        "position": {
+          "instance": 0,
+          "mapX": 0.1583,
+          "mapY": 0.5665,
+          "uiMap": 1433,
+          "worldX": -9395.2,
+          "worldY": -2024.8
+        },
+        "sourceSha256": "c57b5ea2c6fe59cec9a8f0a540ea910156e30e6d9ebab5de45c120ba6bbd297c",
+        "mapWorldErrorYards": 0.103,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040525",
+        "distanceYards": 3.046
+      },
+      {
+        "path": "data/wowf/1.60.1.70938/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 3,
+        "position": {
+          "instance": 0,
+          "mapX": 0.1559,
+          "mapY": 0.5644,
+          "uiMap": 1433,
+          "worldX": -9392.2,
+          "worldY": -2019.7
+        },
+        "sourceSha256": "c57b5ea2c6fe59cec9a8f0a540ea910156e30e6d9ebab5de45c120ba6bbd297c",
+        "mapWorldErrorYards": 0.017,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040525",
+        "distanceYards": 2.921
+      },
+      {
+        "path": "data/wowf/1.60.1.70938/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 4,
+        "position": {
+          "instance": 0,
+          "mapX": 0.7588,
+          "mapY": 0.546,
+          "uiMap": 2548,
+          "worldX": -8232.2,
+          "worldY": -5571.6
+        },
+        "sourceSha256": "c57b5ea2c6fe59cec9a8f0a540ea910156e30e6d9ebab5de45c120ba6bbd297c",
+        "mapWorldErrorYards": 0.28,
+        "decision": "corroborates-existing",
+        "locationID": "observed:2548:riverglades-1",
+        "distanceYards": 5.421
+      },
+      {
+        "path": "data/wowf/1.60.1.70888/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 0,
+        "position": {
+          "instance": 0,
+          "mapX": 0.6377,
+          "mapY": 0.1966,
+          "uiMap": 1424,
+          "worldX": -19.5,
+          "worldY": -973.9
+        },
+        "sourceSha256": "36521287c59121280868b7c925343b6eb3a0460bd97677a97eb2cd27d4104470",
+        "mapWorldErrorYards": 0.114,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040540",
+        "distanceYards": 3.543
+      },
+      {
+        "path": "data/wowf/1.60.1.70888/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 1,
+        "position": {
+          "instance": 0,
+          "mapX": 0.1581,
+          "mapY": 0.5668,
+          "uiMap": 1433,
+          "worldX": -9395.7,
+          "worldY": -2024.6
+        },
+        "sourceSha256": "36521287c59121280868b7c925343b6eb3a0460bd97677a97eb2cd27d4104470",
+        "mapWorldErrorYards": 0.143,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040525",
+        "distanceYards": 3.106
+      },
+      {
+        "path": "data/wowf/1.60.1.70888/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 2,
+        "position": {
+          "instance": 0,
+          "mapX": 0.5177,
+          "mapY": 0.496,
+          "uiMap": 1436,
+          "worldX": -10557.4,
+          "worldY": 1204.8
+        },
+        "sourceSha256": "36521287c59121280868b7c925343b6eb3a0460bd97677a97eb2cd27d4104470",
+        "mapWorldErrorYards": 0.107,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040524",
+        "distanceYards": 2.616
+      },
+      {
+        "path": "data/wowf/1.60.1.70862/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 0,
+        "position": {
+          "instance": 0,
+          "mapX": 0.1997,
+          "mapY": 0.493,
+          "uiMap": 1431,
+          "worldX": -10604.1,
+          "worldY": 294
+        },
+        "sourceSha256": "97e020fd8a4822a3da9c612eb2e7dbb9910c480a231dacecb042324e7df58795",
+        "mapWorldErrorYards": 0.147,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20012783",
+        "distanceYards": 4.904
+      },
+      {
+        "path": "data/wowf/1.60.1.70862/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 1,
+        "position": {
+          "instance": 0,
+          "mapX": 0.5177,
+          "mapY": 0.4964,
+          "uiMap": 1436,
+          "worldX": -10558.3,
+          "worldY": 1204.8
+        },
+        "sourceSha256": "97e020fd8a4822a3da9c612eb2e7dbb9910c480a231dacecb042324e7df58795",
+        "mapWorldErrorYards": 0.09,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040524",
+        "distanceYards": 2.185
+      },
+      {
+        "path": "data/wowf/1.60.1.70862/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 2,
+        "position": {
+          "instance": 1,
+          "mapX": 0.8056,
+          "mapY": 0.5798,
+          "uiMap": 1440,
+          "worldX": 2444.2,
+          "worldY": -2945.4
+        },
+        "sourceSha256": "97e020fd8a4822a3da9c612eb2e7dbb9910c480a231dacecb042324e7df58795",
+        "mapWorldErrorYards": 0.252,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040577",
+        "distanceYards": 7.376
+      },
+      {
+        "path": "data/wowf/1.60.1.70840/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 0,
+        "position": {
+          "instance": 1,
+          "mapX": 0.574,
+          "mapY": 0.733,
+          "uiMap": 1411,
+          "worldX": -775.4,
+          "worldY": -4997.5
+        },
+        "sourceSha256": "3ba7a2488d3dc034ea54bb461f3c811aa6411d88d0c9d1b3970a7e96256efb23",
+        "mapWorldErrorYards": 0.095,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040571",
+        "distanceYards": 5.345
+      },
+      {
+        "path": "data/wowf/1.60.1.70840/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 1,
+        "position": {
+          "instance": 1,
+          "mapX": 0.4415,
+          "mapY": 0.6933,
+          "uiMap": 1411,
+          "worldX": -635.4,
+          "worldY": -4297.2
+        },
+        "sourceSha256": "3ba7a2488d3dc034ea54bb461f3c811aa6411d88d0c9d1b3970a7e96256efb23",
+        "mapWorldErrorYards": 0.308,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040572",
+        "distanceYards": 4.342
+      },
+      {
+        "path": "data/wowf/1.60.1.70840/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 2,
+        "position": {
+          "instance": 1,
+          "mapX": 0.5352,
+          "mapY": 0.4451,
+          "uiMap": 1411,
+          "worldX": 239.5,
+          "worldY": -4792.4
+        },
+        "sourceSha256": "3ba7a2488d3dc034ea54bb461f3c811aa6411d88d0c9d1b3970a7e96256efb23",
+        "mapWorldErrorYards": 0.147,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040574",
+        "distanceYards": 2.553
+      },
+      {
+        "path": "data/wowf/1.60.1.70790/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 0,
+        "position": {
+          "instance": 1,
+          "mapX": 0.4708,
+          "mapY": 0.1763,
+          "uiMap": 1411,
+          "worldX": 1187,
+          "worldY": -4451.7
+        },
+        "sourceSha256": "660e7384dd2f469e480403949b19e4385b3e5b065e95960b1a63f46793e29a23",
+        "mapWorldErrorYards": 0.198,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040576",
+        "distanceYards": 2.208
+      },
+      {
+        "path": "data/wowf/1.60.1.70790/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 1,
+        "position": {
+          "instance": 1,
+          "mapX": 0.4194,
+          "mapY": 0.3652,
+          "uiMap": 1439,
+          "worldX": 6738.6,
+          "worldY": 194.8
+        },
+        "sourceSha256": "660e7384dd2f469e480403949b19e4385b3e5b065e95960b1a63f46793e29a23",
+        "mapWorldErrorYards": 0.205,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040585",
+        "distanceYards": 3.033
+      },
+      {
+        "path": "data/wowf/1.60.1.70450/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 0,
+        "position": {
+          "instance": 0,
+          "mapX": 0.1759,
+          "mapY": 0.6766,
+          "uiMap": 1420,
+          "worldX": 1799.1,
+          "worldY": 2238.4
+        },
+        "sourceSha256": "5b33b3cf86272a4a4524be5006eba9ffe85433a17899f5992ecc51ee7ac4bc2a",
+        "decision": "excluded-prelaunch"
+      },
+      {
+        "path": "data/wowf/1.60.1.70450/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 1,
+        "position": {
+          "instance": 0,
+          "mapX": 0.3111,
+          "mapY": 0.6488,
+          "uiMap": 1420,
+          "worldX": 1883,
+          "worldY": 1627.7
+        },
+        "sourceSha256": "5b33b3cf86272a4a4524be5006eba9ffe85433a17899f5992ecc51ee7ac4bc2a",
+        "decision": "excluded-prelaunch"
+      },
+      {
+        "path": "data/wowf/1.60.1.70450/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 2,
+        "position": {
+          "instance": 0,
+          "mapX": 0.5629,
+          "mapY": 0.4941,
+          "uiMap": 1420,
+          "worldX": 2349,
+          "worldY": 489.9
+        },
+        "sourceSha256": "5b33b3cf86272a4a4524be5006eba9ffe85433a17899f5992ecc51ee7ac4bc2a",
+        "decision": "excluded-prelaunch"
+      },
+      {
+        "path": "data/wowf/1.60.1.70374/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 0,
+        "position": {
+          "instance": 0,
+          "mapX": 0.3117,
+          "mapY": 0.6488,
+          "uiMap": 1420,
+          "worldX": 1883.1,
+          "worldY": 1625
+        },
+        "sourceSha256": "0670960ce400fe78453a526433232b1800c3547d4836e911a9176221cda7a3fc",
+        "decision": "excluded-prelaunch"
+      },
+      {
+        "path": "data/wowf/1.60.1.70374/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 1,
+        "position": {
+          "instance": 0,
+          "mapX": 0.5629,
+          "mapY": 0.494,
+          "uiMap": 1420,
+          "worldX": 2349.4,
+          "worldY": 489.7
+        },
+        "sourceSha256": "0670960ce400fe78453a526433232b1800c3547d4836e911a9176221cda7a3fc",
+        "decision": "excluded-prelaunch"
+      }
+    ]
+  },
+  "snapshot": "Forever TDB 2026-10-14"
+}

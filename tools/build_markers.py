@@ -1,4 +1,4 @@
-"""Slice the generated transparent atlas and encode uncompressed WoW textures."""
+"""Encode WoW textures; optional marker names rebuild only those assets."""
 from pathlib import Path
 import sys
 root=Path(__file__).resolve().parents[1]
@@ -6,6 +6,11 @@ sys.path.insert(0,str(root/'.test-deps'))
 from PIL import Image
 
 names=['Boat','Zeppelin','Airship','Portal','Dungeon','Mail','Note','ZoneExit']
+standalone=['Hearthstone','FlightMaster','Quest','Destination','SpiritHealer']
+selected=set(sys.argv[1:])
+unknown=selected-set(names+standalone)
+if unknown:
+    raise SystemExit('Unknown marker: '+', '.join(sorted(unknown)))
 source=Image.open(root/'assets/marker-atlas.png').convert('RGBA')
 assert source.size==(1536,1024)
 destination=root/'Media/Markers'
@@ -26,8 +31,10 @@ def encode(name,tile):
     print(name,'128/64/32px RGBA; transparent corners')
 
 for i,name in enumerate(names):
+    if selected and name not in selected: continue
     x,y=(i%4)*384,(i//4)*512
     tile=Image.open(root/'assets/Dungeon-balanced.png').convert('RGBA') if name=='Dungeon' else source.crop((x,y,x+384,y+512))
     encode(name,tile)
-for name in ['Hearthstone','FlightMaster','Quest','Destination']:
+for name in standalone:
+    if selected and name not in selected: continue
     encode(name,Image.open(root/'assets'/f'{name}.png').convert('RGBA'))

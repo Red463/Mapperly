@@ -1,0 +1,921 @@
+{
+  "repository": "JIVESCORP/eg-link-output-wowf",
+  "commit": "7ade9ee34008a898c5ae9eba388e0b2017b6fcf8",
+  "files": {
+    "data/wowf/1.60.1.70205/npcs.json": {
+      "sha256": "39475f6f55c87bdbe0ca66e1fe6dab51b297b376c0ac5b538586b95e80a16eea",
+      "meta": {
+        "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
+        "clientBuild": "1.60.1.70205",
+        "collectedOn": {
+          "first": "2026-11-10",
+          "last": "2026-11-10"
+        },
+        "dataset": "npcs",
+        "license": "CC BY 4.0",
+        "product": "wowf",
+        "schemaVersion": 1,
+        "sources": 1
+      },
+      "npcs": {}
+    },
+    "data/wowf/1.60.1.70291/npcs.json": {
+      "sha256": "d6b6a30fbaa33626f5983461da13383e546753ac2f07992e570ebb9baff63924",
+      "meta": {
+        "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
+        "clientBuild": "1.60.1.70291",
+        "collectedOn": {
+          "first": "2026-11-10",
+          "last": "2026-11-10"
+        },
+        "dataset": "npcs",
+        "license": "CC BY 4.0",
+        "product": "wowf",
+        "schemaVersion": 1,
+        "sources": 1
+      },
+      "npcs": {}
+    },
+    "data/wowf/1.60.1.70334/npcs.json": {
+      "sha256": "ed759dc3c65584d95f4b702543505107a4c0dbe1fd08dd06935fec9db4e89faf",
+      "meta": {
+        "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
+        "clientBuild": "1.60.1.70334",
+        "collectedOn": {
+          "first": "2026-11-10",
+          "last": "2026-11-10"
+        },
+        "dataset": "npcs",
+        "license": "CC BY 4.0",
+        "product": "wowf",
+        "schemaVersion": 1,
+        "sources": 1
+      },
+      "npcs": {}
+    },
+    "data/wowf/1.60.1.70338/npcs.json": {
+      "sha256": "52062c8dca586d9d7cd7c558835c96946b8271917c9d636ec486591855c180e0",
+      "meta": {
+        "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
+        "clientBuild": "1.60.1.70338",
+        "collectedOn": {
+          "first": "2026-11-10",
+          "last": "2026-11-10"
+        },
+        "dataset": "npcs",
+        "license": "CC BY 4.0",
+        "product": "wowf",
+        "schemaVersion": 1,
+        "sources": 1
+      },
+      "npcs": {}
+    },
+    "data/wowf/1.60.1.70374/npcs.json": {
+      "sha256": "0670960ce400fe78453a526433232b1800c3547d4836e911a9176221cda7a3fc",
+      "meta": {
+        "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
+        "clientBuild": "1.60.1.70374",
+        "collectedOn": {
+          "first": "2026-11-10",
+          "last": "2026-11-10"
+        },
+        "dataset": "npcs",
+        "license": "CC BY 4.0",
+        "product": "wowf",
+        "schemaVersion": 1,
+        "sources": 1
+      },
+      "npcs": {
+        "6491": {
+          "interactions": [
+            "Gossip",
+            "SpiritHealer"
+          ],
+          "lastSeen": "2026-10-15",
+          "levels": [
+            60
+          ],
+          "name": "Spirit Healer",
+          "options": {
+            "96031": {
+              "icon": 132054,
+              "name": "Return me to life."
+            }
+          },
+          "positions": [
+            {
+              "instance": 0,
+              "mapX": 0.3117,
+              "mapY": 0.6488,
+              "uiMap": 1420,
+              "worldX": 1883.1,
+              "worldY": 1625
+            },
+            {
+              "instance": 0,
+              "mapX": 0.5629,
+              "mapY": 0.494,
+              "uiMap": 1420,
+              "worldX": 2349.4,
+              "worldY": 489.7
+            }
+          ],
+          "sources": 1,
+          "windows": 6
+        }
+      }
+    },
+    "data/wowf/1.60.1.70425/npcs.json": {
+      "sha256": "db09796e535d698a7c6bf328637623a75b6b47b61f56b7c1cb1729a63c27ec35",
+      "meta": {
+        "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
+        "clientBuild": "1.60.1.70425",
+        "collectedOn": {
+          "first": "2026-11-10",
+          "last": "2026-11-10"
+        },
+        "dataset": "npcs",
+        "license": "CC BY 4.0",
+        "product": "wowf",
+        "schemaVersion": 1,
+        "sources": 1
+      },
+      "npcs": {}
+    },
+    "data/wowf/1.60.1.70450/npcs.json": {
+      "sha256": "5b33b3cf86272a4a4524be5006eba9ffe85433a17899f5992ecc51ee7ac4bc2a",
+      "meta": {
+        "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
+        "clientBuild": "1.60.1.70450",
+        "collectedOn": {
+          "first": "2026-11-10",
+          "last": "2026-11-10"
+        },
+        "dataset": "npcs",
+        "license": "CC BY 4.0",
+        "product": "wowf",
+        "schemaVersion": 1,
+        "sources": 1
+      },
+      "npcs": {
+        "6491": {
+          "interactions": [
+            "Gossip",
+            "SpiritHealer"
+          ],
+          "lastSeen": "2026-10-17",
+          "levels": [
+            60
+          ],
+          "name": "Spirit Healer",
+          "options": {
+            "96031": {
+              "icon": 132054,
+              "name": "Return me to life."
+            }
+          },
+          "positions": [
+            {
+              "instance": 0,
+              "mapX": 0.1759,
+              "mapY": 0.6766,
+              "uiMap": 1420,
+              "worldX": 1799.1,
+              "worldY": 2238.4
+            },
+            {
+              "instance": 0,
+              "mapX": 0.3111,
+              "mapY": 0.6488,
+              "uiMap": 1420,
+              "worldX": 1883,
+              "worldY": 1627.7
+            },
+            {
+              "instance": 0,
+              "mapX": 0.5629,
+              "mapY": 0.4941,
+              "uiMap": 1420,
+              "worldX": 2349,
+              "worldY": 489.9
+            }
+          ],
+          "sources": 1,
+          "windows": 6
+        }
+      }
+    },
+    "data/wowf/1.60.1.70532/npcs.json": {
+      "sha256": "964e04ca4918ad79e7240ee019076cec2a46bace97791f1d88f58efd59cc4d21",
+      "meta": {
+        "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
+        "clientBuild": "1.60.1.70532",
+        "collectedOn": {
+          "first": "2026-11-10",
+          "last": "2026-11-10"
+        },
+        "dataset": "npcs",
+        "license": "CC BY 4.0",
+        "product": "wowf",
+        "schemaVersion": 1,
+        "sources": 1
+      },
+      "npcs": {}
+    },
+    "data/wowf/1.60.1.70790/npcs.json": {
+      "sha256": "660e7384dd2f469e480403949b19e4385b3e5b065e95960b1a63f46793e29a23",
+      "meta": {
+        "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
+        "clientBuild": "1.60.1.70790",
+        "collectedOn": {
+          "first": "2026-11-09",
+          "last": "2026-11-21"
+        },
+        "dataset": "npcs",
+        "license": "CC BY 4.0",
+        "product": "wowf",
+        "schemaVersion": 1,
+        "sources": 4
+      },
+      "npcs": {
+        "6491": {
+          "interactions": [
+            "Gossip",
+            "SpiritHealer"
+          ],
+          "lastSeen": "2026-11-06",
+          "levels": [
+            60
+          ],
+          "name": "Spirit Healer",
+          "options": {
+            "96031": {
+              "icon": 132054,
+              "name": "Return me to life."
+            }
+          },
+          "positions": [
+            {
+              "instance": 1,
+              "mapX": 0.4708,
+              "mapY": 0.1763,
+              "uiMap": 1411,
+              "worldX": 1187,
+              "worldY": -4451.7
+            },
+            {
+              "instance": 1,
+              "mapX": 0.4194,
+              "mapY": 0.3652,
+              "uiMap": 1439,
+              "worldX": 6738.6,
+              "worldY": 194.8
+            }
+          ],
+          "sources": 2,
+          "windows": 4
+        }
+      }
+    },
+    "data/wowf/1.60.1.70840/npcs.json": {
+      "sha256": "3ba7a2488d3dc034ea54bb461f3c811aa6411d88d0c9d1b3970a7e96256efb23",
+      "meta": {
+        "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
+        "clientBuild": "1.60.1.70840",
+        "collectedOn": {
+          "first": "2026-11-09",
+          "last": "2026-11-21"
+        },
+        "dataset": "npcs",
+        "license": "CC BY 4.0",
+        "product": "wowf",
+        "schemaVersion": 1,
+        "sources": 3
+      },
+      "npcs": {
+        "6491": {
+          "interactions": [
+            "Gossip",
+            "SpiritHealer"
+          ],
+          "lastSeen": "2026-11-07",
+          "levels": [
+            60
+          ],
+          "name": "Spirit Healer",
+          "options": {
+            "96031": {
+              "icon": 132054,
+              "name": "Return me to life."
+            }
+          },
+          "positions": [
+            {
+              "instance": 1,
+              "mapX": 0.574,
+              "mapY": 0.733,
+              "uiMap": 1411,
+              "worldX": -775.4,
+              "worldY": -4997.5
+            },
+            {
+              "instance": 1,
+              "mapX": 0.4415,
+              "mapY": 0.6933,
+              "uiMap": 1411,
+              "worldX": -635.4,
+              "worldY": -4297.2
+            },
+            {
+              "instance": 1,
+              "mapX": 0.5352,
+              "mapY": 0.4451,
+              "uiMap": 1411,
+              "worldX": 239.5,
+              "worldY": -4792.4
+            }
+          ],
+          "sources": 1,
+          "windows": 6
+        }
+      }
+    },
+    "data/wowf/1.60.1.70862/npcs.json": {
+      "sha256": "97e020fd8a4822a3da9c612eb2e7dbb9910c480a231dacecb042324e7df58795",
+      "meta": {
+        "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
+        "clientBuild": "1.60.1.70862",
+        "collectedOn": {
+          "first": "2026-11-09",
+          "last": "2026-11-21"
+        },
+        "dataset": "npcs",
+        "license": "CC BY 4.0",
+        "product": "wowf",
+        "schemaVersion": 1,
+        "sources": 5
+      },
+      "npcs": {
+        "6491": {
+          "interactions": [
+            "Gossip",
+            "SpiritHealer"
+          ],
+          "lastSeen": "2026-11-10",
+          "levels": [
+            60
+          ],
+          "name": "Spirit Healer",
+          "options": {
+            "96031": {
+              "icon": 132054,
+              "name": "Return me to life."
+            }
+          },
+          "positions": [
+            {
+              "instance": 0,
+              "mapX": 0.1997,
+              "mapY": 0.493,
+              "uiMap": 1431,
+              "worldX": -10604.1,
+              "worldY": 294
+            },
+            {
+              "instance": 0,
+              "mapX": 0.5177,
+              "mapY": 0.4964,
+              "uiMap": 1436,
+              "worldX": -10558.3,
+              "worldY": 1204.8
+            },
+            {
+              "instance": 1,
+              "mapX": 0.8056,
+              "mapY": 0.5798,
+              "uiMap": 1440,
+              "worldX": 2444.2,
+              "worldY": -2945.4
+            }
+          ],
+          "sources": 2,
+          "windows": 13
+        }
+      }
+    },
+    "data/wowf/1.60.1.70888/npcs.json": {
+      "sha256": "36521287c59121280868b7c925343b6eb3a0460bd97677a97eb2cd27d4104470",
+      "meta": {
+        "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
+        "clientBuild": "1.60.1.70888",
+        "collectedOn": {
+          "first": "2026-11-20",
+          "last": "2026-11-21"
+        },
+        "dataset": "npcs",
+        "license": "CC BY 4.0",
+        "product": "wowf",
+        "schemaVersion": 1,
+        "sources": 4
+      },
+      "npcs": {
+        "6491": {
+          "interactions": [
+            "Gossip",
+            "SpiritHealer"
+          ],
+          "lastSeen": "2026-11-13",
+          "levels": [
+            60
+          ],
+          "name": "Spirit Healer",
+          "options": {
+            "96031": {
+              "icon": 132054,
+              "name": "Return me to life."
+            }
+          },
+          "positions": [
+            {
+              "instance": 0,
+              "mapX": 0.6377,
+              "mapY": 0.1966,
+              "uiMap": 1424,
+              "worldX": -19.5,
+              "worldY": -973.9
+            },
+            {
+              "instance": 0,
+              "mapX": 0.1581,
+              "mapY": 0.5668,
+              "uiMap": 1433,
+              "worldX": -9395.7,
+              "worldY": -2024.6
+            },
+            {
+              "instance": 0,
+              "mapX": 0.5177,
+              "mapY": 0.496,
+              "uiMap": 1436,
+              "worldX": -10557.4,
+              "worldY": 1204.8
+            }
+          ],
+          "sources": 2,
+          "windows": 10
+        }
+      }
+    },
+    "data/wowf/1.60.1.70938/npcs.json": {
+      "sha256": "c57b5ea2c6fe59cec9a8f0a540ea910156e30e6d9ebab5de45c120ba6bbd297c",
+      "meta": {
+        "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
+        "clientBuild": "1.60.1.70938",
+        "collectedOn": {
+          "first": "2026-11-20",
+          "last": "2026-11-21"
+        },
+        "dataset": "npcs",
+        "license": "CC BY 4.0",
+        "product": "wowf",
+        "schemaVersion": 1,
+        "sources": 8
+      },
+      "npcs": {
+        "6491": {
+          "interactions": [
+            "Gossip",
+            "SpiritHealer"
+          ],
+          "lastSeen": "2026-11-15",
+          "levels": [
+            60
+          ],
+          "name": "Spirit Healer",
+          "options": {
+            "96031": {
+              "icon": 132054,
+              "name": "Return me to life."
+            }
+          },
+          "positions": [
+            {
+              "instance": 0,
+              "mapX": 0.7514,
+              "mapY": 0.5905,
+              "uiMap": 1431,
+              "worldX": -10779.6,
+              "worldY": -1195.5
+            },
+            {
+              "instance": 0,
+              "mapX": 0.1997,
+              "mapY": 0.4916,
+              "uiMap": 1431,
+              "worldX": -10601.6,
+              "worldY": 294.3
+            },
+            {
+              "instance": 0,
+              "mapX": 0.1583,
+              "mapY": 0.5665,
+              "uiMap": 1433,
+              "worldX": -9395.2,
+              "worldY": -2024.8
+            },
+            {
+              "instance": 0,
+              "mapX": 0.1559,
+              "mapY": 0.5644,
+              "uiMap": 1433,
+              "worldX": -9392.2,
+              "worldY": -2019.7
+            },
+            {
+              "instance": 0,
+              "mapX": 0.7588,
+              "mapY": 0.546,
+              "uiMap": 2548,
+              "worldX": -8232.2,
+              "worldY": -5571.6
+            }
+          ],
+          "sources": 2,
+          "windows": 14
+        }
+      }
+    },
+    "data/wowf/1.60.1.70959/npcs.json": {
+      "sha256": "e6e0c78bdc6159efd17c83112497e3d7a562a722d4c2ed31256a4feb5abd1245",
+      "meta": {
+        "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
+        "clientBuild": "1.60.1.70959",
+        "collectedOn": {
+          "first": "2026-11-19",
+          "last": "2026-11-24"
+        },
+        "dataset": "npcs",
+        "license": "CC BY 4.0",
+        "product": "wowf",
+        "schemaVersion": 1,
+        "sources": 10
+      },
+      "npcs": {
+        "6491": {
+          "interactions": [
+            "Gossip",
+            "SpiritHealer"
+          ],
+          "lastSeen": "2026-11-20",
+          "levels": [
+            60
+          ],
+          "name": "Spirit Healer",
+          "options": {
+            "96031": {
+              "icon": 132054,
+              "name": "Return me to life."
+            }
+          },
+          "positions": [
+            {
+              "instance": 0,
+              "mapX": 0.1582,
+              "mapY": 0.5671,
+              "uiMap": 1433,
+              "worldX": -9396,
+              "worldY": -2024.7
+            },
+            {
+              "instance": 0,
+              "mapX": 0.3838,
+              "mapY": 0.0894,
+              "uiMap": 1434,
+              "worldX": -11549.3,
+              "worldY": -228.5
+            },
+            {
+              "instance": 0,
+              "mapX": 0.4936,
+              "mapY": 0.4168,
+              "uiMap": 1437,
+              "worldX": -3296.6,
+              "worldY": -2430.7
+            },
+            {
+              "instance": 2991,
+              "mapX": 0.5499,
+              "mapY": 0.6825,
+              "uiMap": 2521,
+              "worldX": 2425.4,
+              "worldY": 1172.2
+            },
+            {
+              "instance": 2991,
+              "mapX": 0.5534,
+              "mapY": 0.4489,
+              "uiMap": 2521,
+              "worldX": 3291.6,
+              "worldY": 1153
+            }
+          ],
+          "sources": 3,
+          "windows": 14
+        }
+      }
+    },
+    "data/wowf/1.60.1.71037/npcs.json": {
+      "sha256": "107412300bfd7c6b1e039e18828554c1878be31fd4aa026cecf9c87adb107fb5",
+      "meta": {
+        "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
+        "clientBuild": "1.60.1.71037",
+        "collectedOn": {
+          "first": "2026-11-25",
+          "last": "2026-11-30"
+        },
+        "dataset": "npcs",
+        "license": "CC BY 4.0",
+        "product": "wowf",
+        "schemaVersion": 1,
+        "sources": 10
+      },
+      "npcs": {
+        "6491": {
+          "interactions": [
+            "Gossip",
+            "SpiritHealer"
+          ],
+          "lastSeen": "2026-11-22",
+          "levels": [
+            60
+          ],
+          "name": "Spirit Healer",
+          "options": {
+            "96031": {
+              "icon": 132054,
+              "name": "Return me to life."
+            }
+          },
+          "positions": [
+            {
+              "instance": 0,
+              "mapX": 0.4873,
+              "mapY": 0.5559,
+              "uiMap": 1417,
+              "worldX": -1467.5,
+              "worldY": -2621.1
+            },
+            {
+              "instance": 0,
+              "mapX": 0.3838,
+              "mapY": 0.089,
+              "uiMap": 1434,
+              "worldX": -11547.3,
+              "worldY": -228.5
+            }
+          ],
+          "sources": 1,
+          "windows": 6
+        }
+      }
+    },
+    "data/wowf/1.60.1.71091/npcs.json": {
+      "sha256": "fc9a74009f6347cbbea2af6f7b21974905c04c54fd9c9d2c764458fdc440edd9",
+      "meta": {
+        "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
+        "clientBuild": "1.60.1.71091",
+        "collectedOn": {
+          "first": "2026-11-26",
+          "last": "2026-11-30"
+        },
+        "dataset": "npcs",
+        "license": "CC BY 4.0",
+        "product": "wowf",
+        "schemaVersion": 1,
+        "sources": 8
+      },
+      "npcs": {}
+    },
+    "data/wowf/1.60.1.71139/npcs.json": {
+      "sha256": "50a11b56fb8001784b9eb8bb1b96ca7d02ac8a50cb4762d2705bab1db9ae9b4c",
+      "meta": {
+        "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
+        "clientBuild": "1.60.1.71139",
+        "collectedOn": {
+          "first": "2026-11-29",
+          "last": "2026-11-30"
+        },
+        "dataset": "npcs",
+        "license": "CC BY 4.0",
+        "product": "wowf",
+        "schemaVersion": 1,
+        "sources": 9
+      },
+      "npcs": {
+        "6491": {
+          "interactions": [
+            "Gossip",
+            "SpiritHealer"
+          ],
+          "lastSeen": "2026-11-30",
+          "levels": [
+            60
+          ],
+          "name": "Spirit Healer",
+          "options": {
+            "96031": {
+              "icon": 132054,
+              "name": "Return me to life."
+            }
+          },
+          "positions": [
+            {
+              "instance": 0,
+              "mapX": 0.4436,
+              "mapY": 0.4158,
+              "uiMap": 1421,
+              "worldX": 502.4,
+              "worldY": 1586.9
+            },
+            {
+              "instance": 0,
+              "mapX": 0.3013,
+              "mapY": 0.732,
+              "uiMap": 1434,
+              "worldX": -14282.7,
+              "worldY": 298.4
+            },
+            {
+              "instance": 0,
+              "mapX": 0.6203,
+              "mapY": 0.8362,
+              "uiMap": 2548,
+              "worldX": -9170.3,
+              "worldY": -4900.3
+            },
+            {
+              "instance": 0,
+              "mapX": 0.7595,
+              "mapY": 0.5459,
+              "uiMap": 2548,
+              "worldX": -8231.8,
+              "worldY": -5575.2
+            },
+            {
+              "instance": 1,
+              "mapX": 0.548,
+              "mapY": 0.4769,
+              "uiMap": 1444,
+              "worldX": -4576.3,
+              "worldY": 1632.9
+            },
+            {
+              "instance": 1,
+              "mapX": 0.7295,
+              "mapY": 0.449,
+              "uiMap": 1444,
+              "worldX": -4447.2,
+              "worldY": 371.4
+            },
+            {
+              "instance": 2991,
+              "mapX": 0.4027,
+              "mapY": 0.6378,
+              "uiMap": 2521,
+              "worldX": 2591.2,
+              "worldY": 1991.5
+            }
+          ],
+          "sources": 2,
+          "windows": 19
+        }
+      }
+    }
+  },
+  "geometry": {
+    "source": "Data/Crossings.lua",
+    "sha256": "519cc4c13ca1e162629d5075c4efa0e97786eba5f4b9caab2c18a92ce8027bf6",
+    "maps": {
+      "1411": {
+        "name": "Durotar",
+        "west": -1962.4999,
+        "height": 3524.9999,
+        "instance": 1,
+        "width": 5287.4996,
+        "north": 1808.3333
+      },
+      "1417": {
+        "name": "Arathi Highlands",
+        "west": -866.6666,
+        "height": 2399.99997,
+        "instance": 0,
+        "width": 3599.9999000000003,
+        "north": -133.33333
+      },
+      "1420": {
+        "name": "Tirisfal Glades",
+        "west": 3033.3333,
+        "height": 3012.49986,
+        "instance": 0,
+        "width": 4518.7499,
+        "north": 3837.4998
+      },
+      "1421": {
+        "name": "Silverpine Forest",
+        "west": 3449.9998,
+        "height": 2799.9999,
+        "instance": 0,
+        "width": 4199.9998,
+        "north": 1666.6666
+      },
+      "1424": {
+        "name": "Hillsbrad Foothills",
+        "west": 1066.6666,
+        "height": 2133.3333000000002,
+        "instance": 0,
+        "width": 3199.9999,
+        "north": 400
+      },
+      "1431": {
+        "name": "Duskwood",
+        "west": 833.3333,
+        "height": 1800,
+        "instance": 0,
+        "width": 2699.9999,
+        "north": -9716.666
+      },
+      "1433": {
+        "name": "Redridge Mountains",
+        "west": -1681.25,
+        "height": 1447.9159999999993,
+        "instance": 0,
+        "width": 2170.834,
+        "north": -8575
+      },
+      "1434": {
+        "name": "Stranglethorn Vale",
+        "west": 2220.8333,
+        "height": 4254.165999999999,
+        "instance": 0,
+        "width": 6381.2498,
+        "north": -11168.75
+      },
+      "1436": {
+        "name": "Westfall",
+        "west": 3016.6665,
+        "height": 2333.3330000000005,
+        "instance": 0,
+        "width": 3499.9997999999996,
+        "north": -9400
+      },
+      "1437": {
+        "name": "Wetlands",
+        "west": -389.5833,
+        "height": 2756.2500000000005,
+        "instance": 0,
+        "width": 4135.4167,
+        "north": -2147.9165
+      },
+      "1439": {
+        "name": "Darkshore",
+        "west": 2941.6665,
+        "height": 4366.666500000001,
+        "instance": 1,
+        "width": 6549.9998,
+        "north": 8333.333
+      },
+      "1440": {
+        "name": "Ashenvale",
+        "west": 1699.9999,
+        "height": 3843.7499000000003,
+        "instance": 1,
+        "width": 5766.6664,
+        "north": 4672.9165
+      },
+      "1444": {
+        "name": "Feralas",
+        "west": 5441.6665,
+        "height": 4633.3330000000005,
+        "instance": 1,
+        "width": 6949.9998000000005,
+        "north": -2366.6665
+      },
+      "2521": {
+        "name": "Zephras Isle",
+        "west": 4231.25,
+        "height": 3708.333,
+        "instance": 2991,
+        "width": 5562.5,
+        "north": 4956.25
+      },
+      "2548": {
+        "name": "Riverglades",
+        "west": -1891.666,
+        "height": 3233.334,
+        "instance": 0,
+        "width": 4850,
+        "north": -6466.666
+      }
+    }
+  }
+}

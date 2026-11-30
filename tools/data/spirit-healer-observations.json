@@ -1,0 +1,23 @@
+[
+  {
+    "location": {
+      "id": "observed:2548:riverglades-1",
+      "name": "Spirit Healer",
+      "mapID": 2548,
+      "x": 0.75978654623032,
+      "y": 0.54541665315628,
+      "source": "player-confirmed-release",
+      "factionStatus": "unknown"
+    },
+    "evidence": {
+      "observer": "Mosswick",
+      "date": "2026-11-30",
+      "zone": "Riverglades",
+      "api": "C_DeathInfo.GetDeathReleasePosition(2548)",
+      "beforeRelease": [0.75978654623032, 0.54541665315628],
+      "afterRelease": [0.75978654623032, 0.54541665315628],
+      "playerScreenshotPercent": [76.0, 54.5],
+      "note": "Player confirmed arrival at spirit healer. Exact NPC position not measured separately. Character faction not supplied."
+    }
+  }
+]

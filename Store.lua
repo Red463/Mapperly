@@ -1,5 +1,5 @@
 local _, A = ...
-A.categories = { 'mail', 'inn', 'dungeon', 'flight', 'transport', 'portal', 'border', 'notes' }
+A.categories = { 'mail', 'inn', 'dungeon', 'spirithealer', 'flight', 'transport', 'portal', 'border', 'notes' }
 local defaults = { compact=true, scale=1, questPane=false, locked=false, coordinates=true, reveal=false, iconSize=18, alpha=1, movingAlpha=.65 }
 A.noteIcons={'note_enemy','note_chest','note_poi','note_scenic','note_building','note_danger','note_camp','note_meeting','note_resource','note_fishing','note_cave','note_travel'}
 A.noteIconNames={note_enemy='Enemy',note_chest='Chest / loot',note_poi='POI',note_scenic='Scenic spot',note_building='Building',note_danger='Avoid area',note_camp='Camp / rest',note_meeting='Meeting point',note_resource='Resources',note_fishing='Fishing',note_cave='Cave',note_travel='Travel / route'}

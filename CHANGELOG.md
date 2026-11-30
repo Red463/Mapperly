@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.9 - 2026-11-30
+
+- Find 83 bundled spirit healer locations on the world map, including two in Riverglades. Look for the new winged spirit icon and hover for coordinates.
+- Spirit healers appear on zone maps by default. Use **Filters → Layers → Spirit healers** to hide them or show them on continent maps.
+
 ## 1.2.8 - 2026-11-26
 
 - Walking routes to and from Farholde Keep in Riverglades now use the bridge over the river, including when swimming is disabled.

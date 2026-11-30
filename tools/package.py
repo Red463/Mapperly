@@ -18,6 +18,8 @@ source_files.update({'tools/build_water.py','tools/data/water-manifest.json','to
 source_files.update({'tools/build_trams.py','tools/data/native-tram-service-70959.json','tools/data/native-tram-exits-70959.json'})
 source_files.update({'tools/build_release_notes.py'})
 source_files.update({'tools/build_service_directory.py','tools/build_vendor_goods.py'})
+source_files.update({'tools/build_spirit_healers.py','tools/data/spirit-healer-observations.json','tests/spirit_healers_builder.py'})
+source_files.update({'tools/import_spirit_healer_community.py','tools/data/spirit-healer-community.json'})
 root_docs={'LICENSE','README.md','NOTICE.md','CHANGELOG.md','Mapperly.toc'}
 with ZipFile(out,'w',ZIP_DEFLATED) as archive:
     for path in sorted(root.rglob('*')):

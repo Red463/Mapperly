@@ -660,7 +660,7 @@ A.ApplyLayout();assert(A.layoutPending)
 ''')
 print('PASS: standalone services without Questie, Forever projection, faction filtering, discovery persistence/deduplication; Lua syntax, settings, native pins, sizing, opacity and locate ping')
 from PIL import Image
-marker_names=['Boat','Zeppelin','Airship','Portal','Dungeon','Mail','Note','ZoneExit','Hearthstone','FlightMaster','Quest','Destination']
+marker_names=['Boat','Zeppelin','Airship','Portal','Dungeon','Mail','Note','ZoneExit','Hearthstone','FlightMaster','Quest','Destination','SpiritHealer']
 marker_names += ['Note'+name for name in ['Enemy','Chest','POI','Scenic','Building','Danger','Camp','Meeting','Resource','Fishing','Cave','Travel']]
 for name in marker_names:
     path=root/'Media/Markers'/f'{name}.tga'
@@ -678,7 +678,7 @@ for folder,size in [('Small',32),('Medium',64)]:
             for point in [(0,0),(size-1,0),(0,size-1),(size-1,size-1)]: assert icon.getpixel(point)[3]==0
         assert path.read_bytes()[2]==2
     assert len(list((root/'Media/Markers'/folder).glob('*.tga')))==len(marker_names)
-print('PASS: 72 WoW marker textures, size variants, transparent corners and valid TGA encoding')
+print(f'PASS: {len(marker_names)*3} WoW marker textures, size variants, transparent corners and valid TGA encoding')
 toolbar_names=['Locate','AddNote','Filters','Reveal','Lock','Settings','Resize','Compact','Close','ParentMap','Quest','Services']
 for folder,size in [('',128),('Medium',64),('Small',32)]:
     for name in toolbar_names:

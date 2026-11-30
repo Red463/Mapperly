@@ -25,7 +25,7 @@ end
 function A.PinsForMap(map)
     A.LoadServices(map)
     local pins={};local faction=UnitFactionGroup('player')=='Horde' and 'H' or 'A'
-    for _,source in ipairs({A.PlacesForMap(map),A.ServicePins[map] or {},A.db.observed,A.db.notes}) do
+    for _,source in ipairs({A.PlacesForMap(map),A.ServicePins[map] or {},A.SpiritHealerPinsForMap and A.SpiritHealerPinsForMap(map) or {},A.db.observed,A.db.notes}) do
         for _,p in ipairs(source) do
             if A.ValidPin(p) and p.map==map and (not p.access or p.access:find(faction,1,true)) then
                 local duplicate=false

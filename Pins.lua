@@ -1,6 +1,6 @@
 local _, A = ...
 local media='Interface\\AddOns\\Mapperly\\Media\\Markers\\'
-local textures={mail='Mail',inn='Hearthstone',dungeon='Dungeon',flight='FlightMaster',transport='Boat',portal='Portal',border='ZoneExit',notes='Note',quest='Quest',navigation='Destination'}
+local textures={mail='Mail',inn='Hearthstone',dungeon='Dungeon',spirithealer='SpiritHealer',flight='FlightMaster',transport='Boat',portal='Portal',border='ZoneExit',notes='Note',quest='Quest',navigation='Destination'}
 for key,name in pairs({enemy='Enemy',chest='Chest',poi='POI',scenic='Scenic',building='Building',danger='Danger',camp='Camp',meeting='Meeting',resource='Resource',fishing='Fishing',cave='Cave',travel='Travel'}) do textures['note_'..key]='Note'..name end
 local transports={boat='Boat',zeppelin='Zeppelin',airship='Airship'}
 function A.SetPinTexture(texture,category,kind,size)
