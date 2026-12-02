@@ -12,6 +12,12 @@ lua.execute('''
 local db=A.InitStore({scale=99, movingAlpha=-1, filters={mail=false}, notes=false})
 assert(A.InitStore({}).iconSize==18)
 assert(A.InitStore({iconSize=24}).iconSize==24,'saved marker sizes must remain intact')
+local pingDefaults=A.InitStore({})
+assert(pingDefaults.locationPingDuration==.8 and pingDefaults.locationPingCount==3 and not pingDefaults.locationPingColor)
+local savedPing=A.InitStore({locationPingDuration=1.2,locationPingCount=5,locationPingColor={.9,.2,.1}})
+assert(savedPing.locationPingDuration==1.2 and savedPing.locationPingCount==5 and savedPing.locationPingColor[1]==.9)
+local invalidPing=A.InitStore({locationPingDuration=0,locationPingCount=99,locationPingColor={1,'red',0}})
+assert(invalidPing.locationPingDuration==.3 and invalidPing.locationPingCount==6 and not invalidPing.locationPingColor)
 local sections = A.InitStore({collapsedServiceSections={vendor=true,trainer='true',invalid=true}}).collapsedServiceSections
 assert(sections.vendor and not sections.trainer and not sections.invalid)
 assert(not next(A.InitStore({collapsedServiceSections=false}).collapsedServiceSections))
@@ -247,7 +253,17 @@ edit:GetScript('OnEscapePressed')()
 assert(not editor:IsShown() and #A.db.notes==notesBefore+2,'Escape must close without saving')
 A.map.GetMapID=savedGetMapID;A.map.SetMapID=savedSetMapID
 C_Map.GetPlayerMapPosition=savedPosition
-A.controls.settings:GetScript('OnClick')()
+local pingSettingsButtons={}
+do
+ local originalAction=A.Dialogs.Action
+ A.Dialogs.Action=function(parent,label,...)
+    local button=originalAction(parent,label,...)
+    if label=='My Location' or label=='Reset defaults' then pingSettingsButtons[label]=button end
+    return button
+ end
+ A.controls.settings:GetScript('OnClick')()
+ A.Dialogs.Action=originalAction
+end
 assert(A.settingsWindow and A.settingsWindow:IsShown(),'settings action must open a dedicated window')
 assert(A.controls.quests:GetParent()==A.actionRail,'quest toggle must join the right-side icon rail')
 assert(A.bar:GetHeight()==26 and A.controls.filters:GetHeight()==28,'Default must keep only the native title strip')
@@ -366,6 +382,84 @@ C_Map.GetBestMapForUnit=function() return 1416 end
 for click=1,3 do A.controls.locate:GetScript('OnClick')();assert(pingCount==click,'each same-zone click must restart player ping') end
 selectedMap=1431;A.controls.locate:GetScript('OnClick')()
 assert(selectedMap==1416 and pingCount==4,'cross-zone locate must still navigate and ping')
+do
+ local canvas=A.map:GetCanvas()
+ local originalFrame,originalPosition=CreateFrame,C_Map.GetPlayerMapPosition
+ local originalScale=canvas.GetEffectiveScale
+ local ping,ring
+ CreateFrame=function(kind,name,parent,...)
+    local frame=originalFrame(kind,name,parent,...)
+    if kind=='Frame' and parent==canvas then ping=frame end
+    if kind=='Texture' and parent==ping then ring=frame end
+    return frame
+ end
+ local x,y=.25,.75
+ C_Map.GetPlayerMapPosition=function(id,unit)
+    assert(id==selectedMap and unit=='player')
+    return {GetXY=function() return x,y end}
+ end
+ A.controls.locate:GetScript('OnClick')()
+ assert(ping and ping:IsShown() and not ping.mouse and ring,'locate must show a noninteractive ring on the map canvas')
+ assert(pingCount==4,'the ring replaces the native ping when coordinates are available')
+ assert(ping.point[4]==x*canvas:GetWidth() and ping.point[5]==-y*canvas:GetHeight(),'the ring must start at the player coordinates')
+ local initialSize=ring:GetWidth()
+ local update=ping:GetScript('OnUpdate')
+ x=.5
+ update(ping,.2)
+ assert(ping.point[4]==x*canvas:GetWidth() and ring:GetWidth()>initialSize,'the ring must expand and follow the player')
+ A.controls.locate:GetScript('OnClick')()
+ assert(ring:GetWidth()==initialSize,'clicking again must restart the animation')
+ canvas.GetEffectiveScale=function() return 2*UIParent:GetEffectiveScale() end
+ A.controls.locate:GetScript('OnClick')()
+ assert(ring:GetWidth()*2==initialSize,'zooming must preserve the ring size on screen')
+ canvas.GetEffectiveScale=originalScale
+ selectedMap=1431;update(ping,.1)
+ assert(not ping:IsShown(),'changing maps must end the ping')
+ A.controls.locate:GetScript('OnClick')();update(ping,3)
+ assert(not ping:IsShown(),'the ring must disappear when the animation ends')
+ A.controls.locate:GetScript('OnClick')()
+ A.map:GetScript('OnHide')(A.map)
+ assert(not ping:IsShown(),'closing the map must clear the ping')
+
+ local settings=A.settingsControls
+ local duration,count,colour=settings.locationPingDuration,settings.locationPingCount,settings.locationPingColor
+ assert(duration and count and colour,'settings must expose the ping duration, count and colour')
+ local tab,reset=pingSettingsButtons['My Location'],pingSettingsButtons['Reset defaults']
+ A.ShowSettings()
+ assert(tab:IsVisible() and not duration:IsVisible(),'ping settings must be reachable from Display')
+ tab:GetScript('OnClick')()
+ assert(tab.active and duration:IsVisible() and count:IsVisible() and colour:IsVisible())
+ duration:SetValue(12)
+ count:SetValue(2)
+ assert(A.db.locationPingDuration==1.2 and A.db.locationPingCount==2)
+ assert(duration.valueText:GetText()=='1.2 s' and count.valueText:GetText()=='2')
+ local originalPicker,pickerInfo=ColorPickerFrame
+ ColorPickerFrame={
+    SetupColorPickerAndShow=function(_,info) pickerInfo=info end,
+    GetColorRGB=function() return .95,.2,.1 end,
+ }
+ colour:GetScript('OnClick')()
+ pickerInfo.swatchFunc()
+ assert(A.db.locationPingColor[1]==.95 and colour.swatch.color[2]==.2,'picker must save and show the selected colour')
+ A.controls.locate:GetScript('OnClick')()
+ assert(ping.centerRing.vertexColor[1]==.95 and ring.vertexColor[3]==.1,'both rings must use the selected tint')
+ update(ping,1.19)
+ assert(ping:IsShown() and ring:GetWidth()>initialSize)
+ update(ping,.01)
+ assert(ping:IsShown() and ring:GetWidth()==initialSize,'the second pulse must start after 1.2 seconds')
+ update(ping,1.2)
+ assert(not ping:IsShown(),'the selected pulse count must end the effect after two pulses')
+ pickerInfo.cancelFunc()
+ assert(not A.db.locationPingColor and colour.swatch.color[3]==1,'cancelling the picker must restore the original cyan')
+ pickerInfo.swatchFunc()
+ reset:GetScript('OnClick')()
+ assert(not A.db.locationPingColor and duration.value==8 and count.value==3,'reset must restore the original settings')
+ A.controls.locate:GetScript('OnClick')()
+ assert(ping.centerRing.vertexColor[2]==1 and ring.vertexColor[1]==1,'returning to cyan must restore the original texture colours')
+ A.StopPlayerLocationPing()
+ ColorPickerFrame=originalPicker
+ CreateFrame,C_Map.GetPlayerMapPosition=originalFrame,originalPosition
+end
 A.map.SetMapID=oldSetMapID;A.map.GetMapID=oldGetMapID
 assert(A.controls.quests.point[1]=='TOP')
 assert(A.controls.quests.icon.texture=='Interface\\\\AddOns\\\\Mapperly\\\\Media\\\\Toolbar\\\\Small\\\\Quest')

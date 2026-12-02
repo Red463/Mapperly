@@ -25,6 +25,9 @@ function A.SyncSettings()
         elseif c.kind=='check' then c:SetChecked(A.db[key])
         elseif c.kind=='filter' then c:SetChecked(A.db.filters[key])
         elseif c.kind=='continent' then c:SetChecked(A.db.continentFilters[c.category])
+        elseif c.kind=='color' then
+            local r,g,b=unpack(A.db[key] or c.defaultColor)
+            c.swatch:SetColorTexture(r,g,b,1)
         else c:SetValue(A.db[key]*c.factor);c.valueText:SetText(c.format(A.db[key]*c.factor)) end
     end
     for name,b in pairs(A.themeChoices or {}) do b.active=A.db.theme==name;b:UpdateVisual() end
@@ -73,24 +76,60 @@ local function slider(parent,key,text,x,y,width,lo,hi,step,factor,layout,format)
         v=math.max(lo,math.min(hi,math.floor((v-lo)/step+.5)*step+lo))
         A.db[key]=v/factor;s.valueText:SetText(format(v))
         if key=='iconSize' then A.UpdateMarkerPreview() end
-        changed(layout)
+        if layout~=nil then changed(layout) end
+    end)
+end
+
+local function buildLocationPing(page)
+    local U=A.Dialogs
+    local options=A.locationPingOptions
+    local pulse,count=options.duration,options.count
+    local card=U.Card(page,10,117,306,136)
+    local colour=U.Action(card,'Ring colour',10,10,126,function()
+        local picker=ColorPickerFrame
+        if not picker or not picker.SetupColorPickerAndShow then return end
+        local original=A.db.locationPingColor
+        local r,g,b=unpack(original or options.color)
+        picker:SetupColorPickerAndShow({r=r,g=g,b=b,hasOpacity=false,
+            swatchFunc=function() A.db.locationPingColor={picker:GetColorRGB()};A.SyncSettings() end,
+            cancelFunc=function() A.db.locationPingColor=original;A.SyncSettings() end})
+    end)
+    local swatch=U.Card(card,145,11,26,26):CreateTexture(nil,'ARTWORK')
+    swatch:SetPoint('TOPLEFT',2,-2);swatch:SetPoint('BOTTOMRIGHT',-2,2)
+    colour.kind,colour.defaultColor,colour.swatch='color',options.color,swatch
+    A.settingsControls.locationPingColor=colour
+    slider(card,'locationPingDuration','Duration per pulse',10,51,134,pulse.min*10,pulse.max*10,1,10,nil,
+        function(v) return string.format('%.1f s',v/10) end)
+    slider(card,'locationPingCount','Pulse count',162,51,134,count.min,count.max,1,1,nil,tostring)
+    U.Action(card,'Reset defaults',10,98,126,function()
+        A.db.locationPingColor=nil
+        A.db.locationPingDuration=pulse.default
+        A.db.locationPingCount=count.default
+        A.SyncSettings()
     end)
 end
 
 local function buildDisplay(display)
     local U=A.Dialogs
-    local general=CreateFrame('Frame',nil,display);general:SetAllPoints(display)
-    local sizes=CreateFrame('Frame',nil,display);sizes:SetAllPoints(display)
-    local tabs={}
-    local function selectSize(selected)
-        general:SetShown(not selected);sizes:SetShown(selected)
-        tabs.general.active=not selected;tabs.general:UpdateVisual()
-        tabs.sizes.active=selected;tabs.sizes:UpdateVisual()
+    local tabs,pages={},{}
+    local function selectDisplay(selected)
+        for key,page in pairs(pages) do
+            page:SetShown(key==selected)
+            tabs[key].active=key==selected
+            tabs[key]:UpdateVisual()
+        end
     end
-    tabs.general=U.Action(display,'General',10,84,151,function() selectSize(false) end,'choice')
-    tabs.sizes=U.Action(display,'Size & opacity',165,84,151,function() selectSize(true) end,'choice')
-    selectSize(false)
+    for _,key in ipairs({'general','sizes','location'}) do
+        local page=CreateFrame('Frame',nil,display);page:SetAllPoints(display)
+        pages[key]=page
+    end
+    tabs.general=U.Action(display,'General',10,84,88,function() selectDisplay('general') end,'secondary')
+    tabs.sizes=U.Action(display,'Size & opacity',102,84,108,function() selectDisplay('sizes') end,'secondary')
+    tabs.location=U.Action(display,'My Location',214,84,102,function() selectDisplay('location') end,'secondary')
+    selectDisplay('general')
+    buildLocationPing(pages.location)
 
+    local general=pages.general
     local theme=U.Card(general,10,117,306,60)
     U.Label(theme,'Appearance theme',8,5,'GameFontNormal')
     A.themeChoices={}
@@ -105,7 +144,7 @@ local function buildDisplay(display)
     check(map,'questPane','Show quest log',149,54,true)
     U.Action(general,'Reset map position',10,286,171,function() A.ResetMapPosition();changed(false) end)
 
-    local card=U.Card(sizes,10,117,306,163)
+    local card=U.Card(pages.sizes,10,117,306,163)
     local percent=function(v) return string.format('%d%%',v) end
     slider(card,'scale','Compact map',10,10,134,50,110,1,100,true,percent)
     slider(card,'iconSize','Marker size',162,10,134,12,36,1,1,false,function(v) return string.format('%d px',v) end)

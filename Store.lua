@@ -1,6 +1,12 @@
 local _, A = ...
 A.categories = { 'mail', 'inn', 'dungeon', 'spirithealer', 'flight', 'transport', 'portal', 'border', 'notes' }
 local defaults = { compact=true, scale=1, questPane=false, locked=false, coordinates=true, reveal=false, iconSize=18, alpha=1, movingAlpha=.65 }
+local locationPing = {
+    color={56/255,225/255,1},
+    duration={min=.3,max=2,default=.8},
+    count={min=1,max=6,default=3},
+}
+A.locationPingOptions=locationPing
 A.noteIcons={'note_enemy','note_chest','note_poi','note_scenic','note_building','note_danger','note_camp','note_meeting','note_resource','note_fishing','note_cave','note_travel'}
 A.noteIconNames={note_enemy='Enemy',note_chest='Chest / loot',note_poi='POI',note_scenic='Scenic spot',note_building='Building',note_danger='Avoid area',note_camp='Camp / rest',note_meeting='Meeting point',note_resource='Resources',note_fishing='Fishing',note_cave='Cave',note_travel='Travel / route'}
 local legacyIcons={notes='Note',inn='Inn',mail='Mailbox',flight='Flight master',dungeon='Dungeon',portal='Portal',quest='Quest',navigation='Destination',transport='Boat',border='Zone exit'}
@@ -68,6 +74,17 @@ function A.InitStore(raw)
     if db.layoutVersion~=2 then db.scale=1;db.position=nil;db.layoutVersion=2 end
     db.scale=A.Number(db.scale,.5,1.1,1)
     db.iconSize=A.Number(db.iconSize,12,36,18)
+    local pulse, count = locationPing.duration, locationPing.count
+    db.locationPingDuration=math.floor(10*A.Number(db.locationPingDuration,pulse.min,pulse.max,pulse.default)+.5)/10
+    db.locationPingCount=math.floor(A.Number(db.locationPingCount,count.min,count.max,count.default)+.5)
+    local color=db.locationPingColor
+    for i=1,3 do
+        local channel=type(color)=='table' and color[i]
+        if type(channel)~='number' or not (channel>=0 and channel<=1) then
+            db.locationPingColor=nil
+            break
+        end
+    end
     local collapsed = type(db.collapsedServiceSections)=='table' and db.collapsedServiceSections or {}
     db.collapsedServiceSections = {}
     for _,section in ipairs({'vendor','repair','trainer','inn','flight','mail'}) do

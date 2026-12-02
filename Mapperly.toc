@@ -2,7 +2,7 @@
 ## Title: Mapperly
 ## Notes: Native world map improvements. /mapperly
 ## Author: Tom
-## Version: 1.2.10
+## Version: 1.2.11
 ## IconTexture: Interface\AddOns\Mapperly\Media\Icon32
 ## SavedVariables: MapperlyDB
 ## OptionalDeps: Blizzard_WorldMap, Gatherly, RareScanner
@@ -96,6 +96,7 @@ JourneyView.lua
 BoatLinks.lua
 MinimapRoute.lua
 MapInteractions.lua
+PlayerLocationPing.lua
 Map.lua
 Commands.lua
 Core.lua

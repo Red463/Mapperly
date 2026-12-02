@@ -72,11 +72,12 @@ local function current()
     if not id then return end
     A.map:SetMapID(id)
     if A.map.ResetZoom then A.map:ResetZoom(true) end
+    local shown=A.StartPlayerLocationPing(id)
     if A.map.EnumeratePinsByTemplate then
         for pin in A.map:EnumeratePinsByTemplate('GroupMembersPinTemplate') do
             if pin.StopPlayerPing then pin:StopPlayerPing() end
             if pin.UpdatePlayerPins then pin:UpdatePlayerPins() end
-            if pin.StartPlayerPing then pin:StartPlayerPing(2,.25) end
+            if not shown and pin.StartPlayerPing then pin:StartPlayerPing(2,.25) end
         end
     end
 end
@@ -254,7 +255,7 @@ function A.AttachMap()
         local info=C_Map.GetMapInfo and C_Map.GetMapInfo(f:GetMapID())
         if info and info.parentMapID and info.parentMapID>0 then f:SetMapID(info.parentMapID) end
     end,10)
-    control('locate','Locate','My location: return to your zone and ping your arrow',current)
+    control('locate','Locate','My location: return to your zone and highlight your arrow',current)
     drawerControl('navigate','Navigate','destinations',function() A.ShowNavigationInput(nil,'navigate') end)
     drawerControl('notes','AddNote','map notes',function()
         local id=f:GetMapID();local pos=id and C_Map.GetPlayerMapPosition(id,'player')
@@ -289,6 +290,7 @@ function A.AttachMap()
     A.AttachZoneLevels()
     if type(f.AdjustOverlayFrames)=='function' then hooksecurefunc(f,'AdjustOverlayFrames',A.PositionMapPinButton) end
     f:HookScript('OnShow',function() A.UpdateOpacity(true);A.ApplyLayout(true);A.Refresh() end)
+    f:HookScript('OnHide',A.StopPlayerLocationPing)
     if f.SetMapID then hooksecurefunc(f,'SetMapID',A.Refresh) end
     if f.Maximize then hooksecurefunc(f,'Maximize',function() if not A.applying then A.db.compact=false;A.ApplyLayout() end end) end
     if f.Minimize then hooksecurefunc(f,'Minimize',function() if not A.applying then A.db.compact=true;A.ApplyLayout() end end) end
