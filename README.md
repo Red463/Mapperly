@@ -4,7 +4,7 @@
 
 A cleaner world map for **WoW Forever**. Compact and enlarged views, painted location markers, custom notes and coordinate navigation, styled to fit the original game.
 
-**Version: 1.2.10** | **Interface: 16001**
+**Version: 1.2.12** | **Interface: 16001**
 
 [Download the latest release](https://github.com/Red463/Mapperly/releases/latest) | [Report an issue](https://github.com/Red463/Mapperly/issues)
 
@@ -14,7 +14,7 @@ Mapperly shows 83 bundled spirit healer locations on zone maps by default. Use t
 
 ## Installation
 
-1. Download **Mapperly-1.2.10.zip** from the release page.
+1. Download **Mapperly-1.2.12.zip** from the release page.
 2. Extract the `Mapperly` folder into your WoW Forever `Interface/AddOns` directory.
 3. Restart the game or run `/reload` when updating an existing installation.
 4. Open the world map with **M**.

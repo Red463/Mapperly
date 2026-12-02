@@ -1,3 +1,3 @@
 -- Generated from docs/release-highlights.md; keep current with the TOC.
 local _,A=...
-A.ReleaseNotes={version="1.2.11",changes={"Click My Location to highlight your player arrow with three expanding cyan rings. The rings follow your character and stay the same size on screen as you zoom.","In Settings → Display → My Location, choose a ring colour, set each pulse to 0.3–2.0 seconds, and choose 1–6 pulses. Reset defaults restores cyan and three 0.8-second pulses."}}
+A.ReleaseNotes={version="1.2.12",changes={"The world-map header now uses Mapperly’s new map-and-compass emblem.","Look for the gold M badge in the WoW add-on list and in standalone Mapperly windows.","The project README now shows the full Mapperly wordmark."}}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.12 - 2026-12-02
+
+- The world-map header now uses Mapperly’s new map-and-compass emblem.
+- Look for the gold M badge in the WoW add-on list and in standalone Mapperly windows.
+- The project README now shows the full Mapperly wordmark.
+
 ## 1.2.11 - 2026-12-02
 
 - Click My Location to highlight your player arrow with three expanding cyan rings. The rings follow your character and stay the same size on screen as you zoom.

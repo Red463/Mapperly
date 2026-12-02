@@ -36,7 +36,7 @@ function T.RefreshMapMaterials()
     if A.footer then T.MapMaterial(A.footer,'footer') end
     if A.actionRail then T.MapMaterial(A.actionRail,'rail') end
 end
-local function chrome(f,title)
+local function chrome(f,title,portraitAsset)
     if f.themeChrome then return f.themeChrome end
     local ok,c=pcall(CreateFrame,'Frame',nil,f,'PortraitFrameTemplate')
     local fallback=not ok or not object(c)
@@ -59,7 +59,7 @@ local function chrome(f,title)
     local portrait=object(c.portrait) and c.portrait or object(container.portrait) and container.portrait
     if not portrait then portrait=c:CreateTexture(nil,'ARTWORK') end
     portrait:ClearAllPoints();portrait:SetPoint('CENTER',container,'TOPLEFT',26,-24);portrait:SetSize(58,58)
-    portrait:SetTexture('Interface\\AddOns\\Mapperly\\Media\\Portrait')
+    portrait:SetTexture('Interface\\AddOns\\Mapperly\\Media\\'..(portraitAsset or 'Portrait'))
     portrait:SetTexCoord(0,1,0,1);portrait:SetVertexColor(1,1,1,1)
     if object(c.PortraitContainer) and object(c.PortraitContainer.CircleMask) then
         local mask=c.PortraitContainer.CircleMask
@@ -212,7 +212,7 @@ function T.ButtonRole(b,role) b.themeButtonRole=role;b:UpdateVisual();return b e
 function T.MapChrome(parent)
     local trim=CreateFrame('Frame',nil,parent);trim:SetAllPoints(parent);trim:EnableMouse(false)
     trim:SetFrameStrata('HIGH');trim:SetFrameLevel(parent:GetFrameLevel()+140)
-    local c=chrome(trim,A.version and 'Mapperly '..A.version or 'Mapperly')
+    local c=chrome(trim,A.version and 'Mapperly '..A.version or 'Mapperly','MapPortrait')
     if object(c.Bg) then c.Bg:Hide() end
     -- PortraitFrame's NineSlice normally uses an elevated frame level. Keep
     -- map trim below our right-hand controls rather than covering their edges.
