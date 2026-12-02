@@ -134,5 +134,5 @@ def literal(v):
 
 if __name__=='__main__':
     data=compile_data(ROOT/'tools/data/native-local-transports-70959.json')
-    (ROOT/'Data/LocalTransports.lua').write_text('-- Native manual lift handoffs; see LocalTransports-SOURCES.md.\nlocal _,A=...\nA.LocalTransportData='+literal(data)+'\n',encoding='utf8')
+    (ROOT/'Data/LocalTransports.lua').write_text('-- Native manual lift handoffs; see LocalTransports-SOURCES.md.\nlocal _,A=...\nA.LocalTransportData='+literal(data)+'\n',encoding='utf8',newline='\n')
     print('Manual lifts:',len(data['edges']),'directed links; tram withheld pending station verification')

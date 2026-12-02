@@ -123,7 +123,7 @@ assert(not footer.mapperlyBrownBase:IsShown() and not rail.mapperlyBrownBase:IsS
 assert(zone.fontPath=='OriginalFont.ttf' and zone.fontSize==12 and zone.fontFlags=='','Original must restore the heading font')
 A.mapThemeTrim=previousTrim
 UIParent:SetSize(800,600);A.ShowSettings()
-assert(settings:GetWidth()==333 and settings:GetHeight()==320 and settings.scale==1,'standalone settings must use the compact drawer layout at normal scale')
+assert(settings:GetWidth()==333 and settings:GetHeight()==343 and settings.scale==1,'standalone settings must fit nine layer rows and footer actions at normal scale')
 for _,button in pairs(A.themeChoices) do
  assert(button.point[4]+button:GetWidth()<=button:GetParent():GetWidth(),'theme choices must fit their card')
 end

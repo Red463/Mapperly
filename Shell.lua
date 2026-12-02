@@ -24,20 +24,23 @@ function A.SaveMapPosition()
     local y=top*ratio-(UIParent:GetTop() or UIParent:GetHeight())
     if A.Number(x,-10000,10000,nil)==x and A.Number(y,-10000,10000,nil)==y then
         A.db[positionKey()]={x=x,y=y}
+        A.layoutX,A.layoutY=x,y
     end
 end
 function A.PositionMap()
     if A.dragging then return end
     local f=A.map
     local sw,sh=UIParent:GetWidth(),UIParent:GetHeight()
+    local width,height=A.layoutWidth or f:GetWidth(),A.layoutHeight or f:GetHeight()
     -- Native portrait/trim extends beyond the logical frame rectangle.
     local side,bottom,top=12,12,16
     f:SetClampedToScreen(true);f:SetClampRectInsets(-side,side,top,-bottom)
     local p=A.db[positionKey()]
-    local x=p and p.x or (sw-f:GetWidth())/2
-    local y=p and p.y or -(sh-f:GetHeight())/2
-    x=math.max(side,math.min(sw-f:GetWidth()-side,x))
-    y=math.min(-top,math.max(f:GetHeight()+bottom-sh,y))
+    local x=p and p.x or (sw-width)/2
+    local y=p and p.y or -(sh-height)/2
+    x=math.max(side,math.min(sw-width-side,x))
+    y=math.min(-top,math.max(height+bottom-sh,y))
+    A.layoutX,A.layoutY=x,y
     f:ClearAllPoints();f:SetPoint('TOPLEFT',UIParent,'TOPLEFT',x,y)
 end
 function A.ResetMapPosition()
@@ -102,12 +105,13 @@ function A.SelectQuestPane(shown)
     if A.map then A.ApplyLayout() end
     if A.SyncSettings then A.SyncSettings() end
 end
-function A.LayoutShell()
+function A.LayoutShell(deferNativePane)
     local f=A.map
     A.headerHeight=A.db.theme=='gatherly' and 26 or 42
     for _,key in ipairs({'BorderFrame','BlackoutFrame','NavBar','SidePanelToggle','WorldMapTrackingOptionsButton'}) do A.HideChrome(f[key]) end
     local showQuests=A.QuestPaneSelected()
-    if f.SetQuestLogPanelShown then f:SetQuestLogPanelShown(showQuests) end
+    A.layoutQuestPane=not not showQuests
+    if not deferNativePane and f.SetQuestLogPanelShown then f:SetQuestLogPanelShown(showQuests) end
     local sw,sh=UIParent:GetWidth(),UIParent:GetHeight()
     local width=sw*(A.db.compact and math.min(.86,.76*A.db.scale) or .92)
     local height=sh*(A.db.compact and math.min(.84,.78*A.db.scale) or .90)
@@ -129,14 +133,15 @@ function A.LayoutShell()
         local minimum=math.min(maximum,math.max(360,((A.minimumRailHeight or 374)-strips)*1.5,pane>0 and 345*1.5 or 0))
         mapWidth=math.min(maximum,math.max(minimum,mapWidth))
     end
-    f:SetScale(1);f:SetSize(mapWidth+pane+A.railWidth+2*inset,mapWidth/1.5+strips)
+    A.layoutWidth,A.layoutHeight=mapWidth+pane+A.railWidth+2*inset,mapWidth/1.5+strips
+    f:SetScale(1);f:SetSize(A.layoutWidth,A.layoutHeight)
     if A.actionRail then
         -- On unusually small screens the native-width quest pane may prevent
         -- the full-height minimum; shrink only the rail to keep every action.
         local top=A.db.theme=='gatherly' and A.headerHeight or 0;A.railTopOffset=top
         A.actionRail:ClearAllPoints();A.actionRail:SetPoint('TOPRIGHT',f,'TOPRIGHT',-inset,-top)
         A.actionRail:SetPoint('BOTTOMRIGHT',f,'BOTTOMRIGHT',-inset,inset)
-        A.actionRail:SetScale(math.min(1,(f:GetHeight()-inset-top-8)/((A.minimumRailHeight or 374)-8)))
+        A.actionRail:SetScale(math.min(1,(A.layoutHeight-inset-top-8)/((A.minimumRailHeight or 374)-8)))
     end
     local scroll=f.ScrollContainer
     if frame(scroll) then
@@ -144,7 +149,7 @@ function A.LayoutShell()
         scroll:SetPoint('BOTTOMRIGHT',f,'BOTTOMRIGHT',-pane-A.railWidth-inset,A.footerHeight+inset)
     end
     if services and not A.servicesPanel then A.servicesPanel=A.CreateNearbyServicesPanel(f) end
-    local drawer=A.LayoutToolDrawer(questWidth,math.max(1,f:GetHeight()-strips)) or services and A.servicesPanel or showQuests and f.QuestLog
+    local drawer=A.LayoutToolDrawer(questWidth,math.max(1,A.layoutHeight-strips)) or services and A.servicesPanel or showQuests and f.QuestLog
     if frame(drawer) then
         drawer:ClearAllPoints()
         drawer:SetPoint('TOPRIGHT',f,'TOPRIGHT',-6-A.railWidth-inset,-A.headerHeight)
@@ -154,7 +159,7 @@ function A.LayoutShell()
     if A.servicesPanel then A.servicesPanel:SetShown(services) end
     A.PositionMapPinButton()
     A.FitQuestBackground()
-    local surfaceWidth=f:GetWidth()-A.railWidth-2*inset
+    local surfaceWidth=A.layoutWidth-A.railWidth-2*inset
     if A.bar then A.bar:ClearAllPoints();A.bar:SetPoint('TOPLEFT',f,'TOPLEFT',inset,0);A.bar:SetSize(surfaceWidth,A.headerHeight) end
     if A.footer then A.footer:ClearAllPoints();A.footer:SetPoint('BOTTOMLEFT',f,'BOTTOMLEFT',inset,inset);A.footer:SetWidth(surfaceWidth) end
     local brandWidth=A.brandText and math.ceil(A.brandText:GetStringWidth()) or 0

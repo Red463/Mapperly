@@ -1,81 +1,108 @@
-"""M must close Mapperly despite character-specific native display preferences.
-Behavioral model from Forever QuestLogOwnerMixin.HandleUserActionToggleSelf;
-source: Gethe/wow-ui-source, forever/Interface/AddOns/Blizzard_WorldMap.
-"""
+"""Native M toggles the prepared Mapperly window with the character's saved preferences."""
 from pathlib import Path
-root=Path(__file__).resolve().parents[1]
-source=(root/'tests/run.py').read_text(encoding='utf8')
-setup=r"""
-GameMenuEscPriority={AddOn=8}
-function RegisterGameMenuEscHandler()
- error('Mapperly must leave the global game-menu Escape dispatcher untouched')
-end
--- Native CreateFrame publishes named frames for CloseSpecialWindows to resolve.
-local createFrame=CreateFrame
-CreateFrame=function(kind,name,...)
- local frame=createFrame(kind,name,...)
- if name then _G[name]=frame end
- return frame
-end
-mapTogglePrefs={maximized=true,questLog=false}
-mapNativeOpens=0;mapNativeCalls=0;mapPanelCloses=0
-ShowUIPanel=function(f) f:Show() end
-HideUIPanel=function(f) assert(f==WorldMapFrame);mapPanelCloses=mapPanelCloses+1;f:Hide() end
-WorldMapFrame.IsMaximized=function(self)return self.nativeMaximized==true end
-WorldMapFrame.HandleUserActionToggleSelf=function(self,...)
- mapNativeCalls=mapNativeCalls+1
- if self:IsShown() then
-  if self:IsMaximized() or not mapTogglePrefs.maximized and mapTogglePrefs.questLog==self.QuestLog:IsShown() then
-   HideUIPanel(self)
-  else
-   -- Native mode transition instead of closing, due to saved character state.
-   ShowUIPanel(self)
-   if mapTogglePrefs.maximized then self:Maximize() else self:SetQuestLogPanelShown(false) end
-  end
- else
-  mapNativeOpens=mapNativeOpens+1;ShowUIPanel(self)
-  if mapTogglePrefs.maximized then self:Maximize() else self:Minimize() end
-  self:SetQuestLogPanelShown(mapTogglePrefs.questLog)
- end
- return 'native result',select('#',...)
-end
-ToggleWorldMap=function(...)return WorldMapFrame:HandleUserActionToggleSelf(...)end
-mapOriginalGlobalToggle=ToggleWorldMap
-"""
-source=source.replace('A.AttachMap()\nassert(A.map==WorldMapFrame',setup+'\nA.AttachMap()\nassert(A.map==WorldMapFrame',1)
-context={'__file__':str(root/'tests/run.py')}
-exec(compile(source,str(root/'tests/run.py'),'exec'),context)
-l=context['lua']
+
+root = Path(__file__).resolve().parents[1]
+runner = root / "tests/run.py"
+setup, marker, _ = runner.read_text(encoding="utf-8").partition("lua.execute('''\nA.AttachMap()")
+assert marker, "expected the base UI fixture to end at initial map attachment"
+context = {"__file__": str(runner)}
+exec(compile(setup, str(runner), "exec"), context)
+l = context["lua"]
+l.globals().testCombatAtAttach = globals().get("combat_at_attach", False)
+
+# Model the Forever QuestLogOwnerMixin display-state decisions. The native
+# binding and native panel manager may operate in combat in the client.
 l.execute("""
-InCombatLockdown=function()return false end
-local f=A.map
-for _,nativeMax in ipairs({true,false}) do
- for _,nativeQuest in ipairs({true,false}) do
-  for _,pane in ipairs({true,false}) do
-   for _,compact in ipairs({true,false}) do
-    mapTogglePrefs.maximized=nativeMax;mapTogglePrefs.questLog=nativeQuest
-    A.db.questPane=pane;A.db.compact=compact
-    f.nativeMaximized=false;f:Hide()
-    local opened=mapNativeOpens
-    local result,count=ToggleWorldMap('forward',42)
-    assert(f:IsShown() and mapNativeOpens==opened+1,'M must retain the native opening path')
-    assert(result=='native result' and count==2,'native opening arguments and return values must survive')
-    -- Mapperly may legitimately use a different pane/size from native CVars.
-    A.db.questPane=pane;A.db.compact=compact;A.ApplyLayout(true)
-    local calls,closed=mapNativeCalls,mapPanelCloses
-    ToggleWorldMap()
-    assert(not f:IsShown(),'second M must close, even with mismatched native maximized/quest settings')
-    assert(mapPanelCloses==closed+1,'close must retain native panel cleanup')
-    assert(mapNativeCalls==calls,'visible toggle must not enter the native reopen/mode-transition branch')
-    assert(A.db.questPane==pane and A.db.compact==compact,'closing must not change remembered Mapperly size or pane')
-   end
-  end
- end
+local f = WorldMapFrame
+f:Hide()
+f.QuestLog:Hide()
+InCombatLockdown = function() return testCombatAtAttach end
+A.db.questPane=true
+A.db.compact=false
+A.db.largePosition={x=45,y=-38}
+mapCVars = {miniWorldMap=false, questLogOpen=true}
+GetCVarBool = function(name) return mapCVars[name] end
+SetCVar = function(name, value)
+    assert(mapCVars[name] ~= nil, 'unexpected CVar')
+    mapCVars[name] = tostring(value) == '1'
 end
-assert(ToggleWorldMap==mapOriginalGlobalToggle,'do not replace the global map function or bindings')
-local method=f.HandleUserActionToggleSelf;A.AttachMap();assert(f.HandleUserActionToggleSelf==method,'attachment must not nest toggle wrappers')
-f:Show();local closed=mapPanelCloses;A.closeButton:GetScript('OnClick')();assert(not f:IsShown() and mapPanelCloses==closed+1)
-f:Hide();ToggleWorldMap();assert(f:IsShown());ToggleWorldMap();assert(not f:IsShown())
-f:Show();local hide=HideUIPanel;HideUIPanel=nil;ToggleWorldMap();assert(not f:IsShown(),'missing panel helper still closes the frame');HideUIPanel=hide
+local function panelAnchor(self) self:SetPoint('TOPLEFT', UIParent, 'TOPLEFT', 16, -94) end
+ShowUIPanel = function(self)
+    if not self:IsShown() then panelAnchor(self); self:Show() end
+end
+HideUIPanel = function(self) self:Hide() end
+f.SynchronizeDisplayState = function(self)
+    if self:IsShown() then panelAnchor(self) end
+end
+f.IsMaximized = function(self) return self.nativeMaximized == true end
+local minimize, maximize, setPane = f.Minimize, f.Maximize, f.SetQuestLogPanelShown
+f.Minimize = function(self)
+    self.nativeMaximized=false
+    minimize(self)
+    self:SynchronizeDisplayState()
+end
+f.Maximize = function(self) self.nativeMaximized=true; maximize(self) end
+f.SetQuestLogPanelShown = function(self, shown)
+    if shown ~= self.QuestLog:IsShown() then
+        self:SetWidth(shown and 1035 or 702)
+        setPane(self, shown)
+    end
+end
+local function applyOpenState(self)
+    local changedMode=false
+    if GetCVarBool('miniWorldMap') then
+        if self.nativeMaximized ~= false then self:Minimize(); changedMode=true end
+        self:SetQuestLogPanelShown(GetCVarBool('questLogOpen'))
+    elseif not self:IsMaximized() then
+        self:SetQuestLogPanelShown(false)
+        self:Maximize()
+    end
+    if not changedMode then self:SynchronizeDisplayState() end
+end
+f:SetScript('OnShow', function(self)
+    if self.needUpdateDisplayState then
+        applyOpenState(self)
+        self.needUpdateDisplayState=nil
+    end
+    if testQuestProvider then testQuestProvider:RefreshAllData() end
+end)
+function f:HandleUserActionToggleSelf()
+    if self:IsShown() and (self:IsMaximized() or
+        GetCVarBool('miniWorldMap') and GetCVarBool('questLogOpen') == self.QuestLog:IsShown()) then
+        HideUIPanel(self)
+    else
+        ShowUIPanel(self)
+        if self:IsShown() then applyOpenState(self) end
+    end
+end
+nativeMapToggle = f.HandleUserActionToggleSelf
+ToggleWorldMap = function()
+    if not testMapDisabled then return f:HandleUserActionToggleSelf() end
+end
+local binding = ToggleWorldMap
+A.AttachMap()
+assert(f.HandleUserActionToggleSelf == nativeMapToggle and ToggleWorldMap == binding,
+    'combat quest refresh must be reached through the original native map binding and method')
+assert(not f:IsShown(), 'preparing the layout must keep a closed map closed')
 """)
-print('PASS: M opens/closes across 16 character-display combinations, native open forwarding, close cleanup and attachment isolation')
+
+if __name__ == "__main__":
+    l.execute("""
+    local f=A.map
+    for _,mini in ipairs({false,true}) do
+        for _,log in ipairs({false,true}) do
+            for _,compact in ipairs({false,true}) do
+                for _,pane in ipairs({false,true}) do
+                    mapCVars.miniWorldMap=mini; mapCVars.questLogOpen=log
+                    A.db.compact=compact; A.SelectQuestPane(pane)
+                    ToggleWorldMap()
+                    assert(f:IsShown() and not f:IsMaximized() and f.QuestLog:IsShown()==pane)
+                    assert(A.db.compact==compact, 'both Mapperly sizes are native windowed maps')
+                    ToggleWorldMap()
+                    assert(not f:IsShown(), 'second M must close in one press')
+                end
+            end
+        end
+    end
+    """)
+    print("PASS: native M opens and closes across character and Mapperly display preferences")

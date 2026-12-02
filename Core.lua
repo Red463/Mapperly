@@ -1,6 +1,9 @@
 local _,A=...
 A.version=(C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata('Mapperly','Version')) or (GetAddOnMetadata and GetAddOnMetadata('Mapperly','Version')) or 'Unknown'
 function A.Print(s) DEFAULT_CHAT_FRAME:AddMessage('|cffffd100Mapperly:|r '..s) end
+local function openMap()
+    if ToggleWorldMap then ToggleWorldMap() else A.map:Show() end
+end
 local events=CreateFrame('Frame')
 for _,event in ipairs({'ADDON_LOADED','PLAYER_LOGIN','PLAYER_ENTERING_WORLD','PLAYER_LEAVING_WORLD','PLAYER_REGEN_ENABLED','DISPLAY_SIZE_CHANGED','UI_SCALE_CHANGED','MAIL_SHOW','TAXIMAP_OPENED','TAXIMAP_CLOSED','TAXI_NODE_STATUS_CHANGED','GOSSIP_SHOW','CONFIRM_BINDER','MAP_EXPLORATION_UPDATED'}) do events:RegisterEvent(event) end
 events:SetScript('OnEvent',function(_,event,name)
@@ -12,12 +15,15 @@ events:SetScript('OnEvent',function(_,event,name)
     if not A.db then return end
     if event=='PLAYER_LOGIN' then A.wayCommandsReady=true;if A.Flights then A.Flights.WorldChanged(true) end end
     if event=='PLAYER_LOGIN' or event=='ADDON_LOADED' then A.UpdateWayCommand() end
-    if event=='PLAYER_LOGIN' or event=='ADDON_LOADED' then A.AttachMap()
+    if event=='PLAYER_LOGIN' or event=='ADDON_LOADED' then A.AttachMap(event=='PLAYER_LOGIN')
     elseif event=='DISPLAY_SIZE_CHANGED' or event=='UI_SCALE_CHANGED' then if A.map then A.ApplyLayout(true) end
     elseif event=='PLAYER_REGEN_ENABLED' then
         A.FinishMapClose()
-        if A.layoutPending and A.map then A.ApplyLayout(A.combatMapOpened) end
-        A.combatMapOpened=nil
+        if A.layoutPending and A.map then A.ApplyLayout(true) end
+        if A.mapOpenPending then
+            A.mapOpenPending=nil
+            if A.map and not A.map:IsShown() then openMap() end
+        end
     elseif event=='MAIL_SHOW' then A.Observe('mail','Mailbox');A.Refresh()
     elseif event=='TAXIMAP_OPENED' then if A.Flights then A.Flights.Opened() end;A.Observe('flight',UnitName('npc') or 'Flight master');A.Refresh()
     elseif event=='TAXIMAP_CLOSED' then if A.Flights then A.Flights.Closed() end
@@ -69,5 +75,12 @@ SlashCmdList.MAPPERLY=function(msg)
     if msg=='help' then A.Print('/mapperly: open map; /mapperly report: copy route diagnostics; /mapperly mapreport [start | stop]: copy map position diagnostics or capture a reset; /mapperly resume: restore a saved destination; /way <x%> <y%> [name] (if unclaimed); /mapperly way <x%> <y%> [name]; /mapperly note <mapID> <x%> <y%> <name>; /mapperly pin <category> <mapID> <x%> <y%> <name>');return end
     A.AttachMap()
     if not A.map then A.Print('Native world map is not loaded yet. Open it with M, then try again.');return end
-    if not A.map:IsShown() then if ToggleWorldMap then ToggleWorldMap() else A.map:Show() end else ToggleDropDownMenu(1,nil,A.menu,A.bar,0,0) end
+    if A.map:IsShown() then
+        ToggleDropDownMenu(1,nil,A.menu,A.bar,0,0)
+    elseif InCombatLockdown() then
+        A.mapOpenPending=true
+        A.Print('The map will open after combat. Press M to open it now.')
+    else
+        openMap()
+    end
 end

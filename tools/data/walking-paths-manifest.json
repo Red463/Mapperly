@@ -8,23 +8,23 @@
     "Data/WalkingRegions.lua": "847b4d8fa4c3eb99ddaec6fe43721af99a044bdc931706002d8e45712f6383d7",
     "Data/Roads.lua": "bbe71ea01361c9599e56894bfa0b1c1119b5a043cac36e577c42a24fddf57c3f",
     "Data/RoadsSupplement.lua": "08cdc53bbb74fbd2c1a27d51cb2ec7e786f633048e12bfd62a5cc970eaff9749",
-    "Data/Crossings.lua": "2b6a7cb8b034f9e8144b39aaaea8dc48bad93b02deffa34f23e51dce585a9a2f",
+    "Data/Crossings.lua": "519cc4c13ca1e162629d5075c4efa0e97786eba5f4b9caab2c18a92ce8027bf6",
     "Data/HarbourAccess.lua": "e9f30810364de89165b5ad9507c3fc3e788134a10f85091de89679a78460dfd5",
     "Data/Flights.lua": "e1bb75df87ed4095c79ef140a38d1c6f207454ab8d14cef53935559371ba5b3f",
-    "Data/Transports.lua": "f33a11e4ae5c05ff094a0482a0561ec1f4031ffa55327b7748c544ca7fa147a6",
-    "Data/LocalTransports.lua": "9e17b236a8a3adc42ffefe45e2935776943a187f9dc42fc626039711dee4fbf0",
+    "Data/Transports.lua": "c9a06f19beac1a8c3f5d44c7e4ab4ff21dc3d242fb32bc09516a8d818ae50ca2",
+    "Data/LocalTransports.lua": "fac08d46dc9fc13f360a97e9f933a5f80e437d6872ccbe5062bc1fc54e7d1301",
     "Roads.lua": "fffbcfe45dbcb9d0993c543a566b7929417b224098bbb97e8949dba2b9eacba2",
     "Water.lua": "39d8b7f1442375229753e6f5b06a0753a7ee7cde3fb777e144cd6da21fc6793f",
-    "Terrain.lua": "166dc22fde01bad0dcdcaff3707a72b11703b89102a6e84a5e7805578c6615f3",
+    "Terrain.lua": "dec6f52e90bb76e4e64b7ab18e2c28cc65733dc25431061b0fca0e6f73f543b9",
     "WalkingRegions.lua": "052e6c91bcaac4ae76d5c37dd8e72e58bd5a7eef6e051bac35e8fa076360b951",
-    "PathReuse.lua": "cd1555696ca480602a13a6bc8a1951374f0a44701f47494ea3d3aaf9cf333419"
+    "PathReuse.lua": "11629ab42bcd24e216dff367037ef1e5f98d43cf35754429e91b54fa0a21ef65"
   },
   "maxPairs": 32,
   "budget": 262144,
   "zones": 48,
-  "paths": 3433,
-  "points": 52075,
-  "outputSha256": "d82246e3d8434b383e4b76112d9229ba63cbffe06be4c5c4f5db0fd3f4546519",
+  "paths": 3544,
+  "points": 46464,
+  "outputSha256": "12ebae897f8a2c56987e95e7a4ded5b7dddf5e8b3aabd01a556282fa5232df17",
   "previousFullBuild": {
     "outputSha256": "76fcc39528e098f9a49b15f289bc965963972dfc905a60a61e73062f7540bd7d",
     "paths": 3367,
@@ -45,7 +45,7 @@
       "Data/HarbourAccess.lua": "e9f30810364de89165b5ad9507c3fc3e788134a10f85091de89679a78460dfd5",
       "Data/Flights.lua": "e1bb75df87ed4095c79ef140a38d1c6f207454ab8d14cef53935559371ba5b3f",
       "Data/Transports.lua": "f33a11e4ae5c05ff094a0482a0561ec1f4031ffa55327b7748c544ca7fa147a6",
-      "Data/LocalTransports.lua": "b07285c4a9086ee9a5c7cbb4150baade38e1e7c7c280e5f6315d4735ec7cfd15",
+      "Data/LocalTransports.lua": "9e17b236a8a3adc42ffefe45e2935776943a187f9dc42fc626039711dee4fbf0",
       "Roads.lua": "fffbcfe45dbcb9d0993c543a566b7929417b224098bbb97e8949dba2b9eacba2",
       "Water.lua": "39d8b7f1442375229753e6f5b06a0753a7ee7cde3fb777e144cd6da21fc6793f",
       "Terrain.lua": "166dc22fde01bad0dcdcaff3707a72b11703b89102a6e84a5e7805578c6615f3",
@@ -53,18 +53,43 @@
       "PathReuse.lua": "cd1555696ca480602a13a6bc8a1951374f0a44701f47494ea3d3aaf9cf333419"
     },
     "rebuiltZones": {
-      "1432": {
-        "pairs": 32,
-        "paths": 78,
-        "failed": 114
+      "1411": {
+        "pairs": 28,
+        "paths": 168,
+        "failed": 0
       },
-      "1437": {
+      "1416": {
         "pairs": 32,
-        "paths": 114,
-        "failed": 78
+        "paths": 156,
+        "failed": 36
+      },
+      "1422": {
+        "pairs": 32,
+        "paths": 192,
+        "failed": 0
+      },
+      "1425": {
+        "pairs": 6,
+        "paths": 18,
+        "failed": 18
+      },
+      "1433": {
+        "pairs": 32,
+        "paths": 108,
+        "failed": 84
+      },
+      "1440": {
+        "pairs": 32,
+        "paths": 192,
+        "failed": 0
+      },
+      "2548": {
+        "pairs": 32,
+        "paths": 174,
+        "failed": 18
       }
     },
-    "retainedPaths": 3241,
+    "retainedPaths": 2536,
     "method": "Fresh searches for the listed zones. Every retained signature and segment revalidated in allowed-swimming mode."
   }
 }

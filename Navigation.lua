@@ -286,6 +286,8 @@ function N.Tick()
             local deferred=N.deferredRoutingTarget;N.deferredRoutingTarget=nil
             local ok,why=restart(deferred,{mode=A.db.navigationMode})
             if not ok and A.Print then A.Print(why) end
+            -- Direct guidance updates the HUD immediately. Discard the old journey's bend or arrival.
+            if N.target~=target or A.Journey.active~=walking then return end
         end
         -- Boat/lift exits need not coincide with the precomputed shore point.
         -- Rebase from confirmed arrival ground before normal off-route recovery

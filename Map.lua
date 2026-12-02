@@ -33,22 +33,34 @@ function A.UpdateCoordinates()
     -- FontStrings escape a literal pipe as ||.
     A.coordinateText:SetText(text..'  ||  '..cursor)
 end
+local function syncMapPreferences()
+    -- Both Mapperly sizes use the native windowed state. Forever reads these
+    -- character settings on both presses of M, including its first OnShow.
+    local showQuests=not not A.QuestPaneSelected()
+    if GetCVarBool and SetCVar then
+        if not GetCVarBool('miniWorldMap') then SetCVar('miniWorldMap',1) end
+        if GetCVarBool('questLogOpen')~=showQuests then SetCVar('questLogOpen',showQuests and 1 or 0) end
+    end
+end
 function A.ApplyLayout(restorePosition)
     if A.applying then return end
     if A.dragging then A.dragLayoutPending=true;return end
-    if InCombatLockdown() then A.layoutPending=true;return end
-    A.layoutPending=nil
     local f=A.map
+    local combat=InCombatLockdown()
+    if combat then
+        A.layoutPending=true
+        if A.layoutReady or f:IsProtected() then return end
+    else
+        A.layoutPending=nil
+    end
     -- Preserve the actual position before native sizing or theme changes touch it.
     -- Opening/resolution changes restore the saved point instead of sampling a
     -- temporary anchor supplied by Blizzard's panel manager.
     if not restorePosition and A.layoutReady and A.layoutCompact==A.db.compact and f:IsShown() then A.SaveMapPosition() end
     A.applying=true
-    -- Repeated Minimize calls invoke UpdateUIPanelPositions/RestoreUIPanelArea,
-    -- letting Blizzard's panel layout move a window that Mapperly already owns.
-    if f.Minimize and (not A.nativeWindowed or f.IsMaximized and f:IsMaximized()) then f:Minimize() end
-    A.nativeWindowed=true
-    A.LayoutShell()
+    syncMapPreferences()
+    if not combat and f:IsShown() and f:IsMaximized() then f:Minimize() end
+    A.LayoutShell(combat)
     f:SetMovable(not A.db.locked)
     A.PositionMap()
     A.layoutReady=true;A.layoutCompact=A.db.compact
@@ -96,7 +108,7 @@ local function openFilters()
     if not A.filterWindow then
         local firstRowY, rowSpacing = 48, 28
         local footerY = firstRowY + #A.categories * rowSpacing + 7
-        local f=U.ToolWindow('MapperlyFilterWindow','Location filters','Markers on the current map',333,footerY+40)
+        local f=U.ToolWindow('MapperlyFilterWindow','Location filters','Markers on the current map',333,footerY+28+8)
         A.filterWindow=f;f.rows={}
         for index,k in ipairs(A.categories) do
             local row=CreateFrame('CheckButton',nil,f,'UICheckButtonTemplate')
@@ -119,46 +131,14 @@ local function openFilters()
     A.RefreshFilterPanel()
     U.Show(A.filterWindow,'filters')
 end
-function A.AttachMap()
-    if A.map or not WorldMapFrame or not WorldMapFrame.GetCanvas then return end
+function A.AttachMap(atLogin)
+    if A.map then
+        if atLogin then syncMapPreferences() end
+        return
+    end
+    if not WorldMapFrame or not WorldMapFrame.GetCanvas then return end
     A.map=WorldMapFrame
     local f=A.map
-    -- Native M handling can request another open display state when character
-    -- miniWorldMap/questLogOpen preferences disagree with our windowed shell.
-    -- Keep native opening outside combat and global binding/rule checks.
-    -- Combat opening uses the unprotected frame and defers mode changes.
-    local nativeToggle=f.HandleUserActionToggleSelf
-    if type(nativeToggle)=='function' then
-        -- Direct opens have no native panel slot. Let CloseSpecialWindows
-        -- dismiss them without registering code in the global Escape dispatcher.
-        local dismiss=CreateFrame('Frame','MapperlyCombatMapDismiss',UIParent)
-        dismiss:Hide()
-        table.insert(UISpecialFrames,'MapperlyCombatMapDismiss')
-        dismiss:SetScript('OnHide',function(self)
-            if not self:IsShown() and f:IsVisible() then closeMap(f) end
-        end)
-        f:HookScript('OnHide',function(self)
-            if not self:IsShown() then dismiss:Hide() end
-        end)
-        f.HandleUserActionToggleSelf=function(self,...)
-            if self==f and self:IsShown() then return closeMap(self) end
-            if self==f and InCombatLockdown() then
-                if self.IsProtected and self:IsProtected() then A.Print('The game currently protects this map frame. Try opening it after combat.');return end
-                -- The global map binding already checked the game's disabled-map
-                -- rules. Show the unprotected frame without entering the blocked
-                -- panel helper or changing native size/quest display states.
-                A.panelClosePending=nil;A.combatMapOpened=true;A.layoutPending=true
-                -- Native OnShow otherwise performs its first-open mode change
-                -- through the protected panel delegate. Our deferred layout
-                -- applies the remembered mode after combat instead.
-                self.needUpdateDisplayState=nil
-                self:Show()
-                if self:IsShown() then dismiss:Show() end
-                return
-            end
-            return nativeToggle(self,...)
-        end
-    end
     local bar=CreateFrame('Frame',nil,f,'BackdropTemplate');A.bar=bar
     bar:SetSize(540,A.headerHeight);bar:SetPoint('TOPLEFT',f,'TOPLEFT',0,0);bar:SetFrameLevel(f:GetFrameLevel()+100)
     bar:SetBackdrop({bgFile='Interface\\Tooltips\\UI-Tooltip-Background'});bar:SetBackdropColor(.025,.022,.018,1)
@@ -289,19 +269,43 @@ function A.AttachMap()
     end
     A.AttachZoneLevels()
     if type(f.AdjustOverlayFrames)=='function' then hooksecurefunc(f,'AdjustOverlayFrames',A.PositionMapPinButton) end
-    f:HookScript('OnShow',function() A.UpdateOpacity(true);A.ApplyLayout(true);A.Refresh() end)
+    -- The native panel manager can anchor the map again after OnShow. Restore
+    -- the prepared window synchronously, before the client draws the frame.
+    local function restoreWindow()
+        if not A.layoutReady or A.applying or A.dragging or not f:IsShown() then return end
+        if InCombatLockdown() then
+            if f:IsProtected() then return end
+            -- Both a native minimize and a first quest-pane transition can
+            -- resize the frame after the panel manager has opened it.
+            f:SetSize(A.layoutWidth,A.layoutHeight)
+        end
+        f:ClearAllPoints()
+        f:SetPoint('TOPLEFT',UIParent,'TOPLEFT',A.layoutX,A.layoutY)
+    end
+    if f.SynchronizeDisplayState then hooksecurefunc(f,'SynchronizeDisplayState',restoreWindow) end
+    f:HookScript('OnShow',function()
+        A.mapOpenPending=nil
+        A.UpdateOpacity(true);A.ApplyLayout(true);restoreWindow();A.Refresh()
+    end)
     f:HookScript('OnHide',A.StopPlayerLocationPing)
     if f.SetMapID then hooksecurefunc(f,'SetMapID',A.Refresh) end
     if f.Maximize then hooksecurefunc(f,'Maximize',function() if not A.applying then A.db.compact=false;A.ApplyLayout() end end) end
-    if f.Minimize then hooksecurefunc(f,'Minimize',function() if not A.applying then A.db.compact=true;A.ApplyLayout() end end) end
+    if f.Minimize then hooksecurefunc(f,'Minimize',function()
+        if A.applying then return end
+        A.ApplyLayout(true)
+    end) end
     if f.SetQuestLogPanelShown then
         hooksecurefunc(f,'SetQuestLogPanelShown',function(_,shown)
             if A.applying then return end
+            if shown==A.layoutQuestPane then
+                if InCombatLockdown() then restoreWindow() end
+                return
+            end
             -- Native quest-log opens (including L and quest links) take this slot.
             if shown or not A.drawerKey then A.SelectQuestPane(shown) else A.ApplyLayout() end
         end)
     end
-    f:HookScript('OnSizeChanged',function() if not A.applying then A.ApplyLayout() end end)
+    f:HookScript('OnSizeChanged',function() if not A.applying then A.ApplyLayout(true) end end)
     f:GetCanvas():HookScript('OnSizeChanged',A.Refresh)
     if f.ScrollContainer then
         f.ScrollContainer:HookScript('OnSizeChanged',function() if not A.applying then A.QueueViewportFit() end end)

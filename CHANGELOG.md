@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.13 - 2026-12-02
+
+- If you choose a new destination during a taxi ride and switch to direct guidance, the arrow now keeps pointing to that destination after you land.
+- Walking routes have been refreshed in seven zones. All 3,544 cached paths and both Great Lift handoffs were rechecked against the bundled Forever routing data.
+- Press M to open the world map during combat. If you use /mapperly while the map is closed, it opens after combat ends.
+- All nine location filters and both footer buttons now fit the compact map drawer without extra scrolling at the standard quest-pane width.
+
 ## 1.2.12 - 2026-12-02
 
 - The world-map header now uses Mapperly’s new map-and-compass emblem.

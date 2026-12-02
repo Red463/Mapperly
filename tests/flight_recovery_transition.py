@@ -1,4 +1,4 @@
-"""Positive takeoff suppresses walking recovery; zero-height landing resumes travel."""
+"""Replay takeoff, zero-height landing, and a destination replaced during flight."""
 from pathlib import Path
 import runpy
 root=Path(__file__).resolve().parents[1]
@@ -29,9 +29,9 @@ assert(not N.pending and not N.deferredRoutingTarget,'flight metadata updates in
 -- at the actual flight master plus positive on-foot evidence must suffice.
 p={mapID=1429,x=.5,y=.5};taxi=false;now=40;N.Tick()
 assert(J.Leg().kind=='walk','zero native altitude cannot leave a completed observed flight stuck in transport')
-local function approach()
+local function approach(destinationX)
  N.Stop();taxi=false;now=0;p={mapID=1431,x=.45,y=.5};F.Closed()
- assert(N.Start(1429,60,50,'Flight destination'))
+ assert(N.Start(1429,destinationX or 60,50,'Flight destination'))
  while A.PlanningJob.IsRunning() do A.PlanningJob.Step() end
  return J.active,N.target
 end
@@ -69,5 +69,16 @@ assert(N.Start(1429,65,50,'New direct'))
 assert(N.target.name=='Old direct' and N.deferredRoutingTarget)
 taxi=false;N.Tick()
 assert(N.target.name=='New direct' and not N.deferredRoutingTarget,'direct guidance must also resume a manual destination after landing')
+N.Stop();assert(N.SetSmartRouting(true))
+oldPlan,oldTarget=approach(50)
+taxi=true;N.Tick()
+assert(J.Leg().transport and J.transportState.flightSeen)
+assert(N.Start(1429,70,50,'Beyond the landing pad'))
+assert(N.SetSmartRouting(false))
+assert(N.target==oldTarget and J.active==oldPlan and N.deferredRoutingTarget.name=='Beyond the landing pad')
+p={mapID=1429,x=.5,y=.5};playerX,playerY,playerInstance=A.TravelNetwork.World(p)
+taxi=false;N.Tick()
+assert(N.target and N.target.name=='Beyond the landing pad','arriving at the original flight destination must preserve the new direct destination')
+assert(not J.active and N.frame.icon:IsShown() and N.frame.label:GetText()=='200 yd','landing must display direct guidance from the pad to the replacement')
 ''')
-print('PASS: takeoff recovery ordering and zero-altitude observed-flight landing')
+print('PASS: takeoff recovery, zero-altitude landing and direct guidance to the replacement destination')

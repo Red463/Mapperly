@@ -206,8 +206,12 @@ A.Dialogs.Label=function(parent,text,...)
  return originalLabel(parent,text,...)
 end
 A.Dialogs.Action=function(parent,text,x,y,...)
- if parent==A.filterWindow then filterActions[text]=y end
- return originalAction(parent,text,x,y,...)
+ local button=originalAction(parent,text,x,y,...)
+ if parent==A.filterWindow then
+  filterActions[text]=y
+  assert(y+button:GetHeight()<=parent.toolHeight,'filter footer must fit inside the drawer: '..text)
+ end
+ return button
 end
 A.controls.filters:GetScript('OnClick')()
 A.Dialogs.Label,A.Dialogs.Action=originalLabel,originalAction

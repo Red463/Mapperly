@@ -1,3 +1,3 @@
 -- Generated from docs/release-highlights.md; keep current with the TOC.
 local _,A=...
-A.ReleaseNotes={version="1.2.12",changes={"The world-map header now uses Mapperly’s new map-and-compass emblem.","Look for the gold M badge in the WoW add-on list and in standalone Mapperly windows.","The project README now shows the full Mapperly wordmark."}}
+A.ReleaseNotes={version="1.2.13",changes={"If you choose a new destination during a taxi ride and switch to direct guidance, the arrow now keeps pointing to that destination after you land.","Walking routes have been refreshed in seven zones. All 3,544 cached paths and both Great Lift handoffs were rechecked against the bundled Forever routing data.","Press M to open the world map during combat. If you use /mapperly while the map is closed, it opens after combat ends.","All nine location filters and both footer buttons now fit the compact map drawer without extra scrolling at the standard quest-pane width."}}

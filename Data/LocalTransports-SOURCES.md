@@ -44,3 +44,12 @@ are rebuilt after validation. `routePlanningRevalidation` in the pinned mask
 provenance records the frozen runtime hash and the revalidator/proof hashes.
 The retained replay is `output/lift-audit/revalidate_route_planner.py`; canonical
 proof bytes omit elapsed timings so repeated validation is deterministic.
+
+On 2 December 2026 the same audit ran against the Forever 70959 snapshot and
+the current terrain and walking regions. It reproduced the canonical proof
+byte for byte. All 55,575 accepted samples also passed the runtime point-segment
+and region checks. All 11 segments across the six retained walking paths and
+all three exit-disk connections to their landings passed runtime validation.
+The certificate binds these results to the SHA-256 of the checked-out
+`Terrain.lua` file. The local transport builder writes LF line endings so
+Windows and Unix regenerate the same addon data bytes.

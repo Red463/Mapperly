@@ -38,10 +38,7 @@ for _,theme in ipairs({'gatherly','original'})do
   A.FinishMapClose();assert(cleanups==closed+1,'cleanup is performed once')
  end
 end
--- A map reopened before deferred cleanup must not be closed later.
-combat=false;f:Show();combat=true;ToggleWorldMap()
-assert(not f:IsShown()and blocked==0,'M must also close a visible map in combat')
-combat=false;A.FinishMapClose()
+-- A map reopened before the X button's deferred cleanup must stay open.
 combat=false;f:Show();combat=true;A.closeButton:GetScript('OnClick')()
 f:Show();combat=false;local n=cleanups;A.FinishMapClose()
 assert(f:IsShown()and cleanups==n,'deferred close must not close a reopened map')
