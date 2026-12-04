@@ -260,6 +260,7 @@ function A.AttachMap(atLogin)
     drawerControl('settings','Settings','Mapperly settings',function() A.ShowSettings('settings') end)
     A.coordinateText=footer:CreateFontString(nil,'OVERLAY','GameFontNormalSmall')
     A.coordinateText:SetPoint('LEFT',footer,'LEFT',10,0);A.coordinateText:SetJustifyH('LEFT');A.coordinateText:SetWordWrap(false)
+    if A.CreateHDFooter then A.CreateHDFooter(footer) end
     A.brandText=bar:CreateFontString(nil,'OVERLAY','GameFontNormalSmall')
     A.brandText:SetPoint('RIGHT',bar,'RIGHT',-10,0);A.brandText:SetJustifyH('RIGHT');A.brandText:SetWordWrap(false)
     A.brandText:SetText('Mapperly '..A.version)
@@ -331,5 +332,6 @@ function A.AttachMap(atLogin)
         A.UpdateOpacity()
         A.UpdateCoordinates()
     end)
+    if A.HDMaps then A.HDMaps.Attach(f) end
     A.UpdateOpacity(true);A.ApplyLayout();A.Refresh()
 end

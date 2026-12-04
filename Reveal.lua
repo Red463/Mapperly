@@ -3,6 +3,7 @@ A.revealTextures={}
 local function padded(n) local p=16;while p<n do p=p*2 end;return p end
 function A.RefreshReveal()
     for _,t in ipairs(A.revealTextures) do t:Hide() end
+    if A.HDMaps and A.HDMaps.Render() then return end
     if not A.db.reveal or not C_Map.GetMapArtID or not C_Map.GetMapArtLayers then return end
     local map=A.map:GetMapID();if not map then return end
     local art=C_Map.GetMapArtID(map);local data=A.MapReveal and A.MapReveal[art]

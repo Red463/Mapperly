@@ -34,6 +34,7 @@ function A.SyncSettings()
     if A.themeReloadHint then A.themeReloadHint:SetShown(A.db.pendingTheme~=nil) end
     A.settingsSyncing=nil;A.UpdateMarkerPreview()
     if A.NavigationSettings then A.NavigationSettings.Sync() end
+    if A.RefreshHDControls then A.RefreshHDControls() end
 end
 
 local function check(parent,key,text,x,y,layout,kind)
@@ -140,12 +141,13 @@ local function buildDisplay(display)
     A.themeChoices.modern=U.Action(theme,'Modern',6,55,138,function() A.Theme.Set('modern') end,'choice')
     A.themeReloadHint=U.Label(theme,'Use /reload when ready.',150,63,'GameFontDisableSmall')
 
-    local map=U.Card(general,10,210,306,85)
-    U.Label(map,'Map display',8,6,'GameFontNormal')
-    check(map,'coordinates','Coordinates',5,27)
-    check(map,'reveal','Reveal unexplored',149,27)
-    check(map,'locked','Lock position',5,54,true)
-    check(map,'questPane','Show quest log',149,54,true)
+    local map=U.Card(general,10,207,306,98)
+    U.Label(map,'Map display',8,3,'GameFontNormal')
+    check(map,'coordinates','Coordinates',5,20)
+    check(map,'reveal','Reveal unexplored',149,20)
+    check(map,'locked','Lock position',5,44,true)
+    check(map,'questPane','Show quest log',149,44,true)
+    if A.CreateHDSetting then A.CreateHDSetting(map) end
     U.Action(general,'Reset map position',10,309,171,function() A.ResetMapPosition();changed(false) end)
 
     local card=U.Card(pages.sizes,10,117,306,163)
@@ -188,6 +190,7 @@ local function buildLayers(page)
 end
 
 function A.CreateSettings()
+    if A.settingsWindow then return end
     local U=A.Dialogs
     local f=U.ToolWindow('MapperlySettingsWindow','Settings','Changes save automatically',333,343)
     A.settingsWindow=f;A.settingsControls={};A.settingsLayerIcons={};A.markerPreviews={}

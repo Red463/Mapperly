@@ -1,10 +1,14 @@
 # Mapperly
 
+## Optional HD maps
+
+Mapperly works on its own with standard maps. Install the separate **Mapperly HD Maps** addon for HD artwork in 49 zones and cities. Switch instantly with the map footer button or **Use HD maps** in Display settings. Your choice is remembered. The optional pack can be removed independently.
+
 ![Mapperly logo](Media/Logo.png)
 
 A cleaner world map for **WoW Forever**. Compact and enlarged views, painted location markers, custom notes and coordinate navigation, styled to fit the original game.
 
-**Version: 1.2.14** | **Interface: 16001**
+**Version: 1.2.15** | **Interface: 16001**
 
 [Download the latest release](https://github.com/Red463/Mapperly/releases/latest) | [Report an issue](https://github.com/Red463/Mapperly/issues)
 

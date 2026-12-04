@@ -1,0 +1,3 @@
+package-as: Mapperly_HDMaps
+required-dependencies:
+  - mapperly-a-better-map

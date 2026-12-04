@@ -170,7 +170,10 @@ function A.LayoutShell(deferNativePane)
     local brandWidth=A.brandText and math.ceil(A.brandText:GetStringWidth()) or 0
     if A.brandText then A.brandText:SetWidth(brandWidth) end
     if A.Theme then A.Theme.PositionZoneHeading();A.Theme.RefreshMapMaterials() end
-    if A.coordinateText then A.coordinateText:SetWidth(math.max(1,surfaceWidth-20)) end
+    if A.coordinateText then
+        local artWidth=A.hdFooterButton and A.hdFooterButton:GetWidth() or 0
+        A.coordinateText:SetWidth(math.max(1,surfaceWidth-20-artWidth))
+    end
 end
 function A.UpdateNavigation()
     if not A.zoneHeading then return end

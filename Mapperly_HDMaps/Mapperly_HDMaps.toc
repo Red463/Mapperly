@@ -1,0 +1,8 @@
+## Interface: 16001
+## Title: Mapperly HD Maps
+## Notes: Optional HD artwork for 49 zones and cities. Use the map footer or Mapperly Display settings to switch.
+## Author: Tom
+## Dependencies: Mapperly
+## Version: 1.0.0
+HDMapsData.lua
+Register.lua

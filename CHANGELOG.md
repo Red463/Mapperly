@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.15 - 2026-12-04
+
+- Download Mapperly HD Maps 1.0.0 separately for enhanced artwork in 49 zones and cities. Standard maps are included with Mapperly.
+- Switch map artwork from the footer or Display settings without losing zoom, pan or exploration. Your selection is remembered.
+- Without the optional pack, hover the grey HD button to see how to enable it. The HD pack requires Mapperly.
+
 ## 1.2.14 - 2026-12-04
 
 - Choose Modern in Settings > Display > General for flat charcoal panels, gold selections and rounded switches. Your existing theme stays selected until you change it.

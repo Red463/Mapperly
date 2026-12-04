@@ -645,7 +645,8 @@ for _,dims in ipairs({{1280,720},{2560,1080},{1024,768}}) do
    assert(A.map.ScrollContainer:GetWidth()>0)
    fittedQuestBackground()
    assert(A.railWidth==32 and A.map.ScrollContainer:GetWidth()+A.questPaneExtent+A.railWidth+2*(A.mapInset or 0)==A.map:GetWidth(),'narrow rail and quest panel must sit outside the map artwork')
-   assert(A.coordinateText:GetWidth()+20==A.footer:GetWidth(),'footer coordinates must use the space freed by title-bar branding')
+   local artWidth=A.hdFooterButton and A.hdFooterButton:GetWidth() or 0
+   assert(A.coordinateText:GetWidth()+20+artWidth==A.footer:GetWidth(),'footer coordinates must reserve room for the optional map art button')
    if shown then
     assert(A.map.QuestLog:GetWidth()>=333,'compact mode must preserve native quest-control width')
     assert(A.controls.quests.arrow:GetText()=='<')

@@ -41,6 +41,7 @@ end)
 SLASH_MAPPERLY1='/mapperly'
 SlashCmdList.MAPPERLY=function(msg)
     if not A.db then return end
+    if msg:lower():match('^%s*hdtest%s*$') and A.HDTest then return A.HDTest.Open() end
     if msg=='report' then return A.RouteReport.Open() end
     local mapReport=msg:match('^%s*mapreport%s*(.-)%s*$')
     if mapReport~=nil then return A.MapReport.Command(mapReport) end
