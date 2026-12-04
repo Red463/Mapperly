@@ -20,7 +20,7 @@ function A.ZoneTitle(map,name)
 end
 function A.PositionHoverZoneLabel(label,force)
     if not A.map or not A.map.ScrollContainer then return end
-    if A.db.theme=='gatherly' then
+    if A.Theme.UsesViewportHeading() then
         if not label.mapperlyOriginalLabelPoints then
             local points={};label.mapperlyOriginalLabelPoints=points
             for i=1,(label:GetNumPoints() or 1) do

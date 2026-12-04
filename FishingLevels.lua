@@ -99,7 +99,7 @@ function A.UpdateFishingHeading()
         if type(width)~='number' or width~=width or width<=0 then width=#caption*7 end
         local viewport=A.map.ScrollContainer
         f:SetSize(math.max(1,math.min(width+8,viewport:GetWidth()-48)),18)
-        if A.db.theme=='gatherly' then
+        if A.Theme.UsesViewportHeading() then
             f:SetPoint('TOP',viewport,'TOP',0,-34);f.text:SetJustifyH('CENTER')
         else
             f:SetPoint('TOPLEFT',viewport,'TOPLEFT',12,-6);f.text:SetJustifyH('LEFT')

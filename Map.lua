@@ -93,14 +93,14 @@ local function current()
         end
     end
 end
-local labels={mail='Mailboxes',inn='Inns',dungeon='Dungeon entrances',spirithealer='Spirit healers',flight='Flight masters',transport='Boats, zeppelins and airships',portal='Portals',border='Zone exits',notes='Custom notes'}
+local labels={mail='Mailboxes',inn='Inns',dungeon='Dungeon entrances',spirithealer='Spirit healers',flight='Flight masters',transport='Boats, zeppelins and airships',portal='Portals (manual)',border='Zone exits',notes='Custom notes'}
 function A.RefreshFilterPanel()
     if not A.filterWindow then return end
     local map=A.map:GetMapID();local counts={}
     for _,p in ipairs(A.PinsForMap(map)) do counts[p.category]=(counts[p.category] or 0)+1 end
     for k,row in pairs(A.filterWindow.rows) do
         row:SetChecked(A.db.filters[k])
-        row.count:SetText(k~='border' and tostring(counts[k] or 0) or '')
+        row.count:SetText(tostring(counts[k] or 0))
     end
 end
 local function openFilters()
@@ -111,15 +111,15 @@ local function openFilters()
         local f=U.ToolWindow('MapperlyFilterWindow','Location filters','Markers on the current map',333,footerY+28+8)
         A.filterWindow=f;f.rows={}
         for index,k in ipairs(A.categories) do
-            local row=CreateFrame('CheckButton',nil,f,'UICheckButtonTemplate')
+            local row=U.Check(f)
             f.rows[k]=row
             row:SetSize(24,24);row:SetPoint('TOPLEFT',f,'TOPLEFT',16,-(firstRowY+(index-1)*rowSpacing))
             row:SetHitRectInsets(0,-265,0,0)
             local icon=row:CreateTexture(nil,'ARTWORK');icon:SetSize(18,18);icon:SetPoint('LEFT',row,'RIGHT',6,0)
             A.SetPinTexture(icon,k,nil,18)
-            U.Label(row,labels[k],55,4,'GameFontHighlight')
+            local label=U.Label(row,labels[k],55,4,'GameFontHighlight')
             row.count=U.Label(row,'',250,5,'GameFontDisableSmall')
-            row:SetScript('OnClick',function(s) A.db.filters[k]=not not s:GetChecked();A.Refresh();A.SyncSettings() end)
+            U.CheckAction(row,label,function(s) A.db.filters[k]=not not s:GetChecked();A.Refresh();A.SyncSettings() end)
         end
         local function setAll(enabled)
             for _,k in ipairs(A.categories) do A.db.filters[k]=enabled end
@@ -225,6 +225,7 @@ function A.AttachMap(atLogin)
     close:SetSize(22,22);close:SetPoint('TOPRIGHT',f,'TOPRIGHT',-5,-3)
     close:SetFrameStrata('HIGH');close:SetFrameLevel(f:GetFrameLevel()+3000)
     close:SetScript('OnClick',function() closeMap(f) end)
+    if A.Theme then A.Theme.StyleClose(close) end
     A.AttachButtonTooltip(close,'Close map');A.controls=A.controls or {};A.controls.close=close
     A.sizeButton=control('size','Resize',function() return A.db.compact and 'Enlarge map' or 'Use compact map' end,toggleSize)
     A.navigation=control('parent','ParentMap',function()
@@ -264,7 +265,11 @@ function A.AttachMap(atLogin)
     A.brandText:SetText('Mapperly '..A.version)
     if A.Theme then
         A.Theme.Register(A.zoneHeading,'zone')
-        A.Theme.Register(A.coordinateText,'text',{kind='coordinate'});A.Theme.Register(A.brandText,'text',{kind='coordinate'})
+        A.Theme.Register(A.coordinateText,'text',{kind='coordinate'})
+        if A.Theme.IsModern() then
+            A.brandText:ClearAllPoints();A.brandText:SetPoint('CENTER',bar,'CENTER',0,0);A.brandText:SetJustifyH('CENTER')
+        end
+        A.Theme.Register(A.brandText,'text',{kind=A.Theme.IsModern() and 'gold' or 'coordinate'})
         A.Theme.Apply()
     end
     A.AttachZoneLevels()

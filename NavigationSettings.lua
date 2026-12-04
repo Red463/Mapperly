@@ -54,11 +54,11 @@ local function hint(parent,text,x,y,width,height)
 end
 
 local function check(parent,key,text,x,y,apply)
-    local b=CreateFrame('CheckButton',nil,parent,'UICheckButtonTemplate')
+    local b=A.Dialogs.Check(parent)
     b:SetSize(24,24);b:SetPoint('TOPLEFT',parent,'TOPLEFT',x,-y)
     local label=A.Dialogs.Label(parent,text,x+26,y+5)
     b:SetHitRectInsets(0,-2-label:GetStringWidth(),0,0)
-    b:SetScript('OnClick',function(self) apply(not not self:GetChecked()) end)
+    A.Dialogs.CheckAction(b,label,function(self) apply(not not self:GetChecked()) end)
     A[key]=b
     return b
 end
@@ -191,11 +191,14 @@ local function buildStyle(card)
 end
 
 local function buildTravel(card)
+    A.Dialogs.Label(card,'Travel methods for routing',10,6,'GameFontNormal')
+    local guidance=A.Dialogs.Label(card,'Mapperly can use any method you leave on when planning a route. Turn a method off to exclude it.',10,23,'GameFontHighlightSmall')
+    guidance:SetSize(286,36);guidance:SetWordWrap(true);guidance:SetJustifyH('LEFT');guidance:SetJustifyV('TOP')
     for i,item in ipairs({{'boat','Boats','boatsCheck'},{'zeppelin','Zeppelins','zeppelinsCheck'},
         {'airship','Airships','airshipsCheck'},{'flight','Flight paths','flightsCheck'},
         {'tram','Trams','tramsCheck'},{'lift','Lifts','liftsCheck'}}) do
         local kind=item[1]
-        local b=check(card,item[3],item[2],7+((i-1)%2)*145,5+math.floor((i-1)/2)*27,function(on)
+        local b=check(card,item[3],item[2],7+((i-1)%2)*145,61+math.floor((i-1)/2)*25,function(on)
             A.Navigation.SetTransportPreference(kind,on);S.Sync()
         end)
         if kind=='tram' or kind=='lift' then
@@ -207,8 +210,8 @@ local function buildTravel(card)
             end)
         end
     end
-    S.flightStatus=hint(card,'',10,93,286,16)
-    hint(card,'Visit flight masters to record routes and fares. Select flights and board other transports yourself.',10,116,286,42)
+    S.flightStatus=hint(card,'',10,140,286,14)
+    hint(card,'Visit flight masters to record routes and fares. Select flights and board other transports yourself.',10,157,286,28)
 end
 
 local function buildTools(card)
@@ -238,7 +241,7 @@ function S.Build(parent)
     local names={routing='Routing',display='Display',travel='Travel',tools='Tools'}
     local builders={routing=buildRouting,display=buildDisplay,travel=buildTravel,tools=buildTools}
     for i,key in ipairs({'routing','display','travel','tools'}) do
-        local page=U.Card(parent,10,117,306,164);S.pages[key]=page
+        local page=U.Card(parent,10,117,306,key=='travel' and 188 or 164);S.pages[key]=page
         S.tabs[key]=U.Action(parent,names[key],10+(i-1)*77,84,74,function() S.Select(key) end,'secondary')
         builders[key](page)
     end

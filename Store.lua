@@ -42,9 +42,13 @@ function A.ValidateRouteStepsAnchor(p)
         return {point=p.point,relativePoint=p.relativePoint,x=p.x,y=p.y}
     end
 end
+local themes={gatherly=true,original=true,modern=true}
+function A.ValidTheme(name) return themes[name]==true end
 function A.InitStore(raw)
     local db = type(raw)=='table' and raw or {}
-    if db.theme~='gatherly' and db.theme~='original' then db.theme='gatherly' end
+    if A.ValidTheme(db.pendingTheme) then db.theme=db.pendingTheme end
+    db.pendingTheme=nil
+    if not A.ValidTheme(db.theme) then db.theme='gatherly' end
     if db.navigationMode~='terrain' and db.navigationMode~='direct' then db.navigationMode='terrain' end
     if type(db.showJourneyRoute)~='boolean' then db.showJourneyRoute=true end
     if type(db.showMinimapRoute)~='boolean' then db.showMinimapRoute=true end

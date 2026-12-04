@@ -68,6 +68,9 @@ function A.CreateMapButton(parent,text,width,x,callback)
     b:SetScript('OnMouseDown',function(self) self.pressed=true;self:UpdateVisual() end)
     b:SetScript('OnMouseUp',function(self) self.pressed=false;self:UpdateVisual() end)
     b:SetScript('OnClick',callback)
+    if A.Theme and A.Theme.IsModern() then
+        b:HookScript('OnDisable',b.UpdateVisual);b:HookScript('OnEnable',b.UpdateVisual)
+    end
     if A.Theme then A.Theme.Register(b,'button') end
     return b
 end

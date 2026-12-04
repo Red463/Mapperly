@@ -4,17 +4,17 @@
 
 A cleaner world map for **WoW Forever**. Compact and enlarged views, painted location markers, custom notes and coordinate navigation, styled to fit the original game.
 
-**Version: 1.2.13** | **Interface: 16001**
+**Version: 1.2.14** | **Interface: 16001**
 
 [Download the latest release](https://github.com/Red463/Mapperly/releases/latest) | [Report an issue](https://github.com/Red463/Mapperly/issues)
 
-Version 1.2.0 adds smart journey navigation, quest and service search, road/swimming preferences, supported travel methods, route recovery and copyable diagnostics. See the [release notes](docs/release-1.2.0.md) and [in-game test guide](docs/testing-1.2.0.md) for features and coverage limits.
+Version 1.2.14 adds an optional charcoal-and-gold Modern theme for the whole map window, updates Mapperly’s badge, and marks walking exits on 48 zone maps. Existing theme selections and routing preferences are preserved. See the [changelog](CHANGELOG.md) for the full release notes.
 
 Mapperly shows 83 bundled spirit healer locations on zone maps by default. Use the map toolbar’s **Filters** button to toggle **Spirit healers**. Version 1.2.10 restores the row label and keeps the full filter list visible. See the [changelog](CHANGELOG.md).
 
 ## Installation
 
-1. Download **Mapperly-1.2.12.zip** from the release page.
+1. Download **Mapperly-1.2.14.zip** from the release page.
 2. Extract the `Mapperly` folder into your WoW Forever `Interface/AddOns` directory.
 3. Restart the game or run `/reload` when updating an existing installation.
 4. Open the world map with **M**.
@@ -56,9 +56,9 @@ Cross-zone walking currently uses **121 links across 68 zone pairs**, including 
 - **Welcome and update notes:** a brief introduction on first launch and concise changes after updates, shown once across your characters.
 
 - **Two remembered map sizes:** a substantial compact view and an enlarged view with game space around the edges. Drag the title bar in either view to move it; each view remembers its own position. Use Lock to keep it in place. Theme and settings changes preserve placement, and screen bounds include the crest and frame trim.
-- **Location markers:** inns, mailboxes, dungeon entrances with level ranges, flight masters, boats/zeppelins, zone exits where supported, and custom notes.
+- **Location markers:** inns, mailboxes, dungeon entrances with level ranges, flight masters, boats/zeppelins, zone exits and custom notes. Zone maps show walking exits from Mapperly’s route data alongside links supplied by the game. Click an exit to open the destination map.
 - **Simple layer controls:** toggle individual categories in Filters. In Settings, choose which also appear on continent/world maps. Dungeons are enabled there by default; the other layers default to zone maps.
-- **Switchable themes:** the Default theme uses warm Classic panels, native window trim and red primary actions. Choose **Minimal Charcoal** in **Settings > Display > General** for the previous charcoal look. The choice is remembered and applies immediately to open windows without losing drafts; Gatherly is not required.
+- **Appearance themes.** Open **Settings > Display > General** to choose **Default**, **Minimal Charcoal**, or **Modern**. Modern gives Mapperly’s controls flat charcoal panels, gold selection marks and rounded switches. When entering or leaving Modern, type `/reload` when ready. Switching between the two older themes still takes effect immediately. Your existing choice is preserved, and all three work without Gatherly.
 - **Map side panel:** Destinations, Notes, Filters and Settings open beside the map, in the same place as the quest log and nearby services. Click a tool again to close it and restore your quest-log view. Every toolbar panel uses the Nearby Services width. The compact layout keeps actions in view, and longer lists scroll within their panel.
 - **Optional quest pane:** the quest icon opens or closes the native quest list and remembers your choice.
 - **Useful map details:** player/cursor coordinates, recommended zone levels when reliable data is available, optional unexplored-area reveal and a repeatable player-location ping.
@@ -147,6 +147,10 @@ python -m pip install -r requirements-dev.txt
 python tests/run.py
 python tests/navigation.py
 python tests/themes.py
+python tests/modern_theme.py
+python tests/modern_map.py
+python tests/zone_exit_pins.py
+python tools/audit_zone_exit_markers.py
 python tests/destinations.py
 python tests/destination_ui.py
 python tests/map_interactions.py

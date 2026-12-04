@@ -1,4 +1,4 @@
-"""Encode the supplied emblem and badge as transparent WoW textures."""
+"""Encode the supplied Mapperly badge at each in-game texture size."""
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / '.test-deps'))
@@ -6,11 +6,12 @@ from PIL import Image
 
 root = Path(__file__).resolve().parents[1]
 source = root / 'assets/branding'
-for filename, target, size in [
-    ('mapperly_badge.png', 'Icon32.tga', 32),
-    ('mapperly_secondary_logo.png', 'Icon.tga', 64),
-    ('mapperly_secondary_logo.png', 'MapPortrait.tga', 128),
-    ('mapperly_badge.png', 'Portrait.tga', 128),
+filename = 'mapperly_badge.png'
+for target, size in [
+    ('Icon32.tga', 32),
+    ('Icon.tga', 64),
+    ('MapPortrait.tga', 128),
+    ('Portrait.tga', 128),
 ]:
     with Image.open(source/filename) as original:
         if original.width != original.height or original.width < size:

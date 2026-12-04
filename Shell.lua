@@ -107,7 +107,8 @@ function A.SelectQuestPane(shown)
 end
 function A.LayoutShell(deferNativePane)
     local f=A.map
-    A.headerHeight=A.db.theme=='gatherly' and 26 or 42
+    local native=A.Theme.UsesViewportHeading()
+    A.headerHeight=native and 26 or 42
     for _,key in ipairs({'BorderFrame','BlackoutFrame','NavBar','SidePanelToggle','WorldMapTrackingOptionsButton'}) do A.HideChrome(f[key]) end
     local showQuests=A.QuestPaneSelected()
     A.layoutQuestPane=not not showQuests
@@ -121,7 +122,7 @@ function A.LayoutShell(deferNativePane)
     local services=A.drawerKey=='services'
     local pane=(showQuests or A.drawerKey) and questWidth+12 or 0
     A.questPaneExtent=pane
-    local inset=A.db.theme=='gatherly' and 6 or 0;A.mapInset=inset
+    local inset=native and 6 or 0;A.mapInset=inset
     -- Keep native edge gutters outside the 3:2 artwork, not underneath opaque
     -- footer/toolbar surfaces that would cover the matching bronze frame.
     local strips=A.headerHeight+A.footerHeight+inset
@@ -138,7 +139,7 @@ function A.LayoutShell(deferNativePane)
     if A.actionRail then
         -- On unusually small screens the native-width quest pane may prevent
         -- the full-height minimum; shrink only the rail to keep every action.
-        local top=A.db.theme=='gatherly' and A.headerHeight or 0;A.railTopOffset=top
+        local top=native and A.headerHeight or 0;A.railTopOffset=top
         A.actionRail:ClearAllPoints();A.actionRail:SetPoint('TOPRIGHT',f,'TOPRIGHT',-inset,-top)
         A.actionRail:SetPoint('BOTTOMRIGHT',f,'BOTTOMRIGHT',-inset,inset)
         A.actionRail:SetScale(math.min(1,(A.layoutHeight-inset-top-8)/((A.minimumRailHeight or 374)-8)))
@@ -160,7 +161,11 @@ function A.LayoutShell(deferNativePane)
     A.PositionMapPinButton()
     A.FitQuestBackground()
     local surfaceWidth=A.layoutWidth-A.railWidth-2*inset
-    if A.bar then A.bar:ClearAllPoints();A.bar:SetPoint('TOPLEFT',f,'TOPLEFT',inset,0);A.bar:SetSize(surfaceWidth,A.headerHeight) end
+    if A.bar then
+        local full=A.Theme.IsModern()
+        A.bar:ClearAllPoints();A.bar:SetPoint('TOPLEFT',f,'TOPLEFT',full and 0 or inset,0)
+        A.bar:SetSize(full and A.layoutWidth or surfaceWidth,A.headerHeight)
+    end
     if A.footer then A.footer:ClearAllPoints();A.footer:SetPoint('BOTTOMLEFT',f,'BOTTOMLEFT',inset,inset);A.footer:SetWidth(surfaceWidth) end
     local brandWidth=A.brandText and math.ceil(A.brandText:GetStringWidth()) or 0
     if A.brandText then A.brandText:SetWidth(brandWidth) end

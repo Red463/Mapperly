@@ -2,12 +2,70 @@ local _,A=...
 local T={};A.Theme=T
 local registry=setmetatable({},{__mode='k'})
 local function object(v) return type(v)=='table' or type(v)=='userdata' end
-local function modern() return not A.db or A.db.theme~='original' end
+-- Map overlays retain Mapperly's existing geometry and font treatment.
+local function nativeMap() return not A.db or A.db.theme~='original' end
+T.UsesViewportHeading=nativeMap
+function T.IsModern() return A.db and A.db.theme=='modern' end
+local white='Interface\\Buttons\\WHITE8X8'
+local flat={bgFile=white,edgeFile=white,edgeSize=1}
+local function rgb(r,g,b) return {r/255,g/255,b/255,1} end
+local ink={
+    window=rgb(19,20,22),card=rgb(29,31,34),edge=rgb(62,64,66),
+    body=rgb(242,237,224),muted=rgb(186,186,184),gold=rgb(245,196,102),
+    normal=rgb(44,46,48),hover=rgb(59,61,64),pressed=rgb(64,55,38),
+    selected=rgb(66,56,38),disabled=rgb(34,36,38),off=rgb(89,94,102)
+}
+local function surface(f,color)
+    f:SetBackdrop(flat);f:SetBackdropColor(unpack(color));f:SetBackdropBorderColor(unpack(ink.edge))
+end
+function T.ModernFill(texture,role) texture:SetColorTexture(unpack(ink[role])) end
+local function transparent(texture)
+    if texture then texture:SetAlpha(0) end
+end
+local function clearButtonArt(b)
+    transparent(b:GetNormalTexture());transparent(b:GetPushedTexture())
+    transparent(b:GetHighlightTexture());transparent(b:GetDisabledTexture())
+end
+function T.StyleClose(b)
+    if not T.IsModern() then return end
+    clearButtonArt(b)
+    local glyph=b:CreateFontString(nil,'OVERLAY','GameFontNormalLarge')
+    glyph:SetPoint('CENTER');glyph:SetText('×');glyph:SetTextColor(unpack(ink.body))
+    b:HookScript('OnEnter',function() glyph:SetTextColor(unpack(ink.gold)) end)
+    b:HookScript('OnLeave',function() glyph:SetTextColor(unpack(ink.body)) end)
+end
+function T.StyleSwitch(b,label)
+    if not T.IsModern() then return end
+    -- Keep template input behavior and hit insets, even on unlabelled checks.
+    clearButtonArt(b);transparent(b:GetCheckedTexture());transparent(b:GetDisabledCheckedTexture())
+    local function sprite(w,h,right,top,bottom)
+        local t=b:CreateTexture(nil,'ARTWORK')
+        t:SetTexture('Interface\\AddOns\\Mapperly\\Media\\ModernSwitch')
+        t:SetTexCoord(0,right,top,bottom);t:SetSize(w,h)
+        return t
+    end
+    local track=sprite(24,12,1,0,.5)
+    local thumb=sprite(10,10,.5,.5,1)
+    b.track,b.thumb=track,thumb
+    track:SetPoint('CENTER',b,'CENTER',0,0)
+    local function paint()
+        local on,enabled=b:GetChecked(),b:IsEnabled()
+        track:SetVertexColor(unpack(on and ink.gold or ink.off))
+        thumb:SetVertexColor(unpack(on and ink.window or ink.body))
+        thumb:ClearAllPoints();thumb:SetPoint('CENTER',b,'CENTER',on and 6 or -6,0)
+        thumb:SetAlpha(enabled and 1 or .52);track:SetAlpha(enabled and 1 or .52)
+        if label then label:SetTextColor(unpack(enabled and ink.body or ink.muted)) end
+    end
+    local set=b.SetChecked
+    function b:SetChecked(on) set(self,on);paint() end
+    b:HookScript('OnClick',paint);b:HookScript('OnDisable',paint);b:HookScript('OnEnable',paint)
+    paint()
+end
 local originalWindow={bgFile='Interface\\Buttons\\WHITE8X8',edgeFile='Interface\\DialogFrame\\UI-DialogBox-Border',edgeSize=24,insets={left=6,right=6,top=6,bottom=6}}
 function T.PositionZoneHeading()
     local heading=A.zoneHeading;if not heading or not A.map then return end
     heading:ClearAllPoints()
-    if modern() then
+    if nativeMap() then
         local viewport=A.map.ScrollContainer
         heading:SetPoint('TOP',viewport,'TOP',0,-10);heading:SetJustifyH('CENTER')
         heading:SetWidth(math.max(80,viewport:GetWidth()-48))
@@ -18,13 +76,14 @@ function T.PositionZoneHeading()
     end
 end
 function T.MapMaterial(f,role)
+    if T.IsModern() then return end
     if not f.mapperlyBrown then
         local base=f:CreateTexture(nil,'BACKGROUND',nil,-2);base:SetAllPoints(f)
         base:SetColorTexture(.16,.10,.055,1);f.mapperlyBrownBase=base
         f.mapperlyBrown=f:CreateTexture(nil,'BACKGROUND',nil,-1);f.mapperlyBrown:SetAllPoints(f)
     end
     local texture=f.mapperlyBrown
-    if not modern() then texture:Hide();f.mapperlyBrownBase:Hide();return end
+    if not nativeMap() then texture:Hide();f.mapperlyBrownBase:Hide();return end
     -- NineSlice TopEdge is border art with size-dependent UVs, not a fill.
     -- Tile the native leather background over a stable warm-brown base instead.
     texture:SetTexture('Interface\\DialogFrame\\UI-DialogBox-Background')
@@ -73,8 +132,32 @@ local function chrome(f,title,portraitAsset)
     return c
 end
 local function apply(f,entry)
-    local new=modern();f.mapperlyThemeStyle=new and 'gatherly' or 'original'
+    local new=nativeMap();f.mapperlyThemeStyle=A.db and A.db.theme or 'gatherly'
     local role=entry.role
+    if T.IsModern() then
+        if role=='window' then
+            surface(f,ink.window)
+            entry.logo:SetTexture(f.drawerIcon and A.ToolbarTexture(f.drawerIcon,'Medium') or 'Interface\\AddOns\\Mapperly\\Media\\Portrait')
+            entry.logo:Show();entry.titleLabel:Show()
+            return
+        elseif role=='trim' then
+            f:Show()
+            if A.brandText then A.brandText:Show() end
+            return
+        elseif role=='footer' or role=='mapbar' or role=='rail' then
+            surface(f,ink.window);return
+        elseif role=='card' or role=='header' or role=='compactWindow' then
+            surface(f,role=='compactWindow' and ink.window or ink.card);return
+        elseif role=='text' then
+            if entry.kind~='error' then f:SetTextColor(unpack(ink[entry.kind] or ink.body)) end
+            return
+        elseif role=='field' then
+            -- InputBoxTemplate supplies the font, caret, insets and key handling.
+            for _,name in ipairs({'Left','Middle','Right'}) do if object(f[name]) then f[name]:Hide() end end
+            if not f.themeFill then f.themeFill=f:CreateTexture(nil,'BACKGROUND');f.themeFill:SetAllPoints(f) end
+            f.themeFill:SetColorTexture(unpack(ink.window));f:SetTextColor(unpack(ink.body));return
+        end
+    end
     if role=='window' then
         if f.drawerIcon then
             -- The map already supplies the outer frame. Use the tool's toolbar
@@ -210,6 +293,21 @@ function T.Label(t,font)
 end
 function T.ButtonRole(b,role) b.themeButtonRole=role;b:UpdateVisual();return b end
 function T.MapChrome(parent)
+    if T.IsModern() then
+        -- Paint the gutters behind the map. Only the one-pixel edge belongs
+        -- above the canvas, where an opaque backdrop would hide the map.
+        local base=parent:CreateTexture(nil,'BACKGROUND',nil,-8)
+        base:SetAllPoints(parent);base:SetColorTexture(unpack(ink.window))
+        local trim=CreateFrame('Frame',nil,parent,'BackdropTemplate')
+        trim.base=base;trim:SetAllPoints(parent);trim:EnableMouse(false)
+        trim:SetFrameStrata('HIGH');trim:SetFrameLevel(parent:GetFrameLevel()+140)
+        trim:SetBackdrop({edgeFile=white,edgeSize=1});trim:SetBackdropBorderColor(unpack(ink.edge))
+        local badge=A.bar:CreateTexture(nil,'ARTWORK')
+        badge:SetSize(22,22);badge:SetPoint('LEFT',A.bar,'LEFT',7,0)
+        badge:SetTexture('Interface\\AddOns\\Mapperly\\Media\\Icon32')
+        A.bar.badge=badge
+        return T.Register(trim,'trim')
+    end
     local trim=CreateFrame('Frame',nil,parent);trim:SetAllPoints(parent);trim:EnableMouse(false)
     trim:SetFrameStrata('HIGH');trim:SetFrameLevel(parent:GetFrameLevel()+140)
     local c=chrome(trim,A.version and 'Mapperly '..A.version or 'Mapperly','MapPortrait')
@@ -242,7 +340,22 @@ local function nativeArt(b,role)
     b[key]=frame;return frame
 end
 function T.PaintButton(b)
-    local new=modern();local role=b.themeButtonRole
+    if T.IsModern() then
+        local enabled=b:IsEnabled()
+        local fill=not enabled and ink.disabled or b.pressed and ink.pressed or b.active and ink.selected or b.hover and ink.hover or ink.normal
+        local visible=not b.iconOnly
+        b.outer:Hide();b.rim:Hide()
+        for _,edge in ipairs(b.borders) do edge:SetShown(visible);edge:SetColorTexture(unpack(ink.edge)) end
+        b.face:ClearAllPoints();b.face:SetAllPoints(b)
+        b.face:SetColorTexture(unpack(fill));b.face:SetShown(visible or b.active or b.hover or b.pressed)
+        b.caption:SetShown(visible);b.caption:SetTextColor(unpack(not enabled and ink.muted or b.active and ink.gold or ink.body))
+        b.activeLine:ClearAllPoints()
+        b.activeLine:SetPoint('BOTTOMLEFT',b,'BOTTOMLEFT',1,1);b.activeLine:SetPoint('BOTTOMRIGHT',b,'BOTTOMRIGHT',-1,1)
+        b.activeLine:SetHeight(2);b.activeLine:SetColorTexture(unpack(ink.gold));b.activeLine:SetShown(enabled and b.active and visible)
+        b.mapperlyThemeStyle='modern'
+        return
+    end
+    local new=nativeMap();local role=b.themeButtonRole
     local art=new and not b.iconOnly and (role=='primary' or role=='choice' or role=='tab') and nativeArt(b,role) or nil
     if art and role=='tab' then
         -- Classic and Mainline tab helpers use different active-region names.
@@ -290,20 +403,31 @@ end
 function T.QuestBackground(scroll,background)
     if not scroll or not background then return end
     if not scroll.mapperlyThemeBackground then
-        local t=scroll:CreateTexture(nil,'BACKGROUND',nil,-8);t:SetAllPoints(scroll);t:SetColorTexture(.19,.18,.16,1)
+        local t=scroll:CreateTexture(nil,'BACKGROUND',nil,-8);t:SetAllPoints(scroll)
+        if T.IsModern() then t:SetColorTexture(unpack(ink.card)) else t:SetColorTexture(.19,.18,.16,1) end
         scroll.mapperlyThemeBackground=t;scroll.mapperlyOriginalBackgroundAlpha=background:GetAlpha()
     end
-    local new=modern();scroll.mapperlyThemeBackground:SetShown(new)
+    local new=nativeMap();scroll.mapperlyThemeBackground:SetShown(new)
     background:SetAlpha(new and 0 or scroll.mapperlyOriginalBackgroundAlpha)
 end
 function T.Apply()
     T.revision=(T.revision or 0)+1
-    for f,entry in pairs(registry) do apply(f,entry) end
+    for f,entry in pairs(registry) do
+        -- Modern is fixed for the session. Preserve colors set by status
+        -- updates and disabled switches after the labels were constructed.
+        if not (T.IsModern() and entry.role=='text') then apply(f,entry) end
+    end
     if A.FitQuestBackground then A.FitQuestBackground() end
     if A.map and A.AttachZoneLevels then A.AttachZoneLevels() end
 end
 function T.Set(name)
-    if name~='gatherly' and name~='original' then return false end
+    if not A.ValidTheme(name) then return false end
+    if name=='modern' or T.IsModern() then
+        if name==A.db.theme then A.db.pendingTheme=nil else A.db.pendingTheme=name end
+        if A.SyncSettings then A.SyncSettings() end
+        return true
+    end
+    A.db.pendingTheme=nil
     local changed=A.db.theme~=name
     A.db.theme=name;T.Apply()
     if changed and A.map and A.ApplyLayout then A.ApplyLayout() end

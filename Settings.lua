@@ -30,22 +30,24 @@ function A.SyncSettings()
             c.swatch:SetColorTexture(r,g,b,1)
         else c:SetValue(A.db[key]*c.factor);c.valueText:SetText(c.format(A.db[key]*c.factor)) end
     end
-    for name,b in pairs(A.themeChoices or {}) do b.active=A.db.theme==name;b:UpdateVisual() end
+    for name,b in pairs(A.themeChoices or {}) do b.active=(A.db.pendingTheme or A.db.theme)==name;b:UpdateVisual() end
+    if A.themeReloadHint then A.themeReloadHint:SetShown(A.db.pendingTheme~=nil) end
     A.settingsSyncing=nil;A.UpdateMarkerPreview()
     if A.NavigationSettings then A.NavigationSettings.Sync() end
 end
 
 local function check(parent,key,text,x,y,layout,kind)
-    local c=CreateFrame('CheckButton',nil,parent,'UICheckButtonTemplate')
+    local c=A.Dialogs.Check(parent)
     local size=kind and 23 or 24
     c:SetSize(size,size);c:SetPoint('TOPLEFT',parent,'TOPLEFT',x,-y)
+    local label
     if text then
-        local label=A.Dialogs.Label(parent,text,x+26,y+5)
+        label=A.Dialogs.Label(parent,text,x+26,y+5)
         c:SetHitRectInsets(0,-2-label:GetStringWidth(),0,0)
     end
     c.kind=kind or 'check';c.category=key
     A.settingsControls[kind=='continent' and 'continent_'..key or key]=c
-    c:SetScript('OnClick',function(self)
+    A.Dialogs.CheckAction(c,label,function(self)
         local on=not not self:GetChecked()
         if key=='questPane' then
             if A.drawerKey=='settings' then A.db.questPane=on else A.SelectQuestPane(on) end
@@ -130,19 +132,21 @@ local function buildDisplay(display)
     buildLocationPing(pages.location)
 
     local general=pages.general
-    local theme=U.Card(general,10,117,306,60)
+    local theme=U.Card(general,10,117,306,87)
     U.Label(theme,'Appearance theme',8,5,'GameFontNormal')
     A.themeChoices={}
     A.themeChoices.gatherly=U.Action(theme,'Default',6,25,138,function() A.Theme.Set('gatherly') end,'choice')
     A.themeChoices.original=U.Action(theme,'Minimal Charcoal',148,25,152,function() A.Theme.Set('original') end,'choice')
+    A.themeChoices.modern=U.Action(theme,'Modern',6,55,138,function() A.Theme.Set('modern') end,'choice')
+    A.themeReloadHint=U.Label(theme,'Use /reload when ready.',150,63,'GameFontDisableSmall')
 
-    local map=U.Card(general,10,183,306,85)
+    local map=U.Card(general,10,210,306,85)
     U.Label(map,'Map display',8,6,'GameFontNormal')
     check(map,'coordinates','Coordinates',5,27)
     check(map,'reveal','Reveal unexplored',149,27)
     check(map,'locked','Lock position',5,54,true)
     check(map,'questPane','Show quest log',149,54,true)
-    U.Action(general,'Reset map position',10,286,171,function() A.ResetMapPosition();changed(false) end)
+    U.Action(general,'Reset map position',10,309,171,function() A.ResetMapPosition();changed(false) end)
 
     local card=U.Card(pages.sizes,10,117,306,163)
     local percent=function(v) return string.format('%d%%',v) end
@@ -160,7 +164,7 @@ end
 
 local function buildLayers(page)
     local U=A.Dialogs
-    local names={mail='Mailboxes',inn='Inns',dungeon='Dungeon entrances',spirithealer='Spirit healers',flight='Flight masters',transport='Boats and zeppelins',portal='Portals',border='Zone exits',notes='Custom notes'}
+    local names={mail='Mailboxes',inn='Inns',dungeon='Dungeon entrances',spirithealer='Spirit healers',flight='Flight masters',transport='Boats and zeppelins',portal='Portals (manual)',border='Zone exits',notes='Custom notes'}
     local card=U.Card(page,10,83,306,223)
     U.Label(card,'Location',6,3,'GameFontNormalSmall')
     U.Label(card,'Show',192,3,'GameFontNormalSmall')

@@ -2,6 +2,10 @@ local _, A = ...
 local bag = 'Interface\\AddOns\\Mapperly\\Media\\Toolbar\\Medium\\Services'
 local headerHeight, categoryHeight, providerHeight = 24, 43, 36
 local refresh, draw
+local function disclosure(mark,expanded)
+    mark:SetTexture('Interface\\AddOns\\Mapperly\\Media\\GuideArrow')
+    mark:SetRotation(expanded and math.pi or -math.pi/2)
+end
 
 local function label(parent, font, align)
     local text = parent:CreateFontString(nil, 'OVERLAY', font)
@@ -152,8 +156,9 @@ local function paintItem(panel, row, line)
     row.distance:SetPoint('TOPRIGHT', -margin, -7)
     row.distance:SetText(('%d yd'):format(math.floor(p.service.distance + .5)))
     row.more:SetShown(more)
-    if more then row.more.mark:SetAtlas(panel.expanded[line.key] and 'common-button-list-minus' or 'common-button-list-plus') end
-    if A.db.theme == 'original' then row.face:SetColorTexture(.062, .065, .072, .98)
+    if more then disclosure(row.more.mark,panel.expanded[line.key]) end
+    if A.Theme.IsModern() then A.Theme.ModernFill(row.face,'card')
+    elseif A.db.theme == 'original' then row.face:SetColorTexture(.062, .065, .072, .98)
     else row.face:SetColorTexture(.066, .046, .033, .92) end
 end
 
@@ -181,8 +186,8 @@ draw = function(panel)
             panel.headers[nh] = button
             button.title:SetText(line.group.label)
             button.count:SetText(tostring(#line.group.categories))
-            button.mark:SetAtlas(collapsedSections(panel)[line.key] and 'common-button-list-plus' or 'common-button-list-minus')
-            button.leather:SetShown(A.db.theme ~= 'original')
+            disclosure(button.mark,not collapsedSections(panel)[line.key])
+            button.leather:SetShown(A.db.theme == 'gatherly')
         else
             nr = nr + 1
             button = panel.rows[nr] or itemButton(panel)

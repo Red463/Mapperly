@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.14 - 2026-12-04
+
+- Choose Modern in Settings > Display > General for flat charcoal panels, gold selections and rounded switches. Your existing theme stays selected until you change it.
+- Entering or leaving Modern takes effect when you next reload the UI. Default and Minimal Charcoal still switch immediately between each other.
+- Modern includes the main map window, with a charcoal title bar, thin border and a small Mapperly badge. The updated badge also appears in the add-on list and dialogs.
+- Zone maps now show exits from the bundled walking-route data. Location filters show the exit count and identify manually added portal markers.
+- Zone exits use a bright gate-and-arrow marker. Overlapping road and bridge records share one marker at five crossings, including Duskwood–Westfall. Routing is unchanged.
+- Nearby Services uses a gold arrow for expandable sections and alternate locations. It points right when closed and down when open.
+- Navigation’s Travel settings now explain which methods Mapperly can include in a route and how to exclude one.
+
 ## 1.2.13 - 2026-12-02
 
 - If you choose a new destination during a taxi ride and switch to direct guidance, the arrow now keeps pointing to that destination after you land.

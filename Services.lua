@@ -38,14 +38,6 @@ function A.PinsForMap(map)
             end
         end
     end
-    if C_Map.GetMapLinksForMap then
-        for _,v in ipairs(C_Map.GetMapLinksForMap(map) or {}) do
-            if v.position then
-                local x,y=v.position:GetXY()
-                local p={map=map,x=x,y=y,name=v.name or 'Zone exit',category='border',target=v.linkedUiMapID}
-                if A.ValidPin(p) then pins[#pins+1]=p end
-            end
-        end
-    end
+    A.ZoneExits.Append(map,pins)
     return pins
 end

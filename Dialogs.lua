@@ -6,6 +6,14 @@ function U.Label(parent,text,x,y,font)
     if A.Theme then A.Theme.Label(t,font) end
     return t
 end
+-- The caller owns the existing anchor, hit rectangle, label and action.
+function U.Check(parent)
+    return CreateFrame('CheckButton',nil,parent,'UICheckButtonTemplate')
+end
+function U.CheckAction(b,label,action)
+    b:SetScript('OnClick',action)
+    if A.Theme then A.Theme.StyleSwitch(b,label) end
+end
 function U.Card(parent,x,y,w,h)
     local c=CreateFrame('Frame',nil,parent,'BackdropTemplate');c:SetSize(w,h);c:SetPoint('TOPLEFT',parent,'TOPLEFT',x,-y)
     c:SetBackdrop({bgFile='Interface\\Buttons\\WHITE8X8',edgeFile='Interface\\Buttons\\WHITE8X8',edgeSize=1})
@@ -62,6 +70,7 @@ local function window(name,title,subtitle,w,h,compactHeader)
     f.themeTitleLabel=titleLabel
     local close=CreateFrame('Button',nil,heading,'UIPanelCloseButton');close:SetPoint('TOPRIGHT',heading,'TOPRIGHT',0,0);close:SetScript('OnClick',function() f:Hide() end)
     if A.Theme then
+        A.Theme.StyleClose(close)
         A.Theme.Register(heading,'header');A.Theme.Register(f,'window',{title=title,titleLabel=titleLabel,logo=icon})
     end
     UISpecialFrames=UISpecialFrames or {};table.insert(UISpecialFrames,name);return f
