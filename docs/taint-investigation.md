@@ -153,3 +153,31 @@ clues about the origin, but confirming it requires live evidence.
 
 `python tests/taint_diagnostics.py` covers bounded capture, native stack ordering,
 taint ownership, redaction, unavailable APIs and slash-command forwarding.
+
+## 6 December follow-up on 1.2.15
+
+The player reported the Edit Mode and Maw aura stacks at quest turn-in.
+Whether the XP also caused a level-up is unknown. Mapperly's turn-in handler
+marks its own quest list dirty. In 1.2.15, the delayed handler checked
+whether the navigation window and quest page were individually shown. If the
+page was mounted in the map drawer, both could stay shown while the parent
+map was closed. The handler then queried the quest log and rendered results
+into the invisible drawer. It now checks effective visibility and keeps the
+refresh pending until the player can see the page.
+
+The 1.2.15 map already avoids minimizing a hidden window. Its layout could
+still call the native quest pane setter while the world map was closed.
+With a differing saved preference, Forever's
+[SetQuestLogPanelShown](https://github.com/Gethe/wow-ui-source/blob/d9c22e32cb240afb82bb2ecefbb78ef935333f59/Interface/AddOns/Blizzard_WorldMap/QuestLogOwnerMixin.lua)
+writes the panel's extra width and requests a shared panel layout update.
+Mapperly now prepares its geometry while closed and only requests a pane
+transition when the map is shown, combat permits it, and the state differs.
+
+`python tests/map_toggle.py` failed on closed-map attachment before this
+change. It covers a saved preference that differs from the native pane, a
+hidden preference change, turn-in events with and without level-up, and
+opening and closing the map. The test models the native pane transition.
+The drawer regression in `python tests/map_tool_drawers.py` also failed
+before the visibility fix. It checks that neither the turn-in nor a
+subsequent level-up queries the hidden list, and that reopening refreshes it.
+These tests cannot establish which write caused the player's restricted aura read.

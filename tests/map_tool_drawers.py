@@ -21,6 +21,22 @@ A.map:SetFrameStrata('HIGH')
 click('navigate')
 local nav=A.navigationWindow
 attached('navigate',nav)
+nav.SelectPage('quests')
+A.map:Hide()
+assert(nav:IsShown() and nav.questPage:IsShown() and not nav.questPage:IsVisible())
+local ui=A.QuestNavigationUI
+local queries=0
+local search=A.QuestNavigation.Search
+A.QuestNavigation.Search=function(...) queries=queries+1;return search(...) end
+local event,tick=ui.driver:GetScript('OnEvent'),ui.driver:GetScript('OnUpdate')
+event(ui.driver,'QUEST_TURNED_IN',71);tick(ui.driver,.3)
+assert(queries==0 and ui.dirty, 'turn-in queried the quest log behind the closed map')
+event(ui.driver,'QUEST_LOG_UPDATE');event(ui.driver,'PLAYER_LEVEL_UP',20);tick(ui.driver,.3)
+assert(queries==0 and ui.dirty, 'level-up consumed a pending hidden quest refresh')
+A.map:Show();tick(ui.driver,.3)
+assert(queries>0 and not ui.dirty, 'reopening the quest drawer must refresh the list')
+A.QuestNavigation.Search=search
+nav.SelectPage('entry')
 nav.nameInput:SetText('Return point')
 local V=A.JourneyView
 local direct=A.Journey.DirectPlan

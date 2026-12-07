@@ -36,6 +36,7 @@ f.SynchronizeDisplayState = function(self)
 end
 f.IsMaximized = function(self) return self.nativeMaximized == true end
 local minimize, maximize, setPane = f.Minimize, f.Maximize, f.SetQuestLogPanelShown
+local hiddenPaneChanges=0
 f.Minimize = function(self)
     self.nativeMaximized=false
     minimize(self)
@@ -44,6 +45,9 @@ end
 f.Maximize = function(self) self.nativeMaximized=true; maximize(self) end
 f.SetQuestLogPanelShown = function(self, shown)
     if shown ~= self.QuestLog:IsShown() then
+        -- Forever writes UIPanelLayout-extraWidth and calls UpdateUIPanelPositions
+        -- on this branch, even when the map itself is closed.
+        if not self:IsShown() then hiddenPaneChanges=hiddenPaneChanges+1 end
         self:SetWidth(shown and 1035 or 702)
         setPane(self, shown)
     end
@@ -84,6 +88,20 @@ A.AttachMap()
 assert(f.HandleUserActionToggleSelf == nativeMapToggle and ToggleWorldMap == binding,
     'combat quest refresh must be reached through the original native map binding and method')
 assert(not f:IsShown(), 'preparing the layout must keep a closed map closed')
+assert(hiddenPaneChanges==0, 'closed-map attachment changed shared quest panel layout')
+A.SelectQuestPane(false); A.SelectQuestPane(true)
+assert(hiddenPaneChanges==0, 'changing a preference before first open changed shared quest panel layout')
+local ui=A.QuestNavigationUI
+for _,levelUp in ipairs({false,true}) do
+    ui.dirty=nil
+    local event=ui.driver:GetScript('OnEvent')
+    event(ui.driver,'QUEST_TURNED_IN',71)
+    event(ui.driver,'QUEST_LOG_UPDATE')
+    if levelUp then event(ui.driver,'PLAYER_LEVEL_UP',20) end
+    ui.driver:GetScript('OnUpdate')(ui.driver,.25)
+    assert(ui.dirty and not f:IsShown() and hiddenPaneChanges==0,
+        'quest turn-in must leave a closed map alone and retain the pending quest list refresh')
+end
 """)
 
 if __name__ == "__main__":

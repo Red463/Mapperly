@@ -123,5 +123,6 @@ UI.driver:SetScript('OnUpdate',function(_,dt)
     if UI.searchWait then UI.searchWait=UI.searchWait+dt;if UI.searchWait<.15 then return end;UI.searchWait=nil end
     elapsed=elapsed+dt;if elapsed<.2 then return end;elapsed=0
     local f=A.navigationWindow
-    if UI.dirty and f and f:IsShown() and f.questPage:IsShown() then UI.dirty=nil;UI.Refresh(f,true) end
+    -- A mounted quest page stays shown when its parent world map closes.
+    if UI.dirty and f and f.questPage:IsVisible() then UI.dirty=nil;UI.Refresh(f,true) end
 end)

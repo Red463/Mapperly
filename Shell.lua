@@ -112,7 +112,12 @@ function A.LayoutShell(deferNativePane)
     for _,key in ipairs({'BorderFrame','BlackoutFrame','NavBar','SidePanelToggle','WorldMapTrackingOptionsButton'}) do A.HideChrome(f[key]) end
     local showQuests=A.QuestPaneSelected()
     A.layoutQuestPane=not not showQuests
-    if not deferNativePane and f.SetQuestLogPanelShown then f:SetQuestLogPanelShown(showQuests) end
+    -- The native setter updates the shared panel manager even if the map is
+    -- closed. Keep preparing our geometry, then sync the pane on map open.
+    if not deferNativePane and f:IsShown() and f.QuestLog and f.SetQuestLogPanelShown
+        and f.QuestLog:IsShown()~=A.layoutQuestPane then
+        f:SetQuestLogPanelShown(A.layoutQuestPane)
+    end
     local sw,sh=UIParent:GetWidth(),UIParent:GetHeight()
     local width=sw*(A.db.compact and math.min(.86,.76*A.db.scale) or .92)
     local height=sh*(A.db.compact and math.min(.84,.78*A.db.scale) or .90)

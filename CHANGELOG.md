@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.16 - 2026-12-07
+
+- Zone exits now mark 123 documented approaches across 49 maps. Hillsbrad shows five, including separate paths to Alterac via the northern road and Ravenholdt Manor.
+- Look for the painted gold signpost in the sidebar and on the map. Its dark outline keeps it visible against parchment.
+- Quest turn-ins and level-ups refresh the Quests drawer when it is visible. Mapperly waits until the map is open before changing the native quest pane.
+
 ## 1.2.15 - 2026-12-04
 
 - Download Mapperly HD Maps 1.0.0 separately for enhanced artwork in 49 zones and cities. Standard maps are included with Mapperly.

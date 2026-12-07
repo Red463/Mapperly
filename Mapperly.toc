@@ -2,7 +2,7 @@
 ## Title: Mapperly
 ## Notes: Native world map improvements. /mapperly
 ## Author: Tom
-## Version: 1.2.15
+## Version: 1.2.16
 ## IconTexture: Interface\AddOns\Mapperly\Media\Icon32
 ## SavedVariables: MapperlyDB
 ## OptionalDeps: Blizzard_WorldMap, Gatherly, RareScanner
@@ -27,6 +27,7 @@ Data/SpiritHealers.lua
 SpiritHealers.lua
 Data/ServiceDirectory.lua
 Data/VendorGoods.lua
+Data/ZoneExits.lua
 ZoneExits.lua
 Services.lua
 Data/Terrain.lua
