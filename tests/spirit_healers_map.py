@@ -5,7 +5,7 @@ import runpy
 ROOT = Path(__file__).resolve().parents[1]
 lua = runpy.run_path(str(ROOT / 'tests/run.py'))['lua']
 lua.execute(r'''
-assert(A.SpiritHealerData and #A.SpiritHealerData.locations==83,'TOC must load the bundled spirit healer catalogue')
+assert(A.SpiritHealerData and #A.SpiritHealerData.locations==84,'TOC must load the bundled spirit healer catalogue')
 local fresh=A.InitStore({})
 assert(fresh.filters.spirithealer==true and fresh.continentFilters.spirithealer==false,'first install must show zone healers with overview opt-in')
 assert(A.settingsControls.spirithealer and A.settingsControls.continent_spirithealer,'settings must expose both healer toggles')
@@ -47,6 +47,13 @@ for _,pin in ipairs(pins) do
  if pin.data.x==.6203 and pin.data.y==.8362 then second=true end
 end
 assert(exact and second,'preserve both Riverglades observations, including exact release coordinates')
+current=2521;A.RefreshPins()
+local zephras=0
+for _,pin in ipairs(healers()) do
+ if pin.data.x==.4667 and pin.data.y==.4133 then zephras=zephras+1 end
+end
+assert(zephras==1,'the additional Zephras Isle interaction must appear once')
+current=2548;A.RefreshPins()
 show:SetChecked(false);show:GetScript('OnClick')(show)
 assert(#healers()==0 and not A.db.filters.spirithealer,'Show toggle must immediately hide healers')
 A.InitStore(A.db);assert(not A.db.filters.spirithealer,'hide preference must survive initialization')

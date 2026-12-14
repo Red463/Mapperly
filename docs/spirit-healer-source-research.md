@@ -1,5 +1,7 @@
 # Spirit healer source investigation — 30 November 2026
 
+**14 December update.** The [refreshed catalogue](../Data/SpiritHealers-SOURCES.md) covers 84 locations. The latest sample adds a Zephras Isle interaction at 46.67, 41.33. The numbers below describe the original November investigation.
+
 ## Finding
 
 No source inspected here establishes a complete, independently validated, reusable list of every live Forever spirit healer. Wider collections exist, but counts and claims of completeness are not proof. Original player observations are the strongest supplement to Mapperly's older server snapshot. Newer server SQL contains explicitly estimated custom-zone locations and must not automatically override live evidence.

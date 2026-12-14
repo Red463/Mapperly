@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = 'JIVESCORP/eg-link-output-wowf'
-COMMIT = '7ade9ee34008a898c5ae9eba388e0b2017b6fcf8'
+COMMIT = 'cc1a3c7a35079b9d1b5e4fdbbd742d7fbaad036a'
 
 
 def fetch(path):

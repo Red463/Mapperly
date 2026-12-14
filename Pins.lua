@@ -1,6 +1,6 @@
 local _, A = ...
 local media='Interface\\AddOns\\Mapperly\\Media\\Markers\\'
-local textures={mail='Mail',inn='Hearthstone',dungeon='Dungeon',spirithealer='SpiritHealer',flight='FlightMaster',transport='Boat',portal='Portal',border='ZoneExit',notes='Note',quest='Quest',navigation='Destination'}
+local textures={mail='Mail',inn='Hearthstone',dungeon='Dungeon',raid='Raid',spirithealer='SpiritHealer',flight='FlightMaster',transport='Boat',portal='Portal',border='ZoneExit',notes='Note',quest='Quest',navigation='Destination'}
 for key,name in pairs({enemy='Enemy',chest='Chest',poi='POI',scenic='Scenic',building='Building',danger='Danger',camp='Camp',meeting='Meeting',resource='Resource',fishing='Fishing',cave='Cave',travel='Travel'}) do textures['note_'..key]='Note'..name end
 local transports={boat='Boat',zeppelin='Zeppelin',airship='Airship'}
 function A.SetPinTexture(texture,category,kind,size)
@@ -58,13 +58,31 @@ function MapperlyMapPinMixin:OnLoad()
     self:SetScalingLimits(1,1,1)
     self:RegisterForClicks('LeftButtonUp','RightButtonUp')
 end
+local function visible(category,overview)
+    return A.db.filters[category] and (not overview or A.db.continentFilters[category])
+end
 function MapperlyMapPinMixin:OnAcquired(data)
     self.data=data
     -- HBD/Gatherly resource nodes use AREA_POI. GOSSIP is the next native tier,
     -- below active quests and group/player arrows, and survives native relayering.
-    self:UseFrameLevelType(data.category=='navigation' and 'PIN_FRAME_LEVEL_WAYPOINT_LOCATION' or A.IsOverviewMap(data.map) and 'PIN_FRAME_LEVEL_AREA_POI' or 'PIN_FRAME_LEVEL_GOSSIP')
+    local overview=A.IsOverviewMap(data.map)
+    self:UseFrameLevelType(data.category=='navigation' and 'PIN_FRAME_LEVEL_WAYPOINT_LOCATION' or overview and 'PIN_FRAME_LEVEL_AREA_POI' or 'PIN_FRAME_LEVEL_GOSSIP')
     self:SetSize(A.db.iconSize,A.db.iconSize)
     self:SetPosition(data.x,data.y)
+    -- Blackrock shares a single waypoint. Move the art and hit boxes only.
+    if data.sharedEntrance and visible('dungeon',overview) and visible('raid',overview) then
+        local dx=(data.category=='raid' and .5 or -.5)*A.db.iconSize
+        self.icon:ClearAllPoints()
+        self.icon:SetPoint('TOPLEFT',self,'TOPLEFT',dx,0)
+        self.icon:SetPoint('BOTTOMRIGHT',self,'BOTTOMRIGHT',dx,0)
+        self:SetHitRectInsets(dx,-dx,0,0)
+        self.splitEntrance=true
+    elseif self.splitEntrance then
+        self.icon:ClearAllPoints()
+        self.icon:SetAllPoints(self)
+        self:SetHitRectInsets(0,0,0,0)
+        self.splitEntrance=nil
+    end
     A.SetPinTexture(self.icon,data.category=='notes' and data.icon or data.category,data.kind,A.db.iconSize)
     if A.map.AddMaskableTexture then A.map:AddMaskableTexture(self.icon) end
 end
@@ -74,7 +92,7 @@ local function tooltip(self)
         self:SetFrameLevel(self.hoverBaseLevel+20)
     end
     GameTooltip:SetOwner(self,'ANCHOR_RIGHT');GameTooltip:SetText(self.data.name)
-    if self.data.category=='dungeon' then GameTooltip:Show();return end
+    if self.data.category=='dungeon' or self.data.category=='raid' then GameTooltip:Show();return end
     if self.data.category=='flight' then
         if self.flightStatus=='unlocked' then GameTooltip:AddLine('Unlocked on this character',.55,1,.55)
         elseif self.flightStatus=='locked' then GameTooltip:AddLine('Locked — visit this flight master to unlock it.',1,.82,.40,true)
@@ -215,7 +233,7 @@ function A.RefreshPins()
     local map=A.map:GetMapID();if not map then return end
     local list=A.PinsForMap(map)
     local overview=A.IsOverviewMap(map)
-    for _,p in ipairs(list) do if p.map==map and A.db.filters[p.category] and (not overview or A.db.continentFilters[p.category]) then
+    for _,p in ipairs(list) do if p.map==map and visible(p.category,overview) then
             addPin(p)
     end end
     local destination=A.Navigation and A.Navigation.PinForMap(map)

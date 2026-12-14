@@ -3,16 +3,32 @@ function A.PlacesForMap(map)
     local result={}
     local hbd=LibStub('HereBeDragons-2.0',true)
     local function add(instance,x,y,name,category,description,direct,kind)
-        if direct then if direct~=map then return end
+        if direct and direct~=map then
+            -- The new raid doors only have zone percentages. Project them
+            -- onto overviews without leaking pins into overlapping zones.
+            if category~='raid' or not hbd or not hbd.GetWorldCoordinatesFromZone
+                or not A.IsOverviewMap(map) then return end
+            local east,north,world=hbd:GetWorldCoordinatesFromZone(x,y,direct)
+            if not world then return end
+            x,y=hbd:GetZoneCoordinatesFromWorldInstance(east,north,world,map)
         -- OpenMap stores game world north/east; HBD expects horizontal/vertical.
-        elseif hbd then x,y=hbd:GetZoneCoordinatesFromWorldInstance(y,x,instance,map)
-        else return end
+        elseif not direct then
+            if not hbd then return end
+            x,y=hbd:GetZoneCoordinatesFromWorldInstance(y,x,instance,map)
+        end
         local p={map=map,x=x,y=y,name=name,category=category,description=description,kind=kind}
         if A.ValidPin(p) then result[#result+1]=p;return p end
     end
     for _,v in ipairs(A.MapPlaces.instances) do
-        local names={};for _,d in ipairs(v[4]) do names[#names+1]=d[2]..' ('..d[4]..'–'..d[5]..')' end
-        add(v[1],v[2],v[3],table.concat(names,', '),'dungeon',nil,v.map)
+        local dungeons,raids={},{}
+        for _,d in ipairs(v[4]) do
+            local names=d[3] and raids or dungeons
+            local detail=d[4] and d[5] and (d[4]..'–'..d[5]) or (d[3] and 'Raid' or 'Dungeon')
+            names[#names+1]=d[2]..' ('..detail..')'
+        end
+        local dungeon=#dungeons>0 and add(v[1],v[2],v[3],table.concat(dungeons,', '),'dungeon',nil,v.map)
+        local raid=#raids>0 and add(v[1],v[2],v[3],table.concat(raids,', '),'raid',nil,v.map)
+        if dungeon and raid then dungeon.sharedEntrance=true;raid.sharedEntrance=true end
     end
     for _,v in ipairs(A.MapPlaces.transports) do
         if not ((v[1]=='boat' or v[1]=='zeppelin' or v[1]=='airship') and A.TransportData and A.TransportData.version==1) then
@@ -26,10 +42,16 @@ function A.PlacesForMap(map)
             if p then p.transportID=row.id end
         end
     end
-    local faction=UnitFactionGroup('player')=='Alliance' and 1 or 2
-    for nodeID,v in pairs(A.MapFlights.nodes) do if v[5]==faction then
-        local p=add(v[2],v[3],v[4],v[1],'flight')
-        if p then p.flightNodeID=nodeID end
-    end end
+    local side=UnitFactionGroup('player')
+    local faction=side=='Alliance' and 1 or side=='Horde' and 2
+    local _,class
+    if UnitClass then _,class=UnitClass('player') end
+    for nodeID,v in pairs(A.MapFlights.nodes) do
+        -- Mask 3 serves both factions. Nighthaven also requires a druid.
+        if (v[5]==3 or v[5]==faction) and (not v[6] or v[6]==class) then
+            local p=add(v[2],v[3],v[4],v[1],'flight')
+            if p then p.flightNodeID=nodeID end
+        end
+    end
     return result
 end

@@ -135,7 +135,7 @@ local function current()
     local id=C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit('player')
     if id then A.ChangeMap(id,pingPlayer) end
 end
-local labels={mail='Mailboxes',inn='Inns',dungeon='Dungeon entrances',spirithealer='Spirit healers',flight='Flight masters',transport='Boats, zeppelins and airships',portal='Portals (manual)',border='Zone exits',notes='Custom notes'}
+local labels={mail='Mailboxes',inn='Inns',dungeon='Dungeon entrances',raid='Raid entrances',spirithealer='Spirit healers',flight='Flight masters',transport='Boats, zeppelins and airships',portal='Portals (manual)',border='Zone exits',notes='Custom notes'}
 function A.RefreshFilterPanel()
     if not A.filterWindow then return end
     local map=A.map:GetMapID();local counts={}
@@ -148,7 +148,7 @@ end
 local function openFilters()
     local U=A.Dialogs
     if not A.filterWindow then
-        local firstRowY, rowSpacing = 48, 28
+        local firstRowY, rowSpacing = 48, 25
         local footerY = firstRowY + #A.categories * rowSpacing + 7
         local f=U.ToolWindow('MapperlyFilterWindow','Location filters','Markers on the current map',333,footerY+28+8)
         A.filterWindow=f;f.rows={}

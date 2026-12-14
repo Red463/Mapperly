@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.18 - 2026-12-14
+
+- Both factions can now see flight masters at Ratchet, Marshal's Refuge, Summit of Eternity and Tainted Foothills. Nighthaven's special flights appear only for druids.
+- Red portals mark raid entrances, including Hyjal Summit and both outdoor entrances to the Barrow Deeps. Blue portals mark dungeons.
+- Toggle Raid entrances in Filters or Settings → Layers. It starts with your dungeon preferences. At Blackrock Mountain, the two icons share a waypoint.
+- Find nine more inns across Azshara, Mount Hyjal, Riverglades and Shen'dralas, plus another spirit healer on Zephras Isle.
+
 ## 1.2.17 - 2026-12-14
 
 - Opening the map loads Mapperly markers once. Resizing and zooming keep existing markers and flight badges without repeating flight scans.

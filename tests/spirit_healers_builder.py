@@ -35,7 +35,7 @@ audit = json.loads((ROOT / 'Data/SpiritHealers-audit.json').read_text(encoding='
 assert audit['complete'] is False
 assert audit['statistics']['snapshotHealers'] == 81
 assert audit['statistics']['linkedGraveyards'] == 163
-assert len({r['id'] for r in audit['locations']}) == len(audit['locations']) == 83
+assert len({r['id'] for r in audit['locations']}) == len(audit['locations']) == 84
 observations = json.loads(SUPPLEMENTS.read_text(encoding='utf-8'))
 river = next(r for r in audit['locations'] if r['source'] == 'player-confirmed-release')
 assert river == observations[0]['location']
@@ -50,7 +50,7 @@ assert len(new_river) == 1, 'the confirmed Riverglades release and nearby intera
 assert new_river[0]['x'] == .6203 and new_river[0]['y'] == .8362
 assert new_river[0]['worldX'] == -4900.3 and new_river[0]['worldY'] == -9170.3
 assert audit['communityAudit']['statistics'] == {
-    'inputPositions': 35, 'matchedPositions': 29, 'addedLocations': 1, 'excludedPrelaunchPositions': 5}
+    'inputPositions': 56, 'matchedPositions': 49, 'addedLocations': 2, 'excludedPrelaunchPositions': 5}
 assert any(e['locationID'] == river['id'] and e['decision'] == 'corroborates-existing'
            for e in audit['communityAudit']['evidence'] if 'locationID' in e)
 assert not any(r.get('sourceBuild', '1.60.1.70755') < '1.60.1.70755'
@@ -73,7 +73,7 @@ else:
 lua = LuaRuntime()
 lua.execute('A={};assert(loadstring(...))("Mapperly",A)',
             (ROOT / 'Data/SpiritHealers.lua').read_text(encoding='utf-8'))
-assert len(lua.globals().A.SpiritHealerData.locations) == 83
+assert len(lua.globals().A.SpiritHealerData.locations) == 84
 assert lua.globals().A.SpiritHealerData.graveyardCandidates is None, 'audit candidates must stay out of runtime data'
 assert lua.globals().A.SpiritHealerData.complete is False
 print('Spirit healer catalogue: selection, coordinates, observation and Lua checks passed')

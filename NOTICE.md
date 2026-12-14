@@ -2,7 +2,7 @@
 
 Mapperly's original code is MIT licensed; see `LICENSE`.
 
-The generated service dataset `Data/Services.lua` contains data derived from the TrinityCore Forever database snapshot. That component is provided under GPL version 2 with attribution to TrinityCore contributors. Its license is bundled in `Libs/Forever-Services-COPYING.txt`; provenance and original source locations are in `Data/Services-SOURCES.md`. The generator and its faction-classification input are included in the release ZIP for reproducibility.
+The generated service dataset `Data/Services.lua` contains data derived from the TrinityCore Forever database snapshot. That component is provided under GPL version 2 with attribution to TrinityCore contributors. Its license is bundled in `Libs/Forever-Services-COPYING.txt`. The additional community inns include data from [Efficient Games](https://efficient.games), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), reduced to selected inn interactions and cross-checked against published directories. See `Data/Services-SOURCES.md` for the individual sources and changes. The generator and its faction-classification input are included in the release ZIP for reproducibility.
 
 `Data/ServiceDirectory.lua` contains vendor and trainer locations from the same snapshot under the same GPL version 2 license. `Data/ServiceDirectory-SOURCES.md` documents the selection rules and the bundled generator.
 

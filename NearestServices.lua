@@ -51,7 +51,7 @@ function S.Candidates(kind,start)
         for _,row in ipairs(A.BundledServices or {}) do
             if row.category==kind and type(row.access)=='string' and row.access:find(side,1,true) then
                 local p=project({worldX=row.y,worldY=row.x,instance=row.instance})
-                if p then p.name=row.name;add(p,'Snapshot',row.id) end
+                if p then p.name=row.name;add(p,row.source or 'Snapshot',row.id) end
             end
         end
     elseif kind=='flight' then

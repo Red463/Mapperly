@@ -47,6 +47,9 @@ ns.MapPlaces = {
 		{ nil, 0.481, 0.061, { { 3001, "Shaper's Terrace", false, 58, 60 } }, map = 1449 },
 		{ nil, 0.375, 0.373, { { 3039, "Krol'dok Stronghold", false, 40, 47 } }, map = 2548 },
 		{ nil, 0.277, 0.479, { { 3065, "The Hall of Thanes", false, 13, 20 } }, map = 1455 },
+		{ nil, 0.898, 0.327, { { 2981, "Hyjal Summit", true, nil, nil } }, map = 2482 },
+		{ nil, 0.689, 0.625, { { 3052, "The Barrow Deeps", true, nil, nil } }, map = 2482 },
+		{ nil, 0.498, 0.472, { { 3052, "The Barrow Deeps", true, nil, nil } }, map = 1452 },
 	},
 	unplaced = {
 	},

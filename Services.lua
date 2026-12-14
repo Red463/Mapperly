@@ -14,7 +14,8 @@ function A.LoadServices(map)
         if not row.access or row.access:find(faction,1,true) then
             local x,y=hbd:GetZoneCoordinatesFromWorldInstance(row.y,row.x,row.instance,map)
             local p={map=map,x=x,y=y,name=row.name,category=row.category,id=row.id,access=row.access,
-                description='Bundled Mapperly location (Forever database snapshot).'}
+                description=row.source=='Community' and 'Community-reported inn location (approximate).'
+                    or 'Bundled Mapperly location (Forever database snapshot).'}
             if p.category=='flight' and A.TransportLinks then p.flightNodeID=A.TransportLinks.IdentifyFlight(row.instance,row.x,row.y) end
             if A.ValidPin(p) then pins[#pins+1]=p end
         end

@@ -1,6 +1,31 @@
 # Standalone service-location dataset
 
-`Services.lua` contains 47 inn spawns and 109 mailbox spawns. It is generated at build time; it performs no downloads and imports no other addon at runtime. Questie and QuestieDB are not data sources for this dataset.
+`Services.lua` contains 56 inn locations and 109 mailboxes. The snapshot supplies 47 inns and all mailboxes. Nine additional inns have `source="Community"`. The addon performs no downloads and imports no other addon at runtime. Questie and QuestieDB are not data sources for this dataset.
+
+## Additional inns reviewed 14 December 2026
+
+The [Forever innkeeper directory](https://khorium.pro/guide-view.html?slug=wow-forever-innkeeper-locations) was cross-checked against individual NPC records and interactions. The [Drunken Dwarf account](https://lostwow.com/ForeverDrunkenDwarf.shtml) disputes hearthstone binding at Agriel Firebrew, so that entry remains excluded.
+
+Data from [Efficient Games](https://efficient.games), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [pinned NPC files](https://github.com/JIVESCORP/eg-link-output-wowf/tree/cc1a3c7a35079b9d1b5e4fdbbd742d7fbaad036a/data/wowf) record where a player opened a window. For each of the following inns the selected build's `npcs.json` records a Binder interaction or an explicit offer to make the inn home. One interaction point per NPC is retained in north/east order, except Kurll where the existing vendor spawn fixes the location for both roles. Faction access was checked separately against the directory.
+
+| NPC | Map | Access | Evidence |
+| --- | --- | --- | --- |
+| Kurll (3621) | Azshara | Horde | 70959 and [Foreverbase](https://foreverbase.org/en/db/npc/3621/) |
+| Sebelia (243815) | Mount Hyjal | Both | 71091 |
+| Ortak Lomgok (244512) | Mount Hyjal | Horde | 71091, second position |
+| Innkeeper Zizplink (255894) | Riverglades | Both | 71139, first position |
+| Innkeeper Toka (256675) | Riverglades | Horde | 70938 |
+| Barracks Master Harlan (257595) | Riverglades | Alliance | 71309 |
+
+Three further approximate zone positions were converted with `Data/Crossings.lua` using north minus height times normalized Y and west minus width times normalized X.
+
+| NPC | Map and percent | Access | Additional references |
+| --- | --- | --- | --- |
+| Berdun Cliffbrew (240482) | Azshara 12.4, 77.2 | Alliance | [Forever Guide](https://guide.wow4ever.se/en/npc/240482) |
+| Caitir Flinthew (258380) | Mount Hyjal 15.6, 50.4 | Alliance | [Azeroth Wiki](https://azeroth.wiki/forever/map/mount-hyjal/caitir-flinthew), [Out of Games](https://outof.games/realms/forever/npc/258380-caitir-flinthew/) |
+| Adarien (252691) | Shen'dralas 42.3, 69.6 | Both | [Warcraft Forever Wiki](https://warcraftforever.wiki/wiki/Adarien), [Forever Wiki](https://www.foreverwiki.net/w/Adarien/) |
+
+The reduced records are in `COMMUNITY_INNS` in the bundled generator. The full community licence is in `Libs/SpiritHealers-Community-CC-BY-4.0.txt`. Run `python tests/marker_coverage.py` to check projections and access.
 
 ## Spawn source
 
@@ -23,7 +48,7 @@ Faction classification uses the local Forever **1.60.1.70959** `FactionTemplate`
 
 - Original DB2 SHA-256: `41122e9c640d08a29bc39904d659fabbf3103287eb2bc5378b4e7705f4c4ecc4`.
 - CSV SHA-256: `963a24a4a32acd76dea04ac337e037f45d72e2c6a403e3826dfcfc95e28b746d`.
-- Inn access: 19 Alliance, 20 Horde, 8 shared.
+- Snapshot inn access includes 19 Alliance, 20 Horde and 8 shared. With community inns the totals are 22 Alliance, 23 Horde and 11 shared.
 - Mailbox access: 26 Alliance, 21 Horde, 62 shared.
 - Unclassified access records: 0.
 

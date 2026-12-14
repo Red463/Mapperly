@@ -1,4 +1,7 @@
 Places.lua and FlightData.lua: OpenMap (MIT), https://github.com/openmap-world/openmap/tree/273f9b672a7bfab568ebf161d07ee2380761c3a3/OpenMap/Data/Forever
+
+Three outdoor raid entrances were appended from [OpenMap Places.lua at bd241ab](https://github.com/openmap-world/openmap/blob/bd241ab0569f8c37ac732295188cbb5a3e70d43f/OpenMap/Data/Forever/Places.lua) under the same MIT licence. The [Hyjal Summit](https://www.icy-veins.com/wow-forever/hyjal-summit-overview) and [Barrow Deeps](https://www.icy-veins.com/wow-forever/barrow-deeps-overview) guides corroborate the coordinates to one decimal place. The two Barrow Deeps doors are separate destinations in Mount Hyjal and Winterspring. The instance-internal Blackmaw Hold connection is outside the outdoor layer.
+
 Transports.lua: native Forever build 70959 directed passenger stops, approach proofs and explicit planning assumptions; see Transports-SOURCES.md.
 Reveal.lua: see its pinned source header and Libs/OpenMap-Reveal-LICENSE.txt.
 Services.lua: bundled standalone Forever service data; see Services-SOURCES.md and Libs/Forever-Services-COPYING.txt.

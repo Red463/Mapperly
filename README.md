@@ -8,17 +8,17 @@ Mapperly works on its own with standard maps. Install the separate **Mapperly HD
 
 A cleaner world map for **WoW Forever**. Compact and enlarged views, painted location markers, custom notes and coordinate navigation, styled to fit the original game.
 
-**Version: 1.2.17** | **Interface: 16001**
+**Version: 1.2.18** | **Interface: 16001**
 
 [Download the latest release](https://github.com/Red463/Mapperly/releases/latest) | [Report an issue](https://github.com/Red463/Mapperly/issues)
 
-Version 1.2.17 reduces repeated marker and flight scans, leaves controller map bindings to the game, and defers map changes requested during combat. See the [changelog](CHANGELOG.md) for the full release notes.
+Version 1.2.18 restores four shared flight master markers, adds a separate raid entrance filter and expands inn and spirit healer coverage. See the [changelog](CHANGELOG.md) for the full release notes.
 
-Mapperly shows 83 bundled spirit healer locations on zone maps by default. Use the map toolbar’s **Filters** button to toggle **Spirit healers**. Version 1.2.10 restores the row label and keeps the full filter list visible. See the [changelog](CHANGELOG.md).
+Mapperly shows 84 bundled spirit healer locations on zone maps by default. Use the map toolbar’s **Filters** button to toggle **Spirit healers**. Version 1.2.10 restores the row label and keeps the full filter list visible. See the [changelog](CHANGELOG.md).
 
 ## Installation
 
-1. Download **Mapperly-1.2.17.zip** from the release page.
+1. Download **Mapperly-1.2.18.zip** from the release page.
 2. Extract the `Mapperly` folder into your WoW Forever `Interface/AddOns` directory.
 3. Restart the game or run `/reload` when updating an existing installation.
 4. Open the world map with **M**.
@@ -62,8 +62,8 @@ Cross-zone walking currently uses **121 links across 68 zone pairs**, including 
 - **Welcome and update notes:** a brief introduction on first launch and concise changes after updates, shown once across your characters.
 
 - **Two remembered map sizes:** a substantial compact view and an enlarged view with game space around the edges. Drag the title bar in either view to move it; each view remembers its own position. Use Lock to keep it in place. Theme and settings changes preserve placement, and screen bounds include the crest and frame trim.
-- **Location markers:** inns, mailboxes, dungeon entrances with level ranges, flight masters, boats/zeppelins, zone exits and custom notes. Zone maps show [documented passages](Data/ZoneExits-SOURCES.md) alongside links supplied by the game. Click an exit to open the destination map.
-- **Simple layer controls:** toggle individual categories in Filters. In Settings, choose which also appear on continent/world maps. Dungeons are enabled there by default; the other layers default to zone maps.
+- **Location markers:** inns, mailboxes, dungeon and raid entrances, flight masters, boats/zeppelins, zone exits and custom notes. Zone maps show [documented passages](Data/ZoneExits-SOURCES.md) alongside links supplied by the game. Click an exit to open the destination map.
+- **Simple layer controls:** toggle individual categories in Filters. In Settings, choose which also appear on continent/world maps. Dungeons and raids are enabled there by default. The other layers default to zone maps.
 - **Appearance themes.** Open **Settings > Display > General** to choose **Default**, **Minimal Charcoal**, or **Modern**. Modern gives Mapperly’s controls flat charcoal panels, gold selection marks and rounded switches. When entering or leaving Modern, type `/reload` when ready. Switching between the two older themes still takes effect immediately. Your existing choice is preserved, and all three work without Gatherly.
 - **Map side panel:** Destinations, Notes, Filters and Settings open beside the map, in the same place as the quest log and nearby services. Click a tool again to close it and restore your quest-log view. Every toolbar panel uses the Nearby Services width. The compact layout keeps actions in view, and longer lists scroll within their panel.
 - **Optional quest pane:** the quest icon opens or closes the native quest list and remembers your choice.
@@ -120,7 +120,11 @@ Waypoint commands use the viewed map while it is open, otherwise your character'
 
 ## Coverage and compatibility
 
-Mapperly includes **47 inn locations and 109 mailboxes** from a pinned public Forever server-database snapshot. It does not read Questie/QuestieDB. Interacting with services records additional discoveries; nearby duplicates are merged. The snapshot can have gaps or stale records. See [service data provenance](Data/Services-SOURCES.md).
+Mapperly includes **56 inns and 109 mailboxes**. Nine inns supplement the public Forever server snapshot with approximate community locations in Azshara, Mount Hyjal, Riverglades and Shen'dralas. Interacting with services records additional discoveries and merges nearby duplicates. Mapperly does not read Questie/QuestieDB. See [service data provenance](Data/Services-SOURCES.md).
+
+The flight layer covers **35 regular Alliance stops and 34 regular Horde stops**. Both factions see Ratchet, Marshal's Refuge, Summit of Eternity and Tainted Foothills. Druids also see their Nighthaven flight. A visible marker does not unlock a journey.
+
+**Raid entrances** use a red horned portal, including Hyjal Summit and both outdoor entrances to the Barrow Deeps. Blue portals mark dungeons. At Blackrock Mountain the two icons sit side by side and share a waypoint. The raid layer starts with your existing dungeon preferences. Change it independently in **Filters** or **Settings → Layers**.
 
 Dungeon, flight and transport metadata is bundled from OpenMap. Recommended zone levels use valid client data first, then a cited recommendation table. They are guidance ranges, not quest or entry restrictions. Some zones have no client map links. Reveal metadata may not cover every area.
 
@@ -153,6 +157,10 @@ python -m pip install -r requirements-dev.txt
 python tests/run.py
 python tests/gamepad_map.py
 python tests/map_pin_refresh.py
+python tests/marker_coverage.py
+python tests/raid_entrances.py
+python tests/spirit_healers_builder.py
+python tests/spirit_healers_map.py
 python tests/combat_map_open.py
 python tests/taint_diagnostics.py
 python tests/navigation.py

@@ -3,6 +3,20 @@
   "complete": false,
   "locations": [
     {
+      "id": "community:2521:6491:3423.4:1635.1",
+      "npcID": 6491,
+      "name": "Spirit Healer",
+      "mapID": 2521,
+      "x": 0.4667,
+      "y": 0.4133,
+      "instance": 2991,
+      "worldX": 1635.1,
+      "worldY": 3423.4,
+      "source": "community-interaction",
+      "factionStatus": "unknown",
+      "sourceBuild": "1.60.1.71346"
+    },
+    {
       "id": "community:2548:6491:-9170.3:-4900.3",
       "npcID": 6491,
       "name": "Spirit Healer",
@@ -2808,23 +2822,310 @@
     "linksWithoutSafeLocation": 4,
     "observedHealers": 1,
     "snapshotHealers": 81,
-    "communityHealers": 1
+    "communityHealers": 2
   },
   "communityAudit": {
     "repository": "JIVESCORP/eg-link-output-wowf",
-    "commit": "7ade9ee34008a898c5ae9eba388e0b2017b6fcf8",
+    "commit": "cc1a3c7a35079b9d1b5e4fdbbd742d7fbaad036a",
     "matchYards": 15,
     "statistics": {
-      "inputPositions": 35,
-      "matchedPositions": 29,
-      "addedLocations": 1,
+      "inputPositions": 56,
+      "matchedPositions": 49,
+      "addedLocations": 2,
       "excludedPrelaunchPositions": 5
     },
     "evidence": [
       {
+        "path": "data/wowf/1.60.1.71346/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 0,
+        "position": {
+          "instance": 0,
+          "mapX": 0.1579,
+          "mapY": 0.5663,
+          "uiMap": 1433,
+          "worldX": -9395,
+          "worldY": -2024
+        },
+        "sourceSha256": "4c5bf92784ec8bd722808d073292a2a35bf98f455e59924db099a89da7b6013b",
+        "mapWorldErrorYards": 0.051,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040525",
+        "distanceYards": 2.236
+      },
+      {
+        "path": "data/wowf/1.60.1.71346/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 1,
+        "position": {
+          "instance": 0,
+          "mapX": 0.5177,
+          "mapY": 0.4977,
+          "uiMap": 1436,
+          "worldX": -10561.3,
+          "worldY": 1204.7
+        },
+        "sourceSha256": "4c5bf92784ec8bd722808d073292a2a35bf98f455e59924db099a89da7b6013b",
+        "mapWorldErrorYards": 0.017,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040524",
+        "distanceYards": 3.162
+      },
+      {
+        "path": "data/wowf/1.60.1.71346/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 2,
+        "position": {
+          "instance": 0,
+          "mapX": 0.4939,
+          "mapY": 0.4165,
+          "uiMap": 1437,
+          "worldX": -3295.9,
+          "worldY": -2432.2
+        },
+        "sourceSha256": "4c5bf92784ec8bd722808d073292a2a35bf98f455e59924db099a89da7b6013b",
+        "mapWorldErrorYards": 0.134,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040536",
+        "distanceYards": 2.101
+      },
+      {
+        "path": "data/wowf/1.60.1.71346/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 3,
+        "position": {
+          "instance": 1,
+          "mapX": 0.5351,
+          "mapY": 0.4458,
+          "uiMap": 1411,
+          "worldX": 237,
+          "worldY": -4791.6
+        },
+        "sourceSha256": "4c5bf92784ec8bd722808d073292a2a35bf98f455e59924db099a89da7b6013b",
+        "mapWorldErrorYards": 0.266,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040574",
+        "distanceYards": 4.869
+      },
+      {
+        "path": "data/wowf/1.60.1.71346/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 4,
+        "position": {
+          "instance": 1,
+          "mapX": 0.4703,
+          "mapY": 0.1765,
+          "uiMap": 1411,
+          "worldX": 1186.1,
+          "worldY": -4449.5
+        },
+        "sourceSha256": "4c5bf92784ec8bd722808d073292a2a35bf98f455e59924db099a89da7b6013b",
+        "mapWorldErrorYards": 0.298,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040576",
+        "distanceYards": 2.469
+      },
+      {
+        "path": "data/wowf/1.60.1.71346/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 5,
+        "position": {
+          "instance": 1,
+          "mapX": 0.8067,
+          "mapY": 0.5808,
+          "uiMap": 1440,
+          "worldX": 2440.6,
+          "worldY": -2952
+        },
+        "sourceSha256": "4c5bf92784ec8bd722808d073292a2a35bf98f455e59924db099a89da7b6013b",
+        "mapWorldErrorYards": 0.137,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040577",
+        "distanceYards": 2.231
+      },
+      {
+        "path": "data/wowf/1.60.1.71346/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 6,
+        "position": {
+          "instance": 1,
+          "mapX": 0.8007,
+          "mapY": 0.4977,
+          "uiMap": 1449,
+          "worldX": -7194.3,
+          "worldY": -2429.4
+        },
+        "sourceSha256": "4c5bf92784ec8bd722808d073292a2a35bf98f455e59924db099a89da7b6013b",
+        "mapWorldErrorYards": 0.146,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040553",
+        "distanceYards": 1.846
+      },
+      {
+        "path": "data/wowf/1.60.1.71346/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 7,
+        "position": {
+          "instance": 2991,
+          "mapX": 0.5505,
+          "mapY": 0.6822,
+          "uiMap": 2521,
+          "worldX": 2426.5,
+          "worldY": 1169.3
+        },
+        "sourceSha256": "4c5bf92784ec8bd722808d073292a2a35bf98f455e59924db099a89da7b6013b",
+        "mapWorldErrorYards": 0.219,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:21100003",
+        "distanceYards": 3.499
+      },
+      {
+        "path": "data/wowf/1.60.1.71346/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 8,
+        "position": {
+          "instance": 2991,
+          "mapX": 0.4667,
+          "mapY": 0.4133,
+          "uiMap": 2521,
+          "worldX": 3423.4,
+          "worldY": 1635.1
+        },
+        "sourceSha256": "4c5bf92784ec8bd722808d073292a2a35bf98f455e59924db099a89da7b6013b",
+        "mapWorldErrorYards": 0.236,
+        "decision": "added",
+        "locationID": "community:2521:6491:3423.4:1635.1"
+      },
+      {
+        "path": "data/wowf/1.60.1.71309/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 0,
+        "position": {
+          "instance": 0,
+          "mapX": 0.3552,
+          "mapY": 0.2306,
+          "uiMap": 1427,
+          "worldX": -6443,
+          "worldY": -1115.4
+        },
+        "sourceSha256": "2fa83825aa6496d6f6ecdf209c53018633f4cdf10e70f2d5aba6f1e0fb664614",
+        "mapWorldErrorYards": 0.059,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20029802",
+        "distanceYards": 3.946
+      },
+      {
+        "path": "data/wowf/1.60.1.71309/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 1,
+        "position": {
+          "instance": 0,
+          "mapX": 0.159,
+          "mapY": 0.5675,
+          "uiMap": 1433,
+          "worldX": -9396.7,
+          "worldY": -2026.4
+        },
+        "sourceSha256": "2fa83825aa6496d6f6ecdf209c53018633f4cdf10e70f2d5aba6f1e0fb664614",
+        "mapWorldErrorYards": 0.015,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040525",
+        "distanceYards": 5.162
+      },
+      {
+        "path": "data/wowf/1.60.1.71309/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 2,
+        "position": {
+          "instance": 0,
+          "mapX": 0.1171,
+          "mapY": 0.433,
+          "uiMap": 1437,
+          "worldX": -3341.3,
+          "worldY": -873.7
+        },
+        "sourceSha256": "2fa83825aa6496d6f6ecdf209c53018633f4cdf10e70f2d5aba6f1e0fb664614",
+        "mapWorldErrorYards": 0.158,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040535",
+        "distanceYards": 0.754
+      },
+      {
+        "path": "data/wowf/1.60.1.71309/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 3,
+        "position": {
+          "instance": 0,
+          "mapX": 0.4933,
+          "mapY": 0.4174,
+          "uiMap": 1437,
+          "worldX": -3298.3,
+          "worldY": -2429.5
+        },
+        "sourceSha256": "2fa83825aa6496d6f6ecdf209c53018633f4cdf10e70f2d5aba6f1e0fb664614",
+        "mapWorldErrorYards": 0.113,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040536",
+        "distanceYards": 1.633
+      },
+      {
+        "path": "data/wowf/1.60.1.71309/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 4,
+        "position": {
+          "instance": 1,
+          "mapX": 0.4356,
+          "mapY": 0.9221,
+          "uiMap": 1439,
+          "worldX": 4306.7,
+          "worldY": 88.5
+        },
+        "sourceSha256": "2fa83825aa6496d6f6ecdf209c53018633f4cdf10e70f2d5aba6f1e0fb664614",
+        "mapWorldErrorYards": 0.131,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040582",
+        "distanceYards": 4.884
+      },
+      {
+        "path": "data/wowf/1.60.1.71309/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 5,
+        "position": {
+          "instance": 1,
+          "mapX": 0.3967,
+          "mapY": 0.3087,
+          "uiMap": 1445,
+          "worldX": -3113.9,
+          "worldY": -3057.5
+        },
+        "sourceSha256": "2fa83825aa6496d6f6ecdf209c53018633f4cdf10e70f2d5aba6f1e0fb664614",
+        "mapWorldErrorYards": 0.21,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20084826",
+        "distanceYards": 4.115
+      },
+      {
         "path": "data/wowf/1.60.1.71139/npcs.json",
         "npcID": 6491,
         "positionIndex": 0,
+        "position": {
+          "instance": 0,
+          "mapX": 0.7898,
+          "mapY": 0.4081,
+          "uiMap": 1420,
+          "worldX": 2608.1,
+          "worldY": -535.7
+        },
+        "sourceSha256": "47e041683e3dc9cab4ea5c7cbf4bebd5f6b9cc18a8cbaa7a7891b005417f0728",
+        "mapWorldErrorYards": 0.125,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040550",
+        "distanceYards": 3.755
+      },
+      {
+        "path": "data/wowf/1.60.1.71139/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 1,
         "position": {
           "instance": 0,
           "mapX": 0.4436,
@@ -2833,7 +3134,7 @@
           "worldX": 502.4,
           "worldY": 1586.9
         },
-        "sourceSha256": "50a11b56fb8001784b9eb8bb1b96ca7d02ac8a50cb4762d2705bab1db9ae9b4c",
+        "sourceSha256": "47e041683e3dc9cab4ea5c7cbf4bebd5f6b9cc18a8cbaa7a7891b005417f0728",
         "mapWorldErrorYards": 0.033,
         "decision": "corroborates-existing",
         "locationID": "spawn:20040542",
@@ -2842,7 +3143,25 @@
       {
         "path": "data/wowf/1.60.1.71139/npcs.json",
         "npcID": 6491,
-        "positionIndex": 1,
+        "positionIndex": 2,
+        "position": {
+          "instance": 0,
+          "mapX": 0.1591,
+          "mapY": 0.5666,
+          "uiMap": 1433,
+          "worldX": -9395.4,
+          "worldY": -2026.6
+        },
+        "sourceSha256": "47e041683e3dc9cab4ea5c7cbf4bebd5f6b9cc18a8cbaa7a7891b005417f0728",
+        "mapWorldErrorYards": 0.032,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040525",
+        "distanceYards": 4.808
+      },
+      {
+        "path": "data/wowf/1.60.1.71139/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 3,
         "position": {
           "instance": 0,
           "mapX": 0.3013,
@@ -2851,7 +3170,7 @@
           "worldX": -14282.7,
           "worldY": 298.4
         },
-        "sourceSha256": "50a11b56fb8001784b9eb8bb1b96ca7d02ac8a50cb4762d2705bab1db9ae9b4c",
+        "sourceSha256": "47e041683e3dc9cab4ea5c7cbf4bebd5f6b9cc18a8cbaa7a7891b005417f0728",
         "mapWorldErrorYards": 0.257,
         "decision": "corroborates-existing",
         "locationID": "spawn:20040519",
@@ -2860,7 +3179,43 @@
       {
         "path": "data/wowf/1.60.1.71139/npcs.json",
         "npcID": 6491,
-        "positionIndex": 2,
+        "positionIndex": 4,
+        "position": {
+          "instance": 0,
+          "mapX": 0.1174,
+          "mapY": 0.433,
+          "uiMap": 1437,
+          "worldX": -3341.3,
+          "worldY": -875.1
+        },
+        "sourceSha256": "47e041683e3dc9cab4ea5c7cbf4bebd5f6b9cc18a8cbaa7a7891b005417f0728",
+        "mapWorldErrorYards": 0.075,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040535",
+        "distanceYards": 0.696
+      },
+      {
+        "path": "data/wowf/1.60.1.71139/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 5,
+        "position": {
+          "instance": 0,
+          "mapX": 0.4938,
+          "mapY": 0.4174,
+          "uiMap": 1437,
+          "worldX": -3298.3,
+          "worldY": -2431.7
+        },
+        "sourceSha256": "47e041683e3dc9cab4ea5c7cbf4bebd5f6b9cc18a8cbaa7a7891b005417f0728",
+        "mapWorldErrorYards": 0.089,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040536",
+        "distanceYards": 0.997
+      },
+      {
+        "path": "data/wowf/1.60.1.71139/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 6,
         "position": {
           "instance": 0,
           "mapX": 0.6203,
@@ -2869,7 +3224,7 @@
           "worldX": -9170.3,
           "worldY": -4900.3
         },
-        "sourceSha256": "50a11b56fb8001784b9eb8bb1b96ca7d02ac8a50cb4762d2705bab1db9ae9b4c",
+        "sourceSha256": "47e041683e3dc9cab4ea5c7cbf4bebd5f6b9cc18a8cbaa7a7891b005417f0728",
         "mapWorldErrorYards": 0.196,
         "decision": "added",
         "locationID": "community:2548:6491:-9170.3:-4900.3"
@@ -2877,7 +3232,7 @@
       {
         "path": "data/wowf/1.60.1.71139/npcs.json",
         "npcID": 6491,
-        "positionIndex": 3,
+        "positionIndex": 7,
         "position": {
           "instance": 0,
           "mapX": 0.7595,
@@ -2886,7 +3241,7 @@
           "worldX": -8231.8,
           "worldY": -5575.2
         },
-        "sourceSha256": "50a11b56fb8001784b9eb8bb1b96ca7d02ac8a50cb4762d2705bab1db9ae9b4c",
+        "sourceSha256": "47e041683e3dc9cab4ea5c7cbf4bebd5f6b9cc18a8cbaa7a7891b005417f0728",
         "mapWorldErrorYards": 0.07,
         "decision": "corroborates-existing",
         "locationID": "observed:2548:riverglades-1",
@@ -2895,7 +3250,25 @@
       {
         "path": "data/wowf/1.60.1.71139/npcs.json",
         "npcID": 6491,
-        "positionIndex": 4,
+        "positionIndex": 8,
+        "position": {
+          "instance": 1,
+          "mapX": 0.4577,
+          "mapY": 0.5959,
+          "uiMap": 1412,
+          "worldX": -2177.7,
+          "worldY": -337.6
+        },
+        "sourceSha256": "47e041683e3dc9cab4ea5c7cbf4bebd5f6b9cc18a8cbaa7a7891b005417f0728",
+        "mapWorldErrorYards": 0.065,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040567",
+        "distanceYards": 1.537
+      },
+      {
+        "path": "data/wowf/1.60.1.71139/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 9,
         "position": {
           "instance": 1,
           "mapX": 0.548,
@@ -2904,7 +3277,7 @@
           "worldX": -4576.3,
           "worldY": 1632.9
         },
-        "sourceSha256": "50a11b56fb8001784b9eb8bb1b96ca7d02ac8a50cb4762d2705bab1db9ae9b4c",
+        "sourceSha256": "47e041683e3dc9cab4ea5c7cbf4bebd5f6b9cc18a8cbaa7a7891b005417f0728",
         "mapWorldErrorYards": 0.167,
         "decision": "corroborates-existing",
         "locationID": "spawn:20040561",
@@ -2913,7 +3286,7 @@
       {
         "path": "data/wowf/1.60.1.71139/npcs.json",
         "npcID": 6491,
-        "positionIndex": 5,
+        "positionIndex": 10,
         "position": {
           "instance": 1,
           "mapX": 0.7295,
@@ -2922,7 +3295,7 @@
           "worldX": -4447.2,
           "worldY": 371.4
         },
-        "sourceSha256": "50a11b56fb8001784b9eb8bb1b96ca7d02ac8a50cb4762d2705bab1db9ae9b4c",
+        "sourceSha256": "47e041683e3dc9cab4ea5c7cbf4bebd5f6b9cc18a8cbaa7a7891b005417f0728",
         "mapWorldErrorYards": 0.294,
         "decision": "corroborates-existing",
         "locationID": "spawn:20040562",
@@ -2931,7 +3304,25 @@
       {
         "path": "data/wowf/1.60.1.71139/npcs.json",
         "npcID": 6491,
-        "positionIndex": 6,
+        "positionIndex": 11,
+        "position": {
+          "instance": 1,
+          "mapX": 0.7999,
+          "mapY": 0.4985,
+          "uiMap": 1449,
+          "worldX": -7196.2,
+          "worldY": -2426.2
+        },
+        "sourceSha256": "47e041683e3dc9cab4ea5c7cbf4bebd5f6b9cc18a8cbaa7a7891b005417f0728",
+        "mapWorldErrorYards": 0.139,
+        "decision": "corroborates-existing",
+        "locationID": "spawn:20040553",
+        "distanceYards": 3.946
+      },
+      {
+        "path": "data/wowf/1.60.1.71139/npcs.json",
+        "npcID": 6491,
+        "positionIndex": 12,
         "position": {
           "instance": 2991,
           "mapX": 0.4027,
@@ -2940,7 +3331,7 @@
           "worldX": 2591.2,
           "worldY": 1991.5
         },
-        "sourceSha256": "50a11b56fb8001784b9eb8bb1b96ca7d02ac8a50cb4762d2705bab1db9ae9b4c",
+        "sourceSha256": "47e041683e3dc9cab4ea5c7cbf4bebd5f6b9cc18a8cbaa7a7891b005417f0728",
         "mapWorldErrorYards": 0.296,
         "decision": "corroborates-existing",
         "locationID": "spawn:21100002",
@@ -2958,7 +3349,7 @@
           "worldX": -1467.5,
           "worldY": -2621.1
         },
-        "sourceSha256": "107412300bfd7c6b1e039e18828554c1878be31fd4aa026cecf9c87adb107fb5",
+        "sourceSha256": "a993c319fa98ce99a0aa28d48bec101687c077dd138f6638ace916465e368032",
         "mapWorldErrorYards": 0.154,
         "decision": "corroborates-existing",
         "locationID": "spawn:20040537",
@@ -2976,7 +3367,7 @@
           "worldX": -11547.3,
           "worldY": -228.5
         },
-        "sourceSha256": "107412300bfd7c6b1e039e18828554c1878be31fd4aa026cecf9c87adb107fb5",
+        "sourceSha256": "a993c319fa98ce99a0aa28d48bec101687c077dd138f6638ace916465e368032",
         "mapWorldErrorYards": 0.221,
         "decision": "corroborates-existing",
         "locationID": "spawn:20040520",

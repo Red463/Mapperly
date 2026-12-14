@@ -1,5 +1,5 @@
 local _, A = ...
-A.categories = { 'mail', 'inn', 'dungeon', 'spirithealer', 'flight', 'transport', 'portal', 'border', 'notes' }
+A.categories = { 'mail', 'inn', 'dungeon', 'raid', 'spirithealer', 'flight', 'transport', 'portal', 'border', 'notes' }
 local defaults = { compact=true, scale=1, questPane=false, locked=false, coordinates=true, reveal=false, iconSize=18, alpha=1, movingAlpha=.65 }
 local locationPing = {
     color={56/255,225/255,1},
@@ -101,10 +101,13 @@ function A.InitStore(raw)
     db.alpha=A.Number(db.alpha,.2,1,1)
     db.movingAlpha=A.Number(db.movingAlpha,.2,1,.65)
     db.filters=type(db.filters)=='table' and db.filters or {}
+    -- Raids used to share the dungeon layer. Inherit each switch only once.
+    if type(db.filters.raid)~='boolean' then db.filters.raid=db.filters.dungeon end
     for _,k in ipairs(A.categories) do if type(db.filters[k])~='boolean' then db.filters[k]=true end end
     db.continentFilters=type(db.continentFilters)=='table' and db.continentFilters or {}
+    if type(db.continentFilters.raid)~='boolean' then db.continentFilters.raid=db.continentFilters.dungeon end
     for _,k in ipairs(A.categories) do
-        if type(db.continentFilters[k])~='boolean' then db.continentFilters[k]=k=='dungeon' end
+        if type(db.continentFilters[k])~='boolean' then db.continentFilters[k]=k=='dungeon' or k=='raid' end
     end
     db.notes=type(db.notes)=='table' and db.notes or {}
     db.observed=type(db.observed)=='table' and db.observed or {}

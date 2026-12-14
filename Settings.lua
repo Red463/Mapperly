@@ -1,4 +1,6 @@
 local _,A=...
+-- Keep all ten rows and footer actions inside the compact map drawer.
+local layerRowHeight=20
 local function changed(layout)
     if layout and A.map then A.ApplyLayout() end
     A.UpdateOpacity();A.Refresh()
@@ -39,7 +41,7 @@ end
 
 local function check(parent,key,text,x,y,layout,kind)
     local c=A.Dialogs.Check(parent)
-    local size=kind and 23 or 24
+    local size=kind and layerRowHeight or 24
     c:SetSize(size,size);c:SetPoint('TOPLEFT',parent,'TOPLEFT',x,-y)
     local label
     if text then
@@ -166,20 +168,20 @@ end
 
 local function buildLayers(page)
     local U=A.Dialogs
-    local names={mail='Mailboxes',inn='Inns',dungeon='Dungeon entrances',spirithealer='Spirit healers',flight='Flight masters',transport='Boats and zeppelins',portal='Portals (manual)',border='Zone exits',notes='Custom notes'}
+    local names={mail='Mailboxes',inn='Inns',dungeon='Dungeon entrances',raid='Raid entrances',spirithealer='Spirit healers',flight='Flight masters',transport='Boats and zeppelins',portal='Portals (manual)',border='Zone exits',notes='Custom notes'}
     local card=U.Card(page,10,83,306,223)
     U.Label(card,'Location',6,3,'GameFontNormalSmall')
     U.Label(card,'Show',192,3,'GameFontNormalSmall')
     U.Label(card,'Continents',240,3,'GameFontNormalSmall')
     for i,key in ipairs(A.categories) do
         local row=CreateFrame('Frame',nil,card)
-        row:SetPoint('TOPLEFT',card,'TOPLEFT',2,-(16+(i-1)*23));row:SetSize(302,23)
+        row:SetPoint('TOPLEFT',card,'TOPLEFT',2,-(19+(i-1)*layerRowHeight));row:SetSize(302,layerRowHeight)
         local bg=row:CreateTexture(nil,'BACKGROUND');bg:SetAllPoints(row);bg:SetColorTexture(1,1,1,i%2==1 and .035 or 0)
-        local icon=row:CreateTexture(nil,'ARTWORK');icon:SetSize(24,24);icon:SetPoint('LEFT',row,'LEFT',3,0)
-        A.SetPinTexture(icon,key,nil,24);A.settingsLayerIcons[key]=icon
-        U.Label(row,names[key],32,5)
-        check(row,key,nil,193,0,false,'filter')
-        check(row,key,nil,254,0,false,'continent')
+        local icon=row:CreateTexture(nil,'ARTWORK');icon:SetSize(layerRowHeight,layerRowHeight);icon:SetPoint('LEFT',row,'LEFT',5,0)
+        A.SetPinTexture(icon,key,nil,layerRowHeight);A.settingsLayerIcons[key]=icon
+        U.Label(row,names[key],32,4)
+        check(row,key,nil,195,0,false,'filter')
+        check(row,key,nil,256,0,false,'continent')
     end
     local function setAll(on)
         for _,key in ipairs(A.categories) do A.db.filters[key]=on end

@@ -6,7 +6,7 @@
 
 - 81 unique outdoor NPC locations with the effective SPIRITHEALER flag (`0x4000`): 39 in Eastern Kingdoms (world map 0), 38 in Kalimdor (1), and 4 on Zephras Isle (2991).
 - One additional player-confirmed release location in Riverglades, UI map 2548: **75.978654623032, 54.541665315628 percent**. Mosswick supplied identical API results before and after release on 30 November 2026 and confirmed arrival at the spirit healer with a player-coordinate screenshot of 76.0, 54.5. This is a release position, not a separately measured NPC centre.
-- One further community interaction location in Riverglades: **62.03, 83.62 percent**. Total: **83 locations**. The latest observed build is 1.60.1.71139. The independent interaction near **75.95, 54.59** corroborates Mosswick's release position and is not a duplicate marker.
+- Community interactions add two locations, **62.03, 83.62** in Riverglades and **46.67, 41.33** on Zephras Isle (map 2521). The catalogue now has **84 locations** through build 1.60.1.71346. The independent interaction near **75.95, 54.59** corroborates Mosswick's release position and is not a duplicate marker.
 - 163 linked outdoor safe locations retained separately as `graveyardCandidates` in the audit JSON only. They must not be presented as 163 additional spirit healers. These can include stale or later-expansion records on the same continents.
 - Four distinct linked safe-location IDs have no corresponding `world_safe_locs` row in this snapshot (across all maps).
 
@@ -18,12 +18,12 @@ Newer SQL is not automatically stronger evidence: the pinned ForeverCore Rivergl
 
 Data from [Efficient Games](https://efficient.games), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-- Original repository: [JIVESCORP/eg-link-output-wowf](https://github.com/JIVESCORP/eg-link-output-wowf/tree/7ade9ee34008a898c5ae9eba388e0b2017b6fcf8).
-- Pinned commit: `7ade9ee34008a898c5ae9eba388e0b2017b6fcf8`.
+- Original repository: [JIVESCORP/eg-link-output-wowf](https://github.com/JIVESCORP/eg-link-output-wowf/tree/cc1a3c7a35079b9d1b5e4fdbbd742d7fbaad036a).
+- Pinned commit: `cc1a3c7a35079b9d1b5e4fdbbd742d7fbaad036a`.
 - Select `npcs.json` in `data/wowf/<build>/`, retaining only NPC 6491 or records with an explicit `SpiritHealer` interaction. Each reduced file retains original metadata and the full source file's SHA-256.
 - Upstream says these are the **player's positions when a window opened**, not measured NPC spawn centres. We retain that distinction in `source="community-interaction"`.
 - Changes: reduced records, rejected prelaunch positions, checked native map/instance and coordinate agreement, converted north/east axes, deduplicated near existing points, added source labels and an audit trail.
-- All 35 input positions are accounted for: five from builds before 70755 are excluded as prelaunch; 29 corroborate existing points; one adds the second Riverglades location. Newest builds are processed first. Observations within 15 yards of an existing location corroborate it instead of creating a marker; exact snapshot and player-confirmed release positions remain intact. Fifteen yards is an explicit merge heuristic for interaction offsets, not proof that adjacent healers cannot exist.
+- Of 56 input positions, five predate launch build 70755, 49 corroborate existing points and two add distinct locations. Newest builds are processed first. Observations within 15 yards of an existing location corroborate it instead of creating a marker; exact snapshot and player-confirmed release positions remain intact. Fifteen yards is an explicit merge heuristic for interaction offsets, not proof that adjacent healers cannot exist.
 - World/map coordinate agreement must be within two yards using frozen native `Data/Crossings.lua` map bounds. Every accepted point passes; observed discrepancies are below one yard. Tests compare frozen geometry against the current native data.
 - Full licence: `Libs/SpiritHealers-Community-CC-BY-4.0.txt`. World of Warcraft game content remains Blizzard Entertainment's property. The community licence covers Efficient Games' compilation and player observations, not Blizzard's underlying content.
 
@@ -57,4 +57,4 @@ Snapshot locations have `instance`, `worldX` (SQL `position_y`, east), `worldY` 
 
 `factionStatus="unknown"` is deliberate. A neutral NPC faction does not establish which faction is sent to a graveyard. This snapshot's `graveyard_zone` table contains only ID, GhostZone and Comment, without faction restrictions. Future display should not invent Alliance/Horde eligibility from those fields. No default faction filtering can yet be justified.
 
-All 83 catalogue locations are available from first install without discovery or another addon. Unknown faction eligibility does not hide markers. Hover shows the healer name and coordinates, and the existing Alt-right-click navigation shortcut applies. This exposes the current catalogue; it does not establish complete coverage of the live realm. Additional independently sourced missing locations and custom-zone validation are still needed to close that gap.
+All 84 catalogue locations are available from first install without discovery or another addon. Unknown faction eligibility does not hide markers. Hover shows the healer name and coordinates, and the existing Alt-right-click navigation shortcut applies. This exposes the current catalogue; it does not establish complete coverage of the live realm. Additional independently sourced missing locations and custom-zone validation are still needed to close that gap.

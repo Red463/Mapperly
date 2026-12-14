@@ -28,7 +28,12 @@ assert(A.InitStore({layoutVersion=2,scale=.5}).scale==.5,'50 percent compact siz
 assert(A.InitStore({layoutVersion=2,scale=.1}).scale==.5,'invalid compact sizes must clamp to the new minimum')
 A.InitStore(db)
 assert(db.filters.inn and type(db.notes)=='table')
-assert(db.continentFilters and db.continentFilters.dungeon==true and db.continentFilters.inn==false,'overview defaults must show only dungeons')
+assert(db.continentFilters.dungeon and db.continentFilters.raid and not db.continentFilters.inn)
+local upgraded=A.InitStore({filters={dungeon=false},continentFilters={dungeon=false}})
+assert(upgraded.filters.raid==false and upgraded.continentFilters.raid==false)
+upgraded.filters.raid=true;upgraded.continentFilters.raid=true
+A.InitStore(upgraded)
+assert(upgraded.filters.raid and upgraded.continentFilters.raid and not upgraded.filters.dungeon)
 local custom=A.InitStore({continentFilters={inn=true,dungeon=false,mail='bad'}})
 assert(custom.continentFilters.inn and not custom.continentFilters.dungeon and custom.continentFilters.mail==false)
 A.InitStore(db)
@@ -222,6 +227,7 @@ for _,k in ipairs(A.categories) do
  assert(-row.point[5]+row:GetHeight()<filterActions['Hide all'],'filter row must clear footer: '..k)
 end
 assert(filterLabels[A.filterWindow.rows.spirithealer]=='Spirit healers','toolbar filter must label the spirit healer row')
+assert(filterLabels[A.filterWindow.rows.raid]=='Raid entrances')
 A.controls.filters:GetScript('OnClick')()
 assert(A.controls.quests and A.controls.notes and A.controls.reveal and A.controls.settings)
 local savedPosition=C_Map.GetPlayerMapPosition
@@ -483,7 +489,7 @@ local visibilityMap=A.map.GetMapID
 A.map.GetMapID=function() return 9000 end
 for _,key in ipairs(A.categories) do A.db.filters[key]=true;A.db.continentFilters[key]=key=='dungeon' end
 A.RefreshPins()
-assert(#A.pinPool==1 and A.pinPool[1].data.category=='dungeon','continent maps must initially show dungeons only')
+assert(#A.pinPool==1 and A.pinPool[1].data.category=='dungeon','continent maps must respect dungeon-only settings')
 local continentInn=A.settingsControls.continent_inn
 assert(continentInn,'settings must expose per-category continent visibility')
 continentInn:SetChecked(true);continentInn:GetScript('OnClick')(continentInn)
@@ -507,7 +513,9 @@ local beforeAlpha=A.db.alpha
 A.ShowSettings();assert(A.db.alpha==beforeAlpha,'opening settings must not mutate saved values')
 for _,category in ipairs(A.categories) do
  assert(A.settingsLayerIcons and A.settingsLayerIcons[category],'every location row needs its marker artwork')
- assert(A.settingsLayerIcons[category]:GetWidth()==24)
+ local row=A.settingsControls[category]:GetParent()
+ assert(A.settingsLayerIcons[category]:GetWidth()==20 and row:GetHeight()>=20)
+ assert(-row.point[5]+row:GetHeight()<=row:GetParent():GetHeight(),'layer row overflows: '..category)
 end
 assert(A.markerPreviews and #A.markerPreviews==4,'size setting must have a representative live marker preview')
 A.settingsControls.alpha:SetValue(65);assert(A.db.alpha==.65,'opacity slider must set explicit percentage')
@@ -547,7 +555,7 @@ function mapping:GetZoneCoordinatesFromWorldInstance(east,north,instance,map)
  if x>=0 and x<=1 and y>=0 and y<=1 then return x,y end
 end
 LibStub=function() return mapping end
-assert(#A.BundledServices==156)
+assert(#A.BundledServices==165)
 A.LoadServices()
 local inn,mail=0,0
 for _,p in ipairs(A.ServicePins[1431]) do
@@ -776,7 +784,7 @@ A.ApplyLayout();assert(A.layoutPending)
 ''')
 print('PASS: standalone services without Questie, Forever projection, faction filtering, discovery persistence/deduplication; Lua syntax, settings, native pins, sizing, opacity and locate ping')
 from PIL import Image
-marker_names=['Boat','Zeppelin','Airship','Portal','Dungeon','Mail','Note','ZoneExit','Hearthstone','FlightMaster','Quest','Destination','SpiritHealer']
+marker_names=['Boat','Zeppelin','Airship','Portal','Dungeon','Raid','Mail','Note','ZoneExit','Hearthstone','FlightMaster','Quest','Destination','SpiritHealer']
 marker_names += ['Note'+name for name in ['Enemy','Chest','POI','Scenic','Building','Danger','Camp','Meeting','Resource','Fishing','Cave','Travel']]
 for name in marker_names:
     path=root/'Media/Markers'/f'{name}.tga'

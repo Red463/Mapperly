@@ -6,7 +6,7 @@ sys.path.insert(0,str(root/'.test-deps'))
 from PIL import Image, ImageEnhance, ImageFilter
 
 names=['Boat','Zeppelin','Airship','Portal','Dungeon','Mail','Note','ZoneExit']
-standalone=['Hearthstone','FlightMaster','Quest','Destination','SpiritHealer']
+standalone=['Hearthstone','FlightMaster','Quest','Destination','SpiritHealer','Raid']
 selected=set(sys.argv[1:])
 unknown=selected-set(names+standalone)
 if unknown:

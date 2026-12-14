@@ -1,0 +1,72 @@
+"""Exercise raid and dungeon layers on the same doorway and on overviews."""
+from pathlib import Path
+import runpy
+
+lua = runpy.run_path(str(Path(__file__).with_name('run.py')))['lua']
+lua.execute("""
+A.InitStore({})
+InCombatLockdown=function() return false end
+local map=1428
+A.map.GetMapID=function() return map end
+C_Map.GetMapInfo=function(id) return {mapID=id,mapType=id==1414 and 2 or 3,name='Test'} end
+local hbd={mapData={[1414]={instance=1,west=6000,north=12000,width=14000,height=22000}}}
+for id,b in pairs(A.CrossingData.maps) do hbd.mapData[id]=b end
+function hbd:GetWorldCoordinatesFromZone(x,y,id)
+    local b=self.mapData[id]
+    return b.west-x*b.width,b.north-y*b.height,b.instance
+end
+function hbd:GetZoneCoordinatesFromWorldInstance(east,north,instance,id)
+    local b=self.mapData[id]
+    if b and instance==b.instance then return (b.west-east)/b.width,(b.north-north)/b.height end
+end
+LibStub=function() return hbd end
+function MapperlyMapPinMixin:SetHitRectInsets(left,right)
+    self.left,self.right=left,right
+end
+local function find(category,part)
+    for _,p in ipairs(A.pinPool) do
+        if p.data.category==category and p.data.name:find(part,1,true) then return p end
+    end
+end
+local function toggle(control,on)
+    control:SetChecked(on)
+    control:GetScript('OnClick')(control)
+end
+A.map:Show()
+A.RefreshPins()
+A.RefreshFilterPanel()
+local controls=A.settingsControls
+assert(A.filterWindow.rows.raid.count:GetText()=='1')
+assert(A.settingsLayerIcons.raid.texture:find('Small',1,true))
+local d=assert(find('dungeon','Lower Blackrock Spire'))
+local r=assert(find('raid','Molten Core'))
+assert(not find('raid','Spire') and not find('dungeon','Blackwing'))
+assert(d.data.x==r.data.x and d.data.y==r.data.y)
+assert(r.icon.texture:sub(-4)=='Raid' and d.icon.texture:sub(-7)=='Dungeon')
+assert(d.left==-9 and d.right==9 and r.left==9 and r.right==-9)
+assert(d.icon.point[4]==-9 and r.icon.point[4]==9)
+toggle(A.filterWindow.rows.raid,false)
+assert(not find('raid','Molten Core') and not controls.raid:GetChecked())
+local single=assert(find('dungeon','Upper Blackrock Spire'))
+assert(not single.splitEntrance)
+r:OnAcquired(single.data)
+assert(r.left==0 and r.right==0 and r.icon.all==r,'pooled marker retained shared offset')
+toggle(controls.raid,true)
+toggle(controls.dungeon,false)
+assert(not find('dungeon','Spire') and not find('raid','Blackwing Lair').splitEntrance)
+map=1414;A.RefreshPins()
+assert(find('raid','Hyjal Summit') and find('raid','Onyxia'))
+local doors=0
+for _,p in ipairs(A.pinPool) do
+    if p.data.name=='The Barrow Deeps (Raid)' then doors=doors+1 end
+end
+assert(doors==2,'both outdoor doors should project to Kalimdor')
+toggle(controls.continent_raid,false)
+assert(not find('raid','Hyjal Summit') and not find('raid','Onyxia'))
+A.InitStore(A.db)
+assert(A.db.filters.raid and not A.db.filters.dungeon)
+assert(not A.db.continentFilters.raid and A.db.continentFilters.dungeon)
+map=2482;A.RefreshPins()
+assert(find('raid','Hyjal Summit') and find('raid','Barrow Deeps'))
+""")
+print('PASS: raid icon, independent filters, shared doorway, pin reuse and raid overviews')

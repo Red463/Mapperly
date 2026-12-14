@@ -11,7 +11,7 @@ ROOT = services.ROOT
 TABLES = {'creature_template', 'creature', 'world_safe_locs', 'graveyard_zone'}
 SUPPLEMENTS = ROOT / 'tools/data/spirit-healer-observations.json'
 COMMUNITY = ROOT / 'tools/data/spirit-healer-community.json'
-COMMUNITY_PIN = '7ade9ee34008a898c5ae9eba388e0b2017b6fcf8'
+COMMUNITY_PIN = 'cc1a3c7a35079b9d1b5e4fdbbd742d7fbaad036a'
 LAUNCH_BUILD = (1, 60, 1, 70755)
 MATCH_YARDS = 15
 
