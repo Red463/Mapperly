@@ -80,6 +80,48 @@ pressM(); pressM(); regen()
 assert(not f:IsShown(), 'a fulfilled slash request must not reopen a deliberately closed map')
 combat=true; SlashCmdList.MAPPERLY(''); testMapDisabled=true
 regen(); assert(not f:IsShown(), 'deferred slash respects current game rules')
+
+testMapDisabled=false; pressM()
+local selected=1416
+f.GetMapID=function() return selected end
+f.SetMapID=function(_,id)
+    if id~=selected then
+        testQuestProvider:RefreshAllData()
+        selected=id
+    end
+end
+local function clickDestination(id)
+    MapperlyMapPinMixin.OnClick({data={category='border',target=id}},'LeftButton')
+end
+A.TransportLinks.Show=function() return false end
+IsControlKeyDown=function() return false end
+A.IsWaypointClick=function() return false end
+combat=true; clickDestination(1431); clickDestination(1429)
+assert(selected==1416); regen(); assert(selected==1429,'apply latest destination after combat')
+combat=true; clickDestination(1431); pressM(); pressM(); regen()
+assert(selected==1429,'closing the map cancels a deferred change')
+combat=true; clickDestination(1431); selected=1416; regen()
+assert(selected==1416,'respect a subsequent native map change')
+
+local function clickControl(name) A.controls[name]:GetScript('OnClick')() end
+C_Map.GetMapInfo=function() return {parentMapID=13} end
+combat=true; clickControl('parent'); assert(selected==1416)
+regen(); assert(selected==13)
+C_Map.GetBestMapForUnit=function() return 1429 end
+f.EnumeratePinsByTemplate=function() return function() end end
+A.StartPlayerLocationPing=function(id) assert(not combat and selected==id); return true end
+combat=true; clickControl('locate'); assert(selected==13)
+regen(); assert(selected==1429)
+local noteOpened=false
+C_Map.GetPlayerMapPosition=function(id)
+    if id==1429 then return {GetXY=function() return .3,.7 end} end
+end
+A.ShowNote=function(id,x,y)
+    assert(not combat and selected==id and x==.3 and y==.7)
+    noteOpened=true
+end
+selected=1416; combat=true; clickControl('notes'); assert(not noteOpened and selected==1416)
+regen(); assert(noteOpened and selected==1429)
 """)
 print("PASS: first combat M refreshes quest pins in the saved layout, closes on M, and defers slash opening")
 

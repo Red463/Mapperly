@@ -2,9 +2,11 @@ local _,A=...
 A.version=(C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata('Mapperly','Version')) or (GetAddOnMetadata and GetAddOnMetadata('Mapperly','Version')) or 'Unknown'
 function A.Print(s) DEFAULT_CHAT_FRAME:AddMessage('|cffffd100Mapperly:|r '..s) end
 local function openMap()
+    if A.IsGamepadUI() then A.Print('Use your world map binding to open the controller map.');return end
     if ToggleWorldMap then ToggleWorldMap() else A.map:Show() end
 end
 local events=CreateFrame('Frame')
+if InputUtil and InputUtil.IsGamepadUIEnabled then events:RegisterEvent('INPUT_DEVICE_INTERFACE_TRANSITION') end
 for _,event in ipairs({'ADDON_LOADED','PLAYER_LOGIN','PLAYER_ENTERING_WORLD','PLAYER_LEAVING_WORLD','PLAYER_REGEN_ENABLED','DISPLAY_SIZE_CHANGED','UI_SCALE_CHANGED','MAIL_SHOW','TAXIMAP_OPENED','TAXIMAP_CLOSED','TAXI_NODE_STATUS_CHANGED','GOSSIP_SHOW','CONFIRM_BINDER','MAP_EXPLORATION_UPDATED'}) do events:RegisterEvent(event) end
 events:SetScript('OnEvent',function(_,event,name)
     if event=='ADDON_LOADED' and name=='Mapperly' then
@@ -16,9 +18,12 @@ events:SetScript('OnEvent',function(_,event,name)
     if event=='PLAYER_LOGIN' then A.wayCommandsReady=true;if A.Flights then A.Flights.WorldChanged(true) end end
     if event=='PLAYER_LOGIN' or event=='ADDON_LOADED' then A.UpdateWayCommand() end
     if event=='PLAYER_LOGIN' or event=='ADDON_LOADED' then A.AttachMap(event=='PLAYER_LOGIN')
+    elseif event=='INPUT_DEVICE_INTERFACE_TRANSITION' then
+        if A.map and A.map:IsShown() then A.RefreshPins() end
     elseif event=='DISPLAY_SIZE_CHANGED' or event=='UI_SCALE_CHANGED' then if A.map then A.ApplyLayout(true) end
     elseif event=='PLAYER_REGEN_ENABLED' then
         A.FinishMapClose()
+        A.FinishMapChange()
         if A.layoutPending and A.map then A.ApplyLayout(true) end
         if A.mapOpenPending then
             A.mapOpenPending=nil
@@ -78,7 +83,7 @@ SlashCmdList.MAPPERLY=function(msg)
     if not A.map then A.Print('Native world map is not loaded yet. Open it with M, then try again.');return end
     if A.map:IsShown() then
         ToggleDropDownMenu(1,nil,A.menu,A.bar,0,0)
-    elseif InCombatLockdown() then
+    elseif InCombatLockdown() and not A.IsGamepadUI() then
         A.mapOpenPending=true
         A.Print('The map will open after combat. Press M to open it now.')
     else

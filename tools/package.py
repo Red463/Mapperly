@@ -2,6 +2,7 @@
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 import re
+import argparse
 from build_release_notes import build as build_release_notes
 
 root=Path(__file__).resolve().parents[1]
@@ -9,6 +10,13 @@ build_release_notes(root)
 version=re.search(r"^## Version:\s*(\S+)", (root/'Mapperly.toc').read_text(encoding='utf-8'), re.M).group(1)
 if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:-[A-Za-z0-9.]+)?",version):
     raise ValueError('Invalid addon version')
+diagnostic=False
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--taint-diagnostic',action='store_true',help='Include automatic level-up and blocked-action capture')
+    diagnostic=parser.parse_args().taint_diagnostic
+if diagnostic:
+    version+='-capture.3'
 out=root/'dist'/('Mapperly-'+version+'.zip')
 out.parent.mkdir(exist_ok=True)
 source_files={'tools/build_services.py','tools/build_quest_locations.py','tools/build_quest_catalog.py','tools/data/factiontemplate-70959.csv','tests/quest_catalog_builder.py','tests/quest_locations_builder.py'}
@@ -33,5 +41,14 @@ with ZipFile(out,'w',ZIP_DEFLATED) as archive:
         include=include or (relative.parts[0]=='docs' and 'superpowers' not in relative.parts)
         include=include or relative.as_posix() in source_files
         if include:
-            archive.write(path,'Mapperly/'+relative.as_posix())
+            name='Mapperly/'+relative.as_posix()
+            if diagnostic and relative.as_posix()=='Mapperly.toc':
+                toc=path.read_text(encoding='utf-8')
+                toc=re.sub(r'^## Version:.*$', '## Version: '+version, toc, flags=re.M)
+                toc=re.sub(r'^(## SavedVariables:[^\n]*)$', r'\1, MapperlyTaintDiagnosticsDB', toc, flags=re.M)
+                archive.writestr(name,toc.rstrip()+'\nTaintDiagnostics.lua\n')
+            else:
+                archive.write(path,name)
+    if diagnostic:
+        archive.write(root/'tools/diagnostics/TaintDiagnostics.lua','Mapperly/TaintDiagnostics.lua')
 print(out)

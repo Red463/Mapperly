@@ -8,22 +8,24 @@ Mapperly works on its own with standard maps. Install the separate **Mapperly HD
 
 A cleaner world map for **WoW Forever**. Compact and enlarged views, painted location markers, custom notes and coordinate navigation, styled to fit the original game.
 
-**Version: 1.2.16** | **Interface: 16001**
+**Version: 1.2.17** | **Interface: 16001**
 
 [Download the latest release](https://github.com/Red463/Mapperly/releases/latest) | [Report an issue](https://github.com/Red463/Mapperly/issues)
 
-Version 1.2.16 marks documented zone crossings with a painted gold signpost. Hillsbrad now shows five bundled exits, including both paths to Alterac Mountains. See the [changelog](CHANGELOG.md) for the full release notes.
+Version 1.2.17 reduces repeated marker and flight scans, leaves controller map bindings to the game, and defers map changes requested during combat. See the [changelog](CHANGELOG.md) for the full release notes.
 
 Mapperly shows 83 bundled spirit healer locations on zone maps by default. Use the map toolbar’s **Filters** button to toggle **Spirit healers**. Version 1.2.10 restores the row label and keeps the full filter list visible. See the [changelog](CHANGELOG.md).
 
 ## Installation
 
-1. Download **Mapperly-1.2.16.zip** from the release page.
+1. Download **Mapperly-1.2.17.zip** from the release page.
 2. Extract the `Mapperly` folder into your WoW Forever `Interface/AddOns` directory.
 3. Restart the game or run `/reload` when updating an existing installation.
 4. Open the world map with **M**.
 
 Use the release ZIP for installation. GitHub's automatic source archives include development files and use a different outer folder name. Existing Mapperly preferences and notes are preserved when updating.
+
+**Controller UI** uses the game's world map binding to open and close the map. You can also use Back to close it. Mapperly markers stay visible and respond to the mouse. The controller cursor skips these markers. Switching to the mouse and keyboard UI restores normal map controls.
 
 ## Smart journey navigation
 
@@ -103,7 +105,7 @@ With **Smart routing** enabled, the guide follows the planned walking and suppor
 
 ### Commands
 
-- `/mapperly` opens the map or its filter menu.
+- `/mapperly` opens the map or its filter menu. In the controller UI, open the map with your world map binding first.
 - `/mapperly help` lists commands.
 - `/way 10.23 52.65` starts navigation when no other addon owns `/way`. Add an optional name after the coordinates.
 - `/mapperly way 10.23 52.65` always starts Mapperly navigation, including when another addon handles `/way`.
@@ -149,6 +151,10 @@ Python development dependencies are separate from the addon and are not needed i
 ```sh
 python -m pip install -r requirements-dev.txt
 python tests/run.py
+python tests/gamepad_map.py
+python tests/map_pin_refresh.py
+python tests/combat_map_open.py
+python tests/taint_diagnostics.py
 python tests/navigation.py
 python tests/themes.py
 python tests/modern_theme.py

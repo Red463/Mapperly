@@ -75,6 +75,19 @@ function A.FitQuestBackground()
     background:SetAllPoints(scroll)
     if A.Theme then A.Theme.QuestBackground(scroll,background) end
 end
+-- Forever's CreateZoomLevels uses the smaller viewport-to-art ratio.
+-- Minimize can compute it before our final anchors settle.
+local function zoomFits(scroll,canvas)
+    if not scroll or not scroll.baseScale or not scroll.HasZoomLevels or not scroll:HasZoomLevels() then return false end
+    local w,h=canvas:GetWidth(),canvas:GetHeight()
+    if w<=0 or h<=0 then return false end
+    local expected=math.min(scroll:GetWidth()/w,scroll:GetHeight()/h)
+    return math.abs(scroll.baseScale-expected)<.000001
+end
+local function centered(scroll)
+    return scroll and scroll.HasZoomLevels and scroll:HasZoomLevels() and scroll:IsAtMinZoom()
+        and scroll:GetCurrentScrollX()==.5 and scroll:GetCurrentScrollY()==.5
+end
 function A.FitViewport()
     local f=A.map
     if not f or not f:IsShown() then return end
@@ -83,11 +96,20 @@ function A.FitViewport()
     -- ShowUIPanel can finish anchoring after OnShow. Reassert the saved,
     -- decorated screen bounds once that native layout has settled.
     A.PositionMap()
-    -- Native Minimize recalculates these before our final dimensions are applied.
-    -- Rebuild zoom levels from the settled viewport, then discard the old pan ratio.
-    if f.OnFrameSizeChanged then f:OnFrameSizeChanged() end
-    if f.ResetZoom then f:ResetZoom(true) end
-    A.Refresh()
+    -- Both native calls dispatch scale changes to all pins and dirty suppression.
+    -- Resizing already resets zoom, but can preserve an old pan ratio.
+    local scroll=f.ScrollContainer
+    local diag=A.TaintDiagnostics
+    if f.OnFrameSizeChanged and not zoomFits(scroll,f:GetCanvas()) then
+        if diag then diag.ScrollOwner('before viewport resize') end
+        f:OnFrameSizeChanged()
+        if diag then diag.ScrollOwner('after viewport resize') end
+    end
+    if f.ResetZoom and not centered(scroll) then
+        f:ResetZoom(true)
+        if diag then diag.ScrollOwner('after viewport zoom reset') end
+    end
+    A.RefreshCanvas()
 end
 function A.QueueViewportFit()
     if A.viewportFitQueued then return end

@@ -181,3 +181,139 @@ The drawer regression in `python tests/map_tool_drawers.py` also failed
 before the visibility fix. It checks that neither the turn-in nor a
 subsequent level-up queries the hidden list, and that reopening refreshes it.
 These tests cannot establish which write caused the player's restricted aura read.
+
+## 10 December recurrence on 1.2.16
+
+StutterAlert 1.2.3 copied one warning from the game's session error list at
+**17:38:32 UTC**. Its 17:42:33 report lists Mapperly 1.2.16 on Forever
+1.60.1 build 71346 (Interface 16001). The player observed the warning at
+level-up. The report does not record the level reached or the XP source.
+
+> GetAuraDataByIndex(): Auras cannot be accessed when secret while tainted by 'Mapperly'
+
+The visible stack ends at `secureexecuterange` in Blizzard's
+`EditModeManager.lua`, matching the outer warning seen on 1 December.
+This confirms the warning recurred after the closed-map and quest-drawer
+changes. Today's excerpt has no inner objective-tracker stack or earlier
+write that explains how Mapperly taint reached the aura read.
+
+The report also lists 44 blocked `Button:SetPassThroughButtons()` calls
+attributed to Mapperly during the session. It gives no timestamps for those
+calls or pin identities, so their relationship to the level-up is unknown.
+
+On recheck, General.log ended at 13:31 and EditMode.log at 13:32. The saved
+AddonSleuth and StutterAlert files also predated the warning, and taint.log
+was last written on 3 December. The session report is the current evidence
+for the 17:38:32 occurrence.
+
+### Automatic capture build
+
+Build the installable ZIP with `python tools/package.py --taint-diagnostic`.
+On this build, changing the displayed map from a destination pin, the
+parent-map button, Locate or the note editor waits for combat to end.
+Changing maps can refresh Blizzard quest pins during `SetMapID`. The
+combat-map replay reproduced the protected setter through the destination
+click. The 17:42 report supplied only a count for this setter, so confirming
+which paths produced those 44 blocks requires a client trace.
+
+The collector starts at addon load. It requests client `taintLog` level 1
+when the setting is 0, records the readback and restores 0 on normal UI
+shutdown if the setting is still 1. Higher logging settings are preserved.
+The client's engine trace, when available, is in `_forever_/Logs/taint.log`.
+
+WoW writes `MapperlyTaintDiagnosticsDB` in the account's
+`SavedVariables/Mapperly.lua` on ordinary logout or UI reload. Separate
+histories retain the eight most recent aura warnings, level-ups and
+blocked pin-input incidents of each kind. A burst of identical pin blocks
+within five seconds retains the first snapshot, last dispatch stack and
+count. The reports include event and session times, map and combat state,
+recent quest and level events, taint ownership and readable native errors.
+A second read one second later captures deferred tracker errors. Quiet
+sessions preserve the incident histories. No report command is required.
+
+## 11 December, level 44 on capture.1
+
+At **19:33:59 UTC**, the client logged 16 blocked `Button:SetPassThroughButtons()`
+calls attributed to Mapperly. The saved incident shows combat lockdown, a
+closed world map with displayed map ID 1446, and zero Mapperly pin-routing
+deferrals in the session. The first block preceded delivery of
+`PLAYER_LEVEL_UP` (44) by 31 ms. The one-second follow-up found no readable
+Mapperly Lua error and the collector retained no aura warning.
+
+The engine trace at 19:33:59.009 shows Blizzard's quest super-tracking
+callback refreshing its quest provider. While acquiring a native quest pin,
+`MarkCanvasDirty` read `ScrollContainer.targetScrollY` at line 445 and
+execution became tainted by Mapperly. The native acquisition then checked
+mouse passthrough. Lines 290 and 300 of `MapCanvas_DataProviderBase.lua`
+blocked while clearing and applying it. The trace also contains two reads
+of Mapperly-tainted `questID` in POIButton during ForeverQuestTint callbacks.
+It does not identify the original writer of either field.
+
+Capture.1 retained two earlier bursts of 30 and 42 pin blocks. Their stacks
+include map opening and closing, so the level-44 scroll trace should not be
+assumed to explain every burst.
+
+Mapperly's viewport fit explicitly calls `OnFrameSizeChanged` and
+`ResetZoom`. In the copied Forever UI both paths reach
+`InstantPanAndZoom`, which assigns `targetScrollY`. Selecting a different
+map and using Locate can also reach that assignment. Capture.2 records
+scroll-field ownership around these operations, shell layout, pin refreshes
+and incident delivery. It preserves the first observed Mapperly ownership
+and recent transitions in the incident report. These samples can narrow
+the interval containing a write, including when ownership already changed
+before the first sample.
+
+## 14 December, map timeouts on capture.2
+
+The installed Forever client was 1.60.1.71346, Interface 16001. A saved
+capture from the preceding session first saw `targetScrollY` change from
+secure to Mapperly during the viewport resize. The 14 December logs show
+two distinct timeouts.
+
+- At 01:01:45.940, General.log traced a long-running Mapperly script to
+  flight discovery during `FitViewport → Refresh → RefreshPins`.
+- At 02:08:15.782, taint.log recorded 18 blocked mouse calls on Blizzard
+  area pins during a combat map open. At 02:08:17.612, General.log recorded
+  execution limit errors in Mastercraft. At 02:08:18.284 it reported
+  Mapperly, HuntersFieldGuide, GatherLite, TheFishingLog and Questie in
+  the same native pin suppression pass. This stack identifies the shared
+  iterator. It does not identify which work exhausted the time budget.
+
+Capture.3 leaves scaling and positioning of registered pins to MapCanvas.
+Opening the map loads Mapperly pins once after native OnShow. The delayed
+fit skips settled zoom bounds and centered views. Resizing and zooming
+keep the existing pins and flight badges. `python tests/map_pin_refresh.py`
+checks the work counts and verifies filter and flight updates still apply.
+
+For the live check, reload, open the map with M, zoom in and out, switch
+zones, change the map size and reopen it in combat. Check that the map
+fits, markers stay aligned and the warning does not recur. Compare both
+logs if it recurs. The offline replay cannot reproduce the client timer
+or prove that these changes prevent the multi-addon warning.
+
+## Controller map opening
+
+The reported `ADDON_ACTION_FORBIDDEN` starts at `TOGGLEWORLDMAP`. During
+the panel show notification, [FrameControlsManager](https://github.com/Gethe/wow-ui-source/blob/forever/Interface/AddOns/Blizzard_GamepadSharedUtility/FrameControlsManager.lua#L442)
+activates its controller bindings. A change in the active set reaches
+[UpdateInteractIcons](https://github.com/Gethe/wow-ui-source/blob/forever/Interface/AddOns/Blizzard_GamepadActionBars/MainActionBarFrame.lua#L373),
+where Blizzard calls `SetPreferredGamepadInteractTarget`. The stack shows
+where execution was blocked. The originating write and player build are unknown.
+
+The controller preview avoids calling Minimize from Mapperly layout.
+Minimize synchronizes the native display state, which can change controller
+footer bindings inside the open callback. The preview also leaves panel
+opening and closing to Blizzard. This includes the slash command, HD tester
+and deferred combat actions. Use the world map binding or Back to close.
+
+MapCanvas calls the hovered pin's leave handler during native OnHide,
+before the world map clears its bindings. In controller mode Mapperly
+reuses its template on the canvas outside the native pin pools. Mouse
+clicks and tooltips remain available. Native controller hover and selection
+skip Mapperly markers. Switching input styles refreshes the visible pins.
+
+`python tests/gamepad_map.py` reproduces the nested display synchronization
+with a previously maximized map and tests both input styles. The test
+cannot model engine taint. After a clean reload with Controller UI active,
+open the map, toggle full size, pan over markers, close and reopen the map,
+then interact with an NPC. Verify the action bar and interaction still work.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.17 - 2026-12-14
+
+- Opening the map loads Mapperly markers once. Resizing and zooming keep existing markers and flight badges without repeating flight scans.
+- In the controller UI, use the game's world map binding to open and close the map. Back also closes it. Mapperly markers respond to the mouse and the controller cursor skips them.
+- Mapperly queues your latest map change during combat and applies it afterward. Closing the map or selecting another zone cancels the request.
+
 ## 1.2.16 - 2026-12-07
 
 - Zone exits now mark 123 documented approaches across 49 maps. Hillsbrad shows five, including separate paths to Alterac via the northern road and Ravenholdt Manor.

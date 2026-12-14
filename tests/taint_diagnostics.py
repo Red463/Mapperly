@@ -35,14 +35,21 @@ ScriptErrorsFrame={GetCount=function()return 4 end,GetErrorData=function(_,i)
 end}
 SlashCmdList.MAPPERLY=function(msg)oldCommand=msg end
 A.Print=function()end
+local taint='0'
+GetCVar=function(key) assert(key=='taintLog');return taint end
+SetCVar=function(key,value) assert(key=='taintLog');taint=tostring(value) end
+time=function()return 1796924312 end
+callbacks={}
+C_Timer={After=function(delay,cb)callbacks[#callbacks+1]=cb end}
 ''')
 lua.execute('assert(loadstring(...))("Mapperly",A)',(root/'tools/diagnostics/TaintDiagnostics.lua').read_text())
-for name in ['Buttons.lua','Dialogs.lua']:
+for name in ['Buttons.lua','Dialogs.lua','Shell.lua']:
     lua.execute('assert(loadstring(...))("Mapperly",A)',(root/name).read_text())
 lua.execute('''
 local D=A.TaintDiagnostics
 local onEvent=D.events:GetScript('OnEvent')
 onEvent(D.events,'ADDON_LOADED','Mapperly')
+assert(GetCVar('taintLog')=='1','enable client blocked-action tracing automatically')
 WorldMapFrame:Hide()
 A.taintTestDeferredLayout=true
 onEvent(D.events,'PLAYER_LEVEL_UP',37,'PrivatePlayer')
@@ -57,6 +64,40 @@ local function event(addon,fn)D.events:GetScript('OnEvent')(D.events,'ADDON_ACTI
 event('OtherAddon','Other()');event('SECRET','SECRET')
 assert(D.total==0,'Only readable Mapperly blocked actions belong in this capture')
 event('Mapperly','Button:SetPassThroughButtons()')
+local getError=ScriptErrorsFrame.GetErrorData
+ScriptErrorsFrame.GetErrorData=function(self,i)
+ if i==1 then return {message='GetAuraDataByIndex(): restricted',stack='ShouldShowMawBuffs inner callback'} end
+ return getError(self,i)
+end
+for _,cb in ipairs(callbacks) do cb() end
+local db=MapperlyTaintDiagnosticsDB
+local ownership=issecurevariable
+local scroll={}
+A.map.ScrollContainer=scroll
+local owner=nil
+issecurevariable=function(t,k)
+ if t==scroll and k=='targetScrollY' then return owner==nil,owner end
+ return ownership(t,k)
+end
+local combat=InCombatLockdown
+InCombatLockdown=function() return false end
+A.PositionMap=function() end
+A.RefreshCanvas=function() end
+A.map.OnFrameSizeChanged=function() owner='Mapperly' end
+A.FitViewport()
+InCombatLockdown=combat
+for i=1,30 do owner=nil; D.ScrollOwner('native reset'); owner='Mapperly'; D.ScrollOwner('later layout') end
+local evidence=D.Build()
+assert(evidence:find('before viewport resize -> after viewport resize',1,true),'retain first Mapperly scroll transition after later changes')
+onEvent(D.events,'PLAYER_LEVEL_UP',38)
+assert(db.levels[#db.levels].report:find('before viewport resize -> after viewport resize',1,true))
+issecurevariable=ownership
+assert(#db.aura==1 and #db.blocked==1,'capture incidents before logout without a slash command')
+assert(db.aura[1].time==time() and db.aura[1].report:find('new level=37',1,true))
+assert(db.aura[1].report:find('EditModeManager.lua:87',1,true))
+assert(not db.aura[1].report:find('inner callback',1,true) and db.aura[1].nativeFollowup:find('inner callback',1,true))
+assert(db.levels[1].detail=='37' and db.levels[1].nativeFollowup:find('inner callback',1,true))
+assert(db.aura[1].detail:find('[private]',1,true))
 local report=D.Build()
 assert(report:find('Button:SetPassThroughButtons()',1,true) and report:find('Blizzard_MapCanvas.lua:331',1,true))
 assert(report:find('EditModeManager.lua:87',1,true),'Preserve the full native warning stack')
@@ -74,10 +115,20 @@ assert(not report:find('SECRET',1,true) and not report:find('Unrelated error',1,
 assert(not report:find('Unrelated warning',1,true) and not report:find('DO NOT READ LOCALS',1,true))
 for i=1,100 do event('Mapperly','Button:SetPassThroughButtons()')end
 assert(D.total==101 and #D.entries<=D.limit)
+assert(#db.blocked==1 and db.blocked[1].count==101 and db.blocked[1].lastEntry:find('Blizzard_MapCanvas',1,true))
 for i=1,100 do onEvent(D.events,'EDIT_MODE_LAYOUTS_UPDATED') end
 assert(#D.timeline==D.limit and #D.entries==D.limit,'Layout events and blocked actions have independent limits')
 D.events:GetScript('OnEvent')(D.events,'PLAYER_LOGOUT')
 assert(type(MapperlyTaintDiagnosticsDB.report)=='string')
+assert(GetCVar('taintLog')=='0','restore the previous logging setting at logout')
+local aura=db.aura[1]
+onEvent(D.events,'ADDON_LOADED','Mapperly')
+onEvent(D.events,'PLAYER_LOGOUT')
+assert(db.aura[1]==aura and #db.blocked<=8,'quiet sessions and pin bursts must preserve aura incidents')
+SetCVar('taintLog','2')
+onEvent(D.events,'ADDON_LOADED','Mapperly')
+onEvent(D.events,'PLAYER_LOGOUT')
+assert(GetCVar('taintLog')=='2','preserve an existing client logging preference')
 local before=D.total;SlashCmdList.MAPPERLY('help');assert(oldCommand=='help' and D.total==before)
 D.Open();assert(not D.frame,'Do not create the report window in combat')
 InCombatLockdown=function()return false end

@@ -57,10 +57,16 @@ local function copy(s)
     copyWindow:ClearAllPoints();copyWindow:SetPoint("CENTER",UIParent);copyWindow:Show();copyWindow:Raise()
     copyBox:SetText(s);copyBox:SetFocus();copyBox:HighlightText()
 end
+local function ensureMapOpen()
+    if A.map:IsShown() then return true end
+    if A.IsGamepadUI() then A.Print("Open the world map with your controller first.");return false end
+    ShowUIPanel(A.map)
+    return A.map:IsShown()
+end
 function T.Select(id)
     if not A.HDData or not A.HDData.byID[id] then return end
     if InCombatLockdown and InCombatLockdown() then A.Print("Choose a preview map after combat.");return end
-    if not A.map:IsShown() then ShowUIPanel(A.map) end
+    if not ensureMapOpen() then return end
     if A.map:GetMapID()~=id then A.map:SetMapID(id) end
     H.Refresh();sync()
 end
@@ -194,7 +200,7 @@ function T.Open()
     if InCombatLockdown and InCombatLockdown() then A.Print("Open the HD tester after combat.");return end
     if not A.map then A.AttachMap() end
     if not A.map then A.Print("Open the world map once, then use /mapperly hdtest.");return end
-    if not A.map:IsShown() then ShowUIPanel(A.map) end
+    if not ensureMapOpen() then return end
     if not f then make() end
     if not H.open then H.hd=true end
     H.open=true

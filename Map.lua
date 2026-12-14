@@ -1,6 +1,10 @@
 local _,A=...
 local button=A.CreateIconButton
 local function closeMap(frame)
+    if A.IsGamepadUI() then
+        A.Print('Use Back or your world map binding to close the controller map.')
+        return
+    end
     if InCombatLockdown() then
         if frame.IsProtected and frame:IsProtected() then A.Print('The game currently protects this map frame. Try closing it after combat.');return end
         -- HideUIPanel rejects all insecure addon calls during combat, even for
@@ -19,7 +23,7 @@ function A.FinishMapClose()
     local f=A.map
     -- skipShownCheck reconciles the panel manager after the immediate Hide.
     -- Never close a map the player has reopened since that request.
-    if f and not f:IsShown() and HideUIPanel then HideUIPanel(f,true,true) end
+    if f and not f:IsShown() and HideUIPanel and not A.IsGamepadUI() then HideUIPanel(f,true,true) end
 end
 function A.UpdateCoordinates()
     if not A.coordinateText then return end
@@ -58,9 +62,15 @@ function A.ApplyLayout(restorePosition)
     -- temporary anchor supplied by Blizzard's panel manager.
     if not restorePosition and A.layoutReady and A.layoutCompact==A.db.compact and f:IsShown() then A.SaveMapPosition() end
     A.applying=true
+    local diag=A.TaintDiagnostics
+    if diag then diag.ScrollOwner('before layout') end
     syncMapPreferences()
-    if not combat and f:IsShown() and f:IsMaximized() then f:Minimize() end
+    -- Minimize synchronizes gamepad footer bindings before ShowUIPanel has
+    -- finished notifying the controller. Let the native toggle do that work.
+    if not combat and f:IsShown() and f:IsMaximized() and not A.IsGamepadUI() then f:Minimize() end
+    if diag then diag.ScrollOwner('before shell layout') end
     A.LayoutShell(combat)
+    if diag then diag.ScrollOwner('after shell layout') end
     f:SetMovable(not A.db.locked)
     A.PositionMap()
     A.layoutReady=true;A.layoutCompact=A.db.compact
@@ -69,21 +79,49 @@ function A.ApplyLayout(restorePosition)
     A.UpdateOpacity()
     A.QueueViewportFit()
 end
+-- MapCanvas repositions and scales its registered pins. Only the overlays
+-- drawn directly on the canvas need repainting when its dimensions change.
+function A.RefreshCanvas()
+    if not A.map or not A.db or not A.map:IsShown() then return end
+    A.RefreshReveal()
+    if A.JourneyView then A.JourneyView.Refresh() end
+end
 function A.Refresh()
     if not A.map or not A.db or not A.map:IsShown() then return end
-    if A.LoadServices then A.LoadServices() end
-    A.RefreshPins();A.RefreshReveal()
-    if A.JourneyView then A.JourneyView.Refresh() end
+    A.RefreshPins()
+    A.RefreshCanvas()
     A.AttachZoneLevels()
     A.UpdateNavigation()
     A.UpdateButtonStates()
     if A.drawerKey=='filters' then A.RefreshFilterPanel() end
 end
-local function current()
-    local id=C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit('player')
-    if not id then return end
+-- A native map change refreshes every provider, including Blizzard quest pins.
+-- Their input routing is protected even when Mapperly's own pins are guarded.
+local pendingMapChange
+function A.ChangeMap(id,after)
+    if InCombatLockdown() then
+        if A.TaintDiagnostics then A.TaintDiagnostics.MapEvent('deferred map change',id) end
+        if not pendingMapChange then A.Print('The map change will run after combat.') end
+        pendingMapChange={from=A.map:GetMapID(),to=id,after=after}
+        return
+    end
+    pendingMapChange=nil
+    if A.TaintDiagnostics then A.TaintDiagnostics.MapEvent('requested map change',id) end
+    if A.TaintDiagnostics then A.TaintDiagnostics.ScrollOwner('before map change') end
     A.map:SetMapID(id)
+    if A.TaintDiagnostics then A.TaintDiagnostics.ScrollOwner('after map change') end
+    if after then after(id) end
+end
+function A.FinishMapChange()
+    local request=pendingMapChange
+    if not request or InCombatLockdown() then return end
+    pendingMapChange=nil
+    if A.map:IsShown() and A.map:GetMapID()==request.from then A.ChangeMap(request.to,request.after) end
+end
+local function pingPlayer(id)
+    if A.TaintDiagnostics then A.TaintDiagnostics.ScrollOwner('before locate zoom reset') end
     if A.map.ResetZoom then A.map:ResetZoom(true) end
+    if A.TaintDiagnostics then A.TaintDiagnostics.ScrollOwner('after locate zoom reset') end
     local shown=A.StartPlayerLocationPing(id)
     if A.map.EnumeratePinsByTemplate then
         for pin in A.map:EnumeratePinsByTemplate('GroupMembersPinTemplate') do
@@ -92,6 +130,10 @@ local function current()
             if not shown and pin.StartPlayerPing then pin:StartPlayerPing(2,.25) end
         end
     end
+end
+local function current()
+    local id=C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit('player')
+    if id then A.ChangeMap(id,pingPlayer) end
 end
 local labels={mail='Mailboxes',inn='Inns',dungeon='Dungeon entrances',spirithealer='Spirit healers',flight='Flight masters',transport='Boats, zeppelins and airships',portal='Portals (manual)',border='Zone exits',notes='Custom notes'}
 function A.RefreshFilterPanel()
@@ -234,7 +276,7 @@ function A.AttachMap(atLogin)
         return parent and 'Zoom out to '..parent.name or 'Parent map'
     end,function()
         local info=C_Map.GetMapInfo and C_Map.GetMapInfo(f:GetMapID())
-        if info and info.parentMapID and info.parentMapID>0 then f:SetMapID(info.parentMapID) end
+        if info and info.parentMapID and info.parentMapID>0 then A.ChangeMap(info.parentMapID) end
     end,10)
     control('locate','Locate','My location: return to your zone and highlight your arrow',current)
     drawerControl('navigate','Navigate','destinations',function() A.ShowNavigationInput(nil,'navigate') end)
@@ -243,7 +285,11 @@ function A.AttachMap(atLogin)
         if not pos then
             id=C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit('player')
             pos=id and C_Map.GetPlayerMapPosition(id,'player')
-            if pos then f:SetMapID(id) end
+            if pos then
+                local x,y=pos:GetXY()
+                A.ChangeMap(id,function() A.ShowNote(id,x,y,nil,'notes') end)
+                return
+            end
         end
         if pos then local x,y=pos:GetXY();A.ShowNote(id,x,y,nil,'notes')
         else A.ShowNoteBrowser();A.Print('Alt-click the map to place a note.') end
@@ -289,12 +335,25 @@ function A.AttachMap(atLogin)
         f:SetPoint('TOPLEFT',UIParent,'TOPLEFT',A.layoutX,A.layoutY)
     end
     if f.SynchronizeDisplayState then hooksecurefunc(f,'SynchronizeDisplayState',restoreWindow) end
+    -- Native OnShow calls SetMapID before refreshing its providers. Wait for
+    -- our OnShow hook so we acquire pins only once, after that work finishes.
+    local mapOpen=f:IsShown()
     f:HookScript('OnShow',function()
+        mapOpen=true
+        if A.TaintDiagnostics then A.TaintDiagnostics.MapEvent('map opened',f:GetMapID()) end
         A.mapOpenPending=nil
         A.UpdateOpacity(true);A.ApplyLayout(true);restoreWindow();A.Refresh()
     end)
-    f:HookScript('OnHide',A.StopPlayerLocationPing)
-    if f.SetMapID then hooksecurefunc(f,'SetMapID',A.Refresh) end
+    f:HookScript('OnHide',function()
+        mapOpen=false
+        if A.TaintDiagnostics then A.TaintDiagnostics.MapEvent('map closed',f:GetMapID()) end
+        pendingMapChange=nil
+        A.StopPlayerLocationPing()
+    end)
+    if f.SetMapID then hooksecurefunc(f,'SetMapID',function()
+        if pendingMapChange and f:GetMapID()~=pendingMapChange.from then pendingMapChange=nil end
+        if mapOpen then A.Refresh() end
+    end) end
     if f.Maximize then hooksecurefunc(f,'Maximize',function() if not A.applying then A.db.compact=false;A.ApplyLayout() end end) end
     if f.Minimize then hooksecurefunc(f,'Minimize',function()
         if A.applying then return end
@@ -312,7 +371,8 @@ function A.AttachMap(atLogin)
         end)
     end
     f:HookScript('OnSizeChanged',function() if not A.applying then A.ApplyLayout(true) end end)
-    f:GetCanvas():HookScript('OnSizeChanged',A.Refresh)
+    f:GetCanvas():HookScript('OnSizeChanged',A.RefreshCanvas)
+    if f.OnCanvasScaleChanged then hooksecurefunc(f,'OnCanvasScaleChanged',A.ScaleGamepadPins) end
     if f.ScrollContainer then
         f.ScrollContainer:HookScript('OnSizeChanged',function() if not A.applying then A.QueueViewportFit() end end)
     end
@@ -326,7 +386,7 @@ function A.AttachMap(atLogin)
         A.UpdateButtonStates()
         local scale=f:GetCanvas():GetEffectiveScale()
         if A.lastCanvasScale~=scale then
-            A.lastCanvasScale=scale;A.RefreshPins()
+            A.lastCanvasScale=scale
             if A.JourneyView and A.db.showJourneyRoute then A.JourneyView.Refresh(true) end
         end
         A.UpdateOpacity()

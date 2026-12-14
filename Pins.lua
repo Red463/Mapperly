@@ -26,6 +26,11 @@ function MapperlyMapPinMixin:CheckMouseButtonPassthrough(...)
     -- blocks its SetPassThroughButtons calls from addon code during combat.
     -- Defer only our pins; never replace Blizzard's shared mixin or setters.
     if InCombatLockdown and InCombatLockdown() then
+        local diagnostics=A.TaintDiagnostics
+        if diagnostics then
+            diagnostics.pinDeferrals=(diagnostics.pinDeferrals or 0)+1
+            diagnostics.lastPinCategory=self.data and self.data.category
+        end
         pendingMouseRouting[self]={n=select('#',...),...};return
     end
     pendingMouseRouting[self]=nil
@@ -152,7 +157,7 @@ function MapperlyMapPinMixin:OnClick(button)
     elseif p.category=='navigation' then
         if button=='RightButton' then A.Navigation.Stop() else A.ShowNavigationInput(A.Navigation.target and A.Navigation.target.map,'navigate') end
     elseif button=='LeftButton' and A.TransportLinks and A.TransportLinks.Show(p) then return
-    elseif p.target then A.map:SetMapID(p.target)
+    elseif p.target then A.ChangeMap(p.target)
     elseif p.category=='notes' then
         if button=='RightButton' then
             A.RemoveNote(p)
@@ -162,19 +167,61 @@ function MapperlyMapPinMixin:OnClick(button)
         else A.ShowNote(p.map,p.x,p.y,p,'notes') end
     end
 end
+-- MapCanvas calls OnMouseLeave on controller-hovered pins inside OnHide,
+-- before WorldMap clears its bindings. Use the same template and positioning
+-- without registering these buttons in the controller's cursor scan.
+local gamepadPins={}
+local usingGamepadPins=false
+local function gamepadPin(index,data)
+    local pin=gamepadPins[index]
+    if not pin then
+        pin=CreateFrame('Button',nil,A.map:GetCanvas(),'MapperlyMapPinTemplate')
+        pin:SetOwningMap(A.map)
+        pin:OnLoad()
+        pin:SetScript('OnEnter',pin.OnMouseEnter)
+        pin:SetScript('OnLeave',pin.OnMouseLeave)
+        pin:SetScript('OnClick',pin.OnClick)
+        gamepadPins[index]=pin
+    end
+    pin:OnAcquired(data)
+    pin:ApplyCurrentScale()
+    pin:CheckMouseButtonPassthrough('RightButton')
+    pin:Show()
+    return pin
+end
+function A.ScaleGamepadPins()
+    if not usingGamepadPins then return end
+    for _,pin in ipairs(A.pinPool) do pin:ApplyCurrentScale() end
+end
+local function addPin(data)
+    local index=#A.pinPool+1
+    if usingGamepadPins then A.pinPool[index]=gamepadPin(index,data)
+    else A.pinPool[index]=A.map:AcquirePin('MapperlyMapPinTemplate',data) end
+end
 function A.RefreshPins()
-    A.map:RemoveAllPinsByTemplate('MapperlyMapPinTemplate')
+    local diag=A.TaintDiagnostics
+    if diag then diag.ScrollOwner('before Mapperly pin refresh') end
+    if usingGamepadPins then
+        for _,pin in ipairs(A.pinPool) do
+            pin:Hide()
+            pin:OnReleased()
+            pin.data=nil
+        end
+    elseif #A.pinPool>0 then
+        A.map:RemoveAllPinsByTemplate('MapperlyMapPinTemplate')
+    end
+    usingGamepadPins=A.IsGamepadUI()
     A.pinPool={}
     local map=A.map:GetMapID();if not map then return end
     local list=A.PinsForMap(map)
     local overview=A.IsOverviewMap(map)
     for _,p in ipairs(list) do if p.map==map and A.db.filters[p.category] and (not overview or A.db.continentFilters[p.category]) then
-            local f=A.map:AcquirePin('MapperlyMapPinTemplate',p)
-            A.pinPool[#A.pinPool+1]=f
+            addPin(p)
     end end
     local destination=A.Navigation and A.Navigation.PinForMap(map)
-    if destination then A.pinPool[#A.pinPool+1]=A.map:AcquirePin('MapperlyMapPinTemplate',destination) end
+    if destination then addPin(destination) end
     A.RefreshFlightPinStates()
+    if diag then diag.ScrollOwner('after Mapperly pin refresh') end
 end
 function A.Share(p)
     local text=string.format('%s (map %d, %.1f, %.1f)',p.name,p.map,p.x*100,p.y*100)

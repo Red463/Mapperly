@@ -20,6 +20,10 @@ local function noteFields(fields)
     return {name=name,description=type(fields.description)=='string' and fields.description:sub(1,1000) or '',group=type(fields.group)=='string' and fields.group:sub(1,40) or '',icon=icon}
 end
 function A.NoteIconName(key) return A.noteIconNames[key] or legacyIcons[key] or 'Note' end
+-- Follow the active interface style, even when both devices are connected.
+function A.IsGamepadUI()
+    return InputUtil and InputUtil.IsGamepadUIEnabled and InputUtil.IsGamepadUIEnabled()
+end
 function A.QuestPaneSelected()
     return A.db.questPane and not A.drawerKey
 end
