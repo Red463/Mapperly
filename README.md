@@ -8,17 +8,17 @@ Mapperly works on its own with standard maps. Install the separate **Mapperly HD
 
 A cleaner world map for **WoW Forever**. Compact and enlarged views, painted location markers, custom notes and coordinate navigation, styled to fit the original game.
 
-**Version: 1.2.18** | **Interface: 16001**
+**Version: 1.2.19** | **Interface: 16001**
 
 [Download the latest release](https://github.com/Red463/Mapperly/releases/latest) | [Report an issue](https://github.com/Red463/Mapperly/issues)
 
-Version 1.2.18 restores four shared flight master markers, adds a separate raid entrance filter and expands inn and spirit healer coverage. See the [changelog](CHANGELOG.md) for the full release notes.
+Version 1.2.19 fixes overlapping icons for inns, mailboxes and flight masters. Existing discoveries merge automatically on the map. See the [changelog](CHANGELOG.md) for the full release notes.
 
 Mapperly shows 84 bundled spirit healer locations on zone maps by default. Use the map toolbar’s **Filters** button to toggle **Spirit healers**. Version 1.2.10 restores the row label and keeps the full filter list visible. See the [changelog](CHANGELOG.md).
 
 ## Installation
 
-1. Download **Mapperly-1.2.18.zip** from the release page.
+1. Download **Mapperly-1.2.19.zip** from the release page.
 2. Extract the `Mapperly` folder into your WoW Forever `Interface/AddOns` directory.
 3. Restart the game or run `/reload` when updating an existing installation.
 4. Open the world map with **M**.

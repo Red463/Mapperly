@@ -31,8 +31,10 @@ function A.PinsForMap(map)
             if A.ValidPin(p) and p.map==map and (not p.access or p.access:find(faction,1,true)) then
                 local duplicate=false
                 if p.category=='mail' or p.category=='inn' or p.category=='flight' then
+                    -- Manual /mapperly pins share the observed list but have no faction access.
+                    local discovery=source==A.db.observed and p.access~=nil
                     for _,other in ipairs(pins) do
-                        if other.category==p.category and math.abs(other.x-p.x)<=.003 and math.abs(other.y-p.y)<=.003 then duplicate=true;break end
+                        if A.SameServiceLocation(p,other,discovery) then duplicate=true;break end
                     end
                 end
                 if not duplicate then pins[#pins+1]=p end

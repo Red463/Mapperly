@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.19 - 2026-12-18
+
+- Fixed overlapping icons for inns, mailboxes and flight masters when you interact a few steps from the bundled location. Existing discoveries merge automatically on the map.
+- Revisiting a service from a slightly different spot now reuses the saved discovery. You can keep your saved data and manual pins.
+
 ## 1.2.18 - 2026-12-14
 
 - Both factions can now see flight masters at Ratchet, Marshal's Refuge, Summit of Eternity and Tainted Foothills. Nighthaven's special flights appear only for druids.

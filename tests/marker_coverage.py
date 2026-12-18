@@ -69,6 +69,23 @@ for _,faction in ipairs({'Alliance','Horde'}) do
         end
     end
 end
+side='Alliance'
+local firebrew='Innkeeper Firebrew'
+-- A saved interaction in Ironforge is only 3.3 yards from the bundled inn.
+table.insert(A.db.observed,{map=1455,x=.185,y=.518,name=firebrew,category='inn',access='A'})
+assert(find(1455,'inn','name',firebrew).id==5111)
+C_Map.GetBestMapForUnit=function() return 1455 end
+C_Map.GetPlayerMapPosition=function() return {GetXY=function() return .182,.514 end} end
+A.Observe('inn',firebrew)
+assert(#A.db.observed==1,'revisiting from another spot must reuse the saved discovery')
+A.Observe('mail','Discovered mailbox')
+assert(find(1455,'mail','name','Discovered mailbox'),'different service types must stay separate')
+C_Map.GetPlayerMapPosition=function() return {GetXY=function() return .21,.518 end} end
+A.Observe('inn','Another inn')
+assert(find(1455,'inn','name','Another inn'),'a separate inn must stay visible')
+table.insert(A.db.observed,{map=1455,x=.185,y=.518,name='Manual pin',category='inn'})
+assert(find(1455,'inn','name','Manual pin'),'manual pins keep their original tolerance')
+A.db.observed={}
 for _,row in ipairs({{2482,'Hyjal Summit',.898,.327},{2482,'The Barrow Deeps',.689,.625},
                      {1452,'The Barrow Deeps',.498,.472}}) do
     local pin=assert(find(row[1],'raid','name',row[2]..' (Raid)'))

@@ -156,6 +156,18 @@ function A.AddNote(map,x,y,name,fields)
     for k,v in pairs(values) do p[k]=v end
     table.insert(A.db.notes,p);return p
 end
+function A.SameServiceLocation(a,b,discovery)
+    if a.map~=b.map or a.category~=b.category then return false end
+    local dx,dy=a.x-b.x,a.y-b.y
+    -- Interactions record the player's position. Match Nearby Services' 16-yard
+    -- radius even on city maps, where a few steps span a large map percentage.
+    local bounds=discovery and A.CrossingData and A.CrossingData.maps[a.map]
+    if bounds then
+        if a.flightNodeID and b.flightNodeID and a.flightNodeID~=b.flightNodeID then return false end
+        return (dx*bounds.width)^2+(dy*bounds.height)^2<=16^2
+    end
+    return math.abs(dx)<=.003 and math.abs(dy)<=.003
+end
 function A.Observe(category,name)
     if not C_Map or not C_Map.GetBestMapForUnit or not C_Map.GetPlayerMapPosition then return end
     local map=C_Map.GetBestMapForUnit('player');if not map then return end
@@ -165,7 +177,8 @@ function A.Observe(category,name)
     if category=='flight' and A.Flights then p.flightNodeID=A.Flights.source end
     if not A.ValidPin(p) then return end
     for _,old in ipairs(A.db.observed) do
-        if A.ValidPin(old) and old.map==map and old.category==category and math.abs(old.x-x)<.003 and math.abs(old.y-y)<.003 then
+        if A.ValidPin(old) and (not old.access or old.access==p.access)
+            and A.SameServiceLocation(old,p,old.access~=nil) then
             if p.flightNodeID then old.flightNodeID=p.flightNodeID end
             return
         end
