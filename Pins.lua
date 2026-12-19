@@ -69,7 +69,7 @@ function MapperlyMapPinMixin:OnAcquired(data)
     self:UseFrameLevelType(data.category=='navigation' and 'PIN_FRAME_LEVEL_WAYPOINT_LOCATION' or overview and 'PIN_FRAME_LEVEL_AREA_POI' or 'PIN_FRAME_LEVEL_GOSSIP')
     self:SetSize(A.db.iconSize,A.db.iconSize)
     self:SetPosition(data.x,data.y)
-    -- Blackrock shares a single waypoint. Move the art and hit boxes only.
+    -- At shared entrances move the art and hit boxes only.
     if data.sharedEntrance and visible('dungeon',overview) and visible('raid',overview) then
         local dx=(data.category=='raid' and .5 or -.5)*A.db.iconSize
         self.icon:ClearAllPoints()

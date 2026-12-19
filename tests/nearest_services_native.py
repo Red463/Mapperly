@@ -10,6 +10,13 @@ l.execute("""
 A.InitStore({preferRoads=true,roadPreferenceStrength=3});UnitFactionGroup=function()return 'Alliance'end;UnitClass=function()return 'Warrior','WARRIOR',1 end
 local start=assert(A.Terrain.Approach({mapID=1431,x=.826,y=.575},30))
 A.Journey.PlayerPosition=function()return start end
+local spire=false
+for _,pin in ipairs(A.NearestServices.Candidates('dungeon',start)) do
+ assert(not pin.name:find("Zul'Gurub",1,true) and not pin.name:find('Molten Core',1,true) and
+        not pin.name:find('Blackwing Lair',1,true),'inactive raid in dungeon search: '..pin.name)
+ if pin.name=='Lower Blackrock Spire, Upper Blackrock Spire' then spire=true end
+end
+assert(spire,'preserve both Spire dungeons in search')
 for _,kind in ipairs({'inn','mail','flight'}) do
  local found,why,report;local slices=0
  A.PlanningJob.Start(function()local r,e=A.NearestServices.Find(kind,start);report=A.PlanningJob.Progress();return r,e end,function(r)found=r end,function(e)why=e end)

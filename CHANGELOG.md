@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.20 - 2026-12-19
+
+- Zone and continent maps now show raid icons only for Onyxia's Lair, Hyjal Summit and The Barrow Deeps. Both outdoor entrances to The Barrow Deeps remain visible.
+- Blackrock Mountain keeps its dungeon marker for Lower and Upper Blackrock Spire. Dungeon searches now exclude raids, including those that share an entrance with a dungeon.
+
 ## 1.2.19 - 2026-12-18
 
 - Fixed overlapping icons for inns, mailboxes and flight masters when you interact a few steps from the bundled location. Existing discoveries merge automatically on the map.

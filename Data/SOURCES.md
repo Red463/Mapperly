@@ -2,6 +2,8 @@ Places.lua and FlightData.lua: OpenMap (MIT), https://github.com/openmap-world/o
 
 Three outdoor raid entrances were appended from [OpenMap Places.lua at bd241ab](https://github.com/openmap-world/openmap/blob/bd241ab0569f8c37ac732295188cbb5a3e70d43f/OpenMap/Data/Forever/Places.lua) under the same MIT licence. The [Hyjal Summit](https://www.icy-veins.com/wow-forever/hyjal-summit-overview) and [Barrow Deeps](https://www.icy-veins.com/wow-forever/barrow-deeps-overview) guides corroborate the coordinates to one decimal place. The two Barrow Deeps doors are separate destinations in Mount Hyjal and Winterspring. The instance-internal Blackmaw Hold connection is outside the outdoor layer.
 
+As of 15 December 2026, [Blizzard’s Forever raid announcement](https://news.blizzard.com/en-us/article/24320506/world-of-warcraft-forever-raids-now-live) confirms Onyxia’s Lair (249), Hyjal Summit (2981) and The Barrow Deeps (3052). The client tables contain other raids too. Update `liveRaids` in `Places.lua` and the marker tests when Blizzard opens another raid.
+
 Transports.lua: native Forever build 70959 directed passenger stops, approach proofs and explicit planning assumptions; see Transports-SOURCES.md.
 Reveal.lua: see its pinned source header and Libs/OpenMap-Reveal-LICENSE.txt.
 Services.lua: bundled standalone Forever service data; see Services-SOURCES.md and Libs/Forever-Services-COPYING.txt.

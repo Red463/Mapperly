@@ -72,10 +72,13 @@ function S.Candidates(kind,start)
         end
     elseif kind=='dungeon' then
         for index,row in ipairs(A.MapPlaces and A.MapPlaces.instances or {}) do
-            local p=row.map and {map=row.map,x=row[2],y=row[3]} or project({worldX=row[3],worldY=row[2],instance=row[1]})
-            if p then
-                local names={};for _,d in ipairs(row[4] or {}) do names[#names+1]=d[2] end
-                p.name=table.concat(names,', ');add(p,'Bundled',index)
+            local names={}
+            for _,d in ipairs(row[4] or {}) do
+                if not d[3] then names[#names+1]=d[2] end
+            end
+            if #names>0 then
+                local p=row.map and {map=row.map,x=row[2],y=row[3]} or project({worldX=row[3],worldY=row[2],instance=row[1]})
+                if p then p.name=table.concat(names,', ');add(p,'Bundled',index) end
             end
         end
     end

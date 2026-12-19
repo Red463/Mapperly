@@ -8,17 +8,17 @@ Mapperly works on its own with standard maps. Install the separate **Mapperly HD
 
 A cleaner world map for **WoW Forever**. Compact and enlarged views, painted location markers, custom notes and coordinate navigation, styled to fit the original game.
 
-**Version: 1.2.19** | **Interface: 16001**
+**Version: 1.2.20** | **Interface: 16001**
 
 [Download the latest release](https://github.com/Red463/Mapperly/releases/latest) | [Report an issue](https://github.com/Red463/Mapperly/issues)
 
-Version 1.2.19 fixes overlapping icons for inns, mailboxes and flight masters. Existing discoveries merge automatically on the map. See the [changelog](CHANGELOG.md) for the full release notes.
+Version 1.2.20 hides unreleased raids on zone and continent maps. Dungeon searches now exclude raids. See the [changelog](CHANGELOG.md) for the full release notes.
 
 Mapperly shows 84 bundled spirit healer locations on zone maps by default. Use the map toolbar’s **Filters** button to toggle **Spirit healers**. Version 1.2.10 restores the row label and keeps the full filter list visible. See the [changelog](CHANGELOG.md).
 
 ## Installation
 
-1. Download **Mapperly-1.2.19.zip** from the release page.
+1. Download **Mapperly-1.2.20.zip** from the release page.
 2. Extract the `Mapperly` folder into your WoW Forever `Interface/AddOns` directory.
 3. Restart the game or run `/reload` when updating an existing installation.
 4. Open the world map with **M**.
@@ -124,7 +124,7 @@ Mapperly includes **56 inns and 109 mailboxes**. Nine inns supplement the public
 
 The flight layer covers **35 regular Alliance stops and 34 regular Horde stops**. Both factions see Ratchet, Marshal's Refuge, Summit of Eternity and Tainted Foothills. Druids also see their Nighthaven flight. A visible marker does not unlock a journey.
 
-**Raid entrances** use a red horned portal, including Hyjal Summit and both outdoor entrances to the Barrow Deeps. Blue portals mark dungeons. At Blackrock Mountain the two icons sit side by side and share a waypoint. The raid layer starts with your existing dungeon preferences. Change it independently in **Filters** or **Settings → Layers**.
+**Raid entrances** use a red horned portal for Onyxia’s Lair, Hyjal Summit and both outdoor entrances to The Barrow Deeps. Blue portals mark dungeons, including Lower and Upper Blackrock Spire. The raid layer starts with your existing dungeon preferences. Change it independently in **Filters** or **Settings → Layers**.
 
 Dungeon, flight and transport metadata is bundled from OpenMap. Recommended zone levels use valid client data first, then a cited recommendation table. They are guidance ranges, not quest or entry restrictions. Some zones have no client map links. Reveal metadata may not cover every area.
 
