@@ -175,9 +175,12 @@ def extract(input_rows, factions=None, hotfix_rows=()):
                 stats["excludedUnknownOrHostileStarterRelations"] += 1
                 continue
             for instance, point, scripted_spawn in spawns[kind, entry]:
-                quests[qid]["starters"].append(dict(label=names.get((kind, entry), "Quest starter"),
+                starter = dict(label=names.get((kind, entry), "Quest starter"),
                     worldX=point[0], worldY=point[1], instance=instance, faction=faction,
-                    source="snapshot", provenance=kind + "_queststarter/" + kind))
+                    source="snapshot", provenance=kind + "_queststarter/" + kind)
+                if kind == "creature":
+                    starter["npcID"] = entry
+                quests[qid]["starters"].append(starter)
                 if scripted_spawn or (kind, entry) in scripted:
                     quests[qid]["availabilityUnverified"] = True
     for table, r in hotfix_rows:

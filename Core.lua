@@ -6,6 +6,7 @@ local function openMap()
     if ToggleWorldMap then ToggleWorldMap() else A.map:Show() end
 end
 local events=CreateFrame('Frame')
+if A.NPCSightings then A.NPCSightings.Register(events) end
 if InputUtil and InputUtil.IsGamepadUIEnabled then events:RegisterEvent('INPUT_DEVICE_INTERFACE_TRANSITION') end
 for _,event in ipairs({'ADDON_LOADED','PLAYER_LOGIN','PLAYER_ENTERING_WORLD','PLAYER_LEAVING_WORLD','PLAYER_REGEN_ENABLED','DISPLAY_SIZE_CHANGED','UI_SCALE_CHANGED','MAIL_SHOW','TAXIMAP_OPENED','TAXIMAP_CLOSED','TAXI_NODE_STATUS_CHANGED','GOSSIP_SHOW','CONFIRM_BINDER','MAP_EXPLORATION_UPDATED'}) do events:RegisterEvent(event) end
 events:SetScript('OnEvent',function(_,event,name)
@@ -15,6 +16,7 @@ events:SetScript('OnEvent',function(_,event,name)
         if A.Announcements then A.Announcements.Initialize(existing) end
     end
     if not A.db then return end
+    if A.NPCSightings then A.NPCSightings.Capture(event) end
     if event=='PLAYER_LOGIN' then A.wayCommandsReady=true;if A.Flights then A.Flights.WorldChanged(true) end end
     if event=='PLAYER_LOGIN' or event=='ADDON_LOADED' then A.UpdateWayCommand() end
     if event=='PLAYER_LOGIN' or event=='ADDON_LOADED' then A.AttachMap(event=='PLAYER_LOGIN')
@@ -46,6 +48,8 @@ end)
 SLASH_MAPPERLY1='/mapperly'
 SlashCmdList.MAPPERLY=function(msg)
     if not A.db then return end
+    local npcArg=msg:lower():match('^%s*npcs%s*(.-)%s*$')
+    if npcArg and A.NPCSightings then return A.NPCSightings.Command(npcArg) end
     if msg:lower():match('^%s*hdtest%s*$') and A.HDTest then return A.HDTest.Open() end
     if msg=='report' then return A.RouteReport.Open() end
     local mapReport=msg:match('^%s*mapreport%s*(.-)%s*$')

@@ -71,7 +71,29 @@ end
 local function notify(changed)
     if A.RefreshFlightPinStates then A.RefreshFlightPinStates() end
     if A.NavigationSettings then A.NavigationSettings.Sync() end
-    if changed and A.Navigation and A.Navigation.OnFlightsChanged then A.Navigation.OnFlightsChanged() end
+    if changed and not (A.Journey and A.Journey.paused) and A.Navigation and A.Navigation.OnFlightsChanged then A.Navigation.OnFlightsChanged() end
+end
+-- Only the flight being boarded (or its final walking approach) is eligible.
+-- Remember that leg across the one-frame map retry, never a taxi slot.
+local requestedFlight
+local function plannedFlight()
+    local J,N=A.Journey,A.Navigation
+    if not A.db or not A.db.autoTakeFlights or not A.db.useFlights or not F.worldReady then return end
+    if not J or not J.active or J.paused or not N or not N.target or N.pending or N.deferredRoutingTarget then return end
+    if (J.transportState and J.transportState.flightSeen) or F.OnTaxi()~=false then return end
+    if type(TakeTaxiNode)~='function' or InCombatLockdown() or IsShiftKeyDown() then return end
+    local leg=J.Leg()
+    if leg and leg.kind=='walk' then leg=J.active.legs[J.legIndex+1] end
+    local row=leg and leg.transport
+    if row and row.kind=='flight' and not row.previewOnly then return row end
+end
+local function takeFlight(flight,slot,fare)
+    if not slot or not fare or flight~=plannedFlight() then return false end
+    local money=F.Money()
+    if not money or fare>money or (flight.fare and fare>flight.fare) then return false end
+    -- A request is not proof of takeoff. Guide still waits for UnitOnTaxi.
+    local ok,result=pcall(TakeTaxiNode,slot)
+    return ok and not secret(result) and result~=false
 end
 function F.Collect()
     if not F.open then return false end
@@ -83,7 +105,7 @@ function F.Collect()
     if secret(rows) or type(rows)~='table' then return false end
     local slots,ambiguous,valid={}, {}, {};local current;local count=0
     for _,row in pairs(rows) do
-        count=count+1;if count>512 then break end
+        count=count+1;if count>512 then return false end
         if not secret(row) and type(row)=='table' and not secret(row.isMapLayerTransition) and not row.isMapLayerTransition and id(row.nodeID) and number(row.state) and (row.state==0 or row.state==1 or row.state==2) then
             valid[#valid+1]=row
             if row.state==0 then if current and current~=row.nodeID then return false end;current=row.nodeID end
@@ -96,15 +118,24 @@ function F.Collect()
     if not current then return false end
     for slot in pairs(ambiguous) do slots[slot]=nil end
     F.source=current;F.sessionGUID=guid
+    local flight=requestedFlight
+    requestedFlight=nil;F.driver:Hide()
+    if flight and (flight.fromNodeID~=current or flight.characterGUID~=guid) then flight=nil end
+    local destination,slot,price
     local changed=false
     c.offers[current]=type(c.offers[current])=='table' and c.offers[current] or {}
     local offers=c.offers[current]
     for _,row in ipairs(valid) do
+        if flight and row.nodeID==flight.toNodeID then
+            if destination then flight=nil end -- conflicting rows, leave selection manual
+            destination=row
+        end
         if row.state==0 or row.state==1 then if not c.nodes[row.nodeID] then c.nodes[row.nodeID]=true;changed=true end end
         if row.state==2 and offers[row.nodeID] then offers[row.nodeID]=nil;changed=true end
         if row.state==1 and id(row.slotIndex) and slots[row.slotIndex]==row.nodeID then
             local fare=call(TaxiNodeCost,row.slotIndex)
             if not number(fare) or fare<0 or fare%1~=0 or fare>10000000000 then fare=nil end
+            if row==destination then slot,price=row.slotIndex,fare end
             local hops={current};local seen={[current]=true};local complete=true;local routes=call(GetNumRoutes,row.slotIndex)
             if not number(routes) or routes<1 or routes>64 or routes%1~=0 then complete=false else
                 for i=1,routes do
@@ -123,14 +154,22 @@ function F.Collect()
         end
     end
     local force=F.forceReplan;F.forceReplan=nil
-    notify(changed or force);return true
+    -- A forced replan here could replace the route before takeoff is visible.
+    local requested=flight and takeFlight(flight,slot,price)
+    notify(not requested and (changed or force));return true
 end
 function F.Opened()
+    if F.open then return F.Collect() end
     F.open=true;F.source=nil;F.sessionGUID=nil;F.forceReplan=true
-    local ok=F.Collect();F.retry=not ok
+    requestedFlight=plannedFlight()
+    local ok=F.Collect()
+    if not ok and F.open then F.driver:Show() end
     return ok
 end
-function F.Closed() F.open=false;F.retry=false;F.source=nil;F.sessionGUID=nil;F.forceReplan=nil end
+function F.Closed()
+    F.open=false;F.source=nil;F.sessionGUID=nil;F.forceReplan=nil
+    requestedFlight=nil;F.driver:Hide()
+end
 function F.WorldChanged(ready) F.worldReady=ready;F.worldGeneration=(F.worldGeneration or 0)+1;if not ready then F.Closed() end end
 function F.OnTaxi()
     local v=call(UnitOnTaxi,'player')
@@ -261,9 +300,15 @@ function F.Guide(leg,p,state)
         return nil,state.interrupted and 'Flight ended early. Updating the journey...' or 'Checking landing position...'
     end
     local aim=A.Transports.Aim(row.board,p.mapID)
+    if not F.open and A.db.autoTakeFlights and A.db.useFlights then
+        return aim,'Right-click the flight master to fly to '..row.toName..'. Hold Shift to choose manually.'
+    end
     return aim,'Speak to the flight master; choose '..row.toName..' in the flight window.'
 end
 F.driver=CreateFrame('Frame',nil,UIParent);F.driver:SetSize(1,1);F.driver:EnableMouse(false)
+F.driver:Hide()
 F.driver:SetScript('OnUpdate',function()
-    if F.retry and F.open then F.retry=false;F.Collect() end
+    F.driver:Hide()
+    if F.open then F.Collect() end
+    requestedFlight=nil
 end)

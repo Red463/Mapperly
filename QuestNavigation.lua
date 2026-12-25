@@ -127,7 +127,8 @@ function Q.Locations(id)
         if kind=='turnin' and row.faction and row.faction~='AH' and row.faction~=side then allowed=false end
         if allowed then
             local label=text(row.label) or (kind=='turnin' and 'Turn in quest' or 'Quest objective')
-            add(Q.Project(row),kind,label,'snapshot',row.objectiveID,kind=='objective' and (not row.objectiveID or progress[row.objectiveID]==nil))
+            local seen=row.npcID and A.NPCSightings and A.NPCSightings.Find(row.npcID,row.worldX,row.worldY,row.instance,side)
+            add(Q.Project(seen or row),kind,label,seen and 'observed' or 'snapshot',row.objectiveID,kind=='objective' and (not row.objectiveID or progress[row.objectiveID]==nil))
         end
     end
     if #result==0 then return result,'No verified location is available for this quest. Your current navigation is unchanged.' end

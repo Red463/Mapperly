@@ -10,6 +10,9 @@ l.execute("""
 A.InitStore({preferRoads=true,roadPreferenceStrength=3});UnitFactionGroup=function()return 'Alliance'end;UnitClass=function()return 'Warrior','WARRIOR',1 end
 local start=assert(A.Terrain.Approach({mapID=1431,x=.826,y=.575},30))
 A.Journey.PlayerPosition=function()return start end
+for _,pin in ipairs(A.NearestServices.Candidates('inn',{mapID=1423,x=.718,y=.485})) do
+ assert(pin.name~='Jessica Chambers','nearest inn must skip the missing chapel spawn')
+end
 local spire=false
 for _,pin in ipairs(A.NearestServices.Candidates('dungeon',start)) do
  assert(not pin.name:find("Zul'Gurub",1,true) and not pin.name:find('Molten Core',1,true) and

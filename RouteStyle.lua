@@ -36,6 +36,7 @@ function S.Completed(plan,i)
     return current~=nil and i<current
 end
 function S.Kind(plan,i)
+    if plan.finalApproach or plan.finalPin and i==#plan.points then return 'approach' end
     if S.Completed(plan,i) then return 'completed' end
     if plan.points[i].transport or plan.points[i+1].transport then return 'transport' end
     return 'ahead'
@@ -194,14 +195,14 @@ local function paintStroke(line,parent,anchor,ax,ay,bx,by,color,edgeColor,width,
     edge:Show();line:Show()
 end
 
-local function stroke(base,pool,parent,ax,ay,bx,by,gaps,used,anchor,color,edgeColor,width)
+local function stroke(base,pool,parent,ax,ay,bx,by,gaps,used,anchor,color,edgeColor,width,unit)
     local pieces=S.Pieces(ax,ay,bx,by,gaps)
     base:Hide()
     if base.routeCasing then base.routeCasing:Hide() end
     for i,piece in ipairs(pieces) do
         local line=base
         if i>1 then used=used+1;line=pool[used];if not line then line=parent:CreateLine(nil,'OVERLAY');pool[used]=line end end
-        paintStroke(line,parent,anchor,piece[1],piece[2],piece[3],piece[4],color,edgeColor,width,1.5)
+        paintStroke(line,parent,anchor,piece[1],piece[2],piece[3],piece[4],color,edgeColor,width,1.5*(unit or 1),unit)
     end
     return used
 end
@@ -279,6 +280,13 @@ function S.Render(segments,markers,fragments,parent,options)
                 at=at+dotPeriod
             end
             phase=(phase+s.length)%dotPeriod
+        elseif s.kind=='approach' then
+            -- Fit whole dashes to the clipped segment so both ends stay visible.
+            local count=math.min(64,math.max(1,math.floor(s.length/(mini and 10 or 13*unit)+.5)))
+            local period=s.length/(count-.4)
+            for i=1,count-1 do s.gaps[i]={(i-.4)*period,i*period} end
+            usedFragments=stroke(s.base,fragments,parent,s[1],s[2],s[3],s[4],s.gaps,
+                usedFragments,options.anchor,aheadColor,ink,strokeWidth,unit)
         elseif unit then
             local completed=s.kind=='completed'
             local color,edgeColor=completed and completedColor or aheadColor,completed and fadedInk or ink

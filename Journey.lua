@@ -11,7 +11,7 @@ local function endpoints(start,goal,options)
     local a,b=point(start),point(goal)
     if not a or not b then return nil,'Invalid walking route coordinates.' end
     local zone=A.Terrain.Zone(a.mapID)
-    if not zone or not A.Terrain.Zone(b.mapID) then return nil,'Terrain coverage is unavailable for this map.' end
+    if not zone or not A.Terrain.Zone(b.mapID) then return nil,'Terrain coverage is unavailable for this map.','unmapped' end
     if a.mapID~=b.mapID and not A.TravelNetwork then return nil,'Walking network is unavailable.' end
     local boarding=A.Flights and A.Flights.ContextValid(options and options.boardingContext,a)
     local cityStart=A.CityNavigation and A.CityNavigation.Supports(a,options)
@@ -21,7 +21,7 @@ local function endpoints(start,goal,options)
         return nil,'Your bridge elevation cannot be confirmed here. Step onto a bank before planning a new route.'
     end
     if not boarding and not cityStart and not A.Terrain.Segment(a,a) and not (A.Structures and A.Structures.Access(a,live)) then
-        return nil,'Your starting position is blocked or outside mapped walking terrain.'
+        return nil,'Your starting position is blocked or outside mapped walking terrain.','blockedStart'
     end
     if not cityGoal and not A.Terrain.Segment(b,b) and not (A.Structures and A.Structures.Access(b,false)) then
         return nil,'The destination is blocked or outside mapped walking terrain.', 'blockedGoal'
@@ -46,7 +46,9 @@ local function plan(start,goal,options)
     local progress=A.PlanningJob and A.PlanningJob.Progress();local before=progress and progress.cells or 0
     local directCells=0
     local points,distance
+    local checkpoint=A.PlanningJob and A.PlanningJob.IsAutomatic and A.PlanningJob.IsAutomatic() and A.Terrain.Checkpoint
     if not (A.TravelNetwork and A.TravelNetwork.SeparateGround and A.TravelNetwork.SeparateGround(a,b)) then
+        if checkpoint then checkpoint() end
         points,distance=A.Terrain.Path(a,b,{maxExpansions=math.min(262144,networkOptions.maxWalkingCells or 262144),preferRoads=preferRoads,roadPreferenceStrength=strength,yield=function(count)
             directCells=count
             if A.Terrain.Checkpoint then A.Terrain.Checkpoint() end
@@ -68,10 +70,12 @@ local function plan(start,goal,options)
     if not points then
         return nil,distance=='budget' and 'Route search reached its limit. Try a closer waypoint.' or 'No walking connection was found through the available terrain.'
     end
+    if checkpoint then checkpoint() end
     if A.TravelNetwork and A.TravelNetwork.CanImproveWithStructure and A.TravelNetwork.CanImproveWithStructure(a,b,distance,points) then
         networkOptions.candidatePoints=points;networkOptions.candidateDistance=distance
         return A.TravelNetwork.Plan(a,b,networkOptions)
     end
+    if checkpoint then checkpoint() end
     local transports=not networkOptions.walkingOnly and A.Transports and A.Transports.Edges(networkOptions) or {}
     if #transports>0 and distance>A.Transports.MinimumSeconds(transports)*speed and
         (not A.TravelNetwork.CanImproveWithTransport or A.TravelNetwork.CanImproveWithTransport(a,b,transports,speed,distance)) then
@@ -146,7 +150,7 @@ function J.DirectPlan(candidate)
     end
     if wi~=instance then return nil,'Direct guidance waits until you reach the destination continent or instance.' end
     local length=math.sqrt((wx-px)^2+(wy-py)^2)
-    return {kind='direct',name=candidate.name or 'Destination',distance=length,estimatedSeconds=length/7,coverage='not checked',
+    return {kind='direct',finalApproach=candidate.finalApproach,name=candidate.name or 'Destination',distance=length,estimatedSeconds=length/7,coverage='not checked',
         points={{worldX=px,worldY=py,instance=instance},{worldX=wx,worldY=wy,instance=wi}},
         legs={{kind='direct',name='Head towards '..(candidate.name or 'destination')}}}
 end
@@ -160,19 +164,30 @@ function J.PlayerPosition()
     local result=readable and point({mapID=map,x=x,y=y})
     return result,result and nil or 'Player position is unavailable.'
 end
-local function nearbyDestination(start,candidate)
+local function approachPlan(start,candidate,options)
     local goal=point(candidate)
-    if start.mapID~=goal.mapID or not A.WalkingRegions then return end
-    local region=A.WalkingRegions.Get(start)
+    -- Region IDs are local to a zone. For another zone try its main ground
+    -- region, then require the normal planner to prove the whole connection.
+    local region=1
+    if start.mapID==goal.mapID then region=A.WalkingRegions.Get(start) end
     if not region or region<=0 then return end
-    local near,_,distance=A.Terrain.Approach(goal,80,nil,region)
-    if near then
-        near.name=(candidate.name or 'Destination'):sub(1,109)..' (approach)'
-        near.walkingOnly=candidate.walkingOnly
-        return near,distance
-    end
+    A.PlanningJob.Report('Finding a walkable approach')
+    local near,_,distance=A.Terrain.Approach(goal,300,nil,region)
+    if not near or not distance then return end
+    near.name=(candidate.name or 'Destination'):sub(1,109)..' (approach)'
+    local plan,why=J.Plan(start,near,options)
+    if not plan then return nil,why end
+    -- Keep the unverified bearing out of the terrain path and its caches.
+    plan.finalPin=goal
+    plan.name=candidate.name or 'Destination'
+    plan.approachDistance=distance
+    plan.distance=plan.distance+distance
+    plan.estimatedSeconds=plan.estimatedSeconds+distance/7
+    plan.legs[#plan.legs+1]={kind='direct',distance=distance,estimatedSeconds=distance/7,
+        name=string.format('Final approach: %.0f yd straight to the pin',distance)}
+    return plan
 end
-function J.Request(candidate,done,failed,continueJourney)
+function J.Request(candidate,done,failed,continueJourney,automatic)
     if A.Flights and A.Flights.OnTaxi()==true then return nil,'Wait until you land before planning a walking journey.' end
     local start,reason=J.PlayerPosition()
     if not start then return nil,reason end
@@ -184,21 +199,31 @@ function J.Request(candidate,done,failed,continueJourney)
         if projected and A.Terrain.Segment(projected,projected) then start=projected end
     end
     local options={boardingContext=A.Flights and A.Flights.BoardingContext(start),walkingOnly=candidate.walkingOnly,liveStart=true}
-    local routeGoal,approachDistance=candidate,nil
     local a,b,detail=endpoints(start,candidate,options)
-    if not a then
-        if detail~='blockedGoal' then return nil,b,start end
-        routeGoal,approachDistance=nearbyDestination(start,candidate)
-        if not routeGoal then return nil,b,start end
-    end
+    if not a and (detail~='blockedGoal' or not A.WalkingRegions) then return nil,b,start,detail end
+    local approachFailed
     A.PlanningJob.Start(function()
-        local plan,why=J.Plan(start,routeGoal,options)
-        if plan then plan.approachDistance=approachDistance end
-        return plan,why
-    end,done,failed,candidate,start)
+        local reason=b
+        if a then
+            local plan,why=J.Plan(start,candidate,options)
+            -- Give structures and transport a chance to reach a separate
+            -- island exactly before falling back to a bearing across the gap.
+            if plan or budgetFailure(why) or not (A.TravelNetwork and A.TravelNetwork.SeparateGround
+                and A.TravelNetwork.SeparateGround(a,b)) then return plan,why end
+            reason=why
+        end
+        local plan,why=approachPlan(start,candidate,options)
+        if plan then return plan end
+        approachFailed=true
+        return nil,why or reason
+    end,done,function(why)
+        if failed then failed(why,approachFailed and 'blockedGoal' or nil) end
+    end,candidate,start,automatic)
     return true
 end
+local remainingByPoint
 function J.Install(plan)
+    remainingByPoint=nil
     J.active=plan;J.index=math.min(2,#plan.points);J.paused=false;J.legIndex=plan.multiZone and 1 or nil;J.crossing=false;J.inStructure=nil;J.structureIndex=nil;J.transportState=nil;J.transportMessage=nil
     -- A journey may begin exactly at a structure entry. Keep its one-point
     -- approach leg active so Update enters the certified floor follower.
@@ -245,7 +270,7 @@ function J.Prepare(position)
     local leg=J.Leg();local floorFinished=not J.inStructure or not leg.exitPath or (J.structureIndex or 2)>=#leg.exitPath
     -- A zone change can happen halfway through a tunnel. Keep following its
     -- floor until the player reaches the landing on the next walking leg.
-    if nextLeg and floorFinished and p.mapID==nextLeg.mapID and (J.crossing or not sameMap) and
+    if nextLeg and nextLeg.kind~='direct' and floorFinished and p.mapID==nextLeg.mapID and (J.crossing or not sameMap) and
        (J.crossing and not sameMap and not leg.exitPath or A.TravelNetwork.Distance(p,nextLeg.points[1])<=8) then
         J.inStructure=J.Leg().exitStructure
         J.legIndex=J.legIndex+1;J.index=nextLeg.first;J.crossing=false
@@ -363,6 +388,8 @@ function J.Update(position,keepGuidance)
     end
     local p=J.RoutePosition(position)
     if not p then return nil,'Return to the route zone or replan from here' end
+    -- A player can reach the pin manually without touching the handoff cell.
+    if plan.finalPin and p.mapID==plan.finalPin.mapID and distance(p,plan.finalPin)<=10 then return nil,'arrived' end
     J.ReleaseAccessStructure(p)
     if J.crossing then
         local leg=J.Leg()
@@ -395,7 +422,7 @@ function J.Update(position,keepGuidance)
             return leg.exitPath and A.Structures.Aim(J.Current(),p.mapID) or leg.exitAim
         end
         if not nextPoint then
-            if outsideMask or A.Terrain.Segment(p,target) then return nil,'arrived' end
+            if outsideMask or A.Terrain.Segment(p,target) then return nil,plan.finalPin and 'finalApproach' or 'arrived' end
             break
         end
         if not outsideMask and not A.Terrain.Segment(p,nextPoint) then break end
@@ -436,16 +463,23 @@ function J.ConfirmTransportArrival(position)
 end
 function J.Remaining(position)
     if J.Leg() and J.Leg().kind=='transport' then
-        local total=0;for i=J.legIndex+1,#J.active.legs do if J.active.legs[i].kind=='walk' then total=total+J.active.legs[i].distance end end
+        local total=J.active.approachDistance or 0;for i=J.legIndex+1,#J.active.legs do if J.active.legs[i].kind=='walk' then total=total+J.active.legs[i].distance end end
         return total
     end
     local p=J.RoutePosition(position);local target=J.Current()
     if not p or not target or target.mapID and p.mapID~=target.mapID then return 0 end
-    local total=distance(p,target)
     local leg=J.Leg();local at=J.crossing and leg and leg.exitPath and leg.corridorStart+J.structureIndex-1 or J.index+(J.crossing and 1 or 0)
-    for i=at,#J.active.points-1 do
-        local a,b=J.active.points[i],J.active.points[i+1]
-        if not a.transport and not b.transport and not b.breakBefore then total=total+distance(a,b) end
+    -- Installed routes have fixed bends. Only the distance from the player
+    -- to the current target changes between navigation ticks.
+    local points=J.active.points
+    if not remainingByPoint or not remainingByPoint[at] then
+        local tail=0
+        remainingByPoint={[#points]=0}
+        for i=#points-1,at,-1 do
+            local a,b=points[i],points[i+1]
+            if not a.transport and not b.transport and not b.breakBefore then tail=tail+distance(a,b) end
+            remainingByPoint[i]=tail
+        end
     end
-    return total
+    return distance(p,target)+(remainingByPoint[at] or 0)+(J.active.approachDistance or 0)
 end

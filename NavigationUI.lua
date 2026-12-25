@@ -52,8 +52,8 @@ local function build()
     local function start()
         local p = read(f)
         if not p then return end
-        local ok, reason = A.Navigation.ToPin(p)
-        if ok then f:Hide() else f.error:SetText(reason or 'Unable to navigate here.') end
+        local ok, reason, offered = A.Navigation.ToPin(p)
+        if ok or offered then f:Hide() else f.error:SetText(reason or 'Unable to navigate here.') end
     end
     f.start = U.Action(entry, 'Start', 10, 120, 145, start)
     f.save = U.Action(entry, 'Save', 161, 120, 145, function()
@@ -74,8 +74,9 @@ local function build()
             local p = read(f)
             if not p then return end
             f.status:SetText('Planning route...')
-            local ok, reason = A.JourneyView.Preview(p)
-            if not ok then f.status:SetText(''); f.error:SetText(reason or 'Unable to preview route.') end
+            local ok, reason, offered = A.JourneyView.Preview(p)
+            if offered then f.status:SetText(''); f.error:SetText('')
+            elseif not ok then f.status:SetText(''); f.error:SetText(reason or 'Unable to preview route.') end
         end)
         f.journey = U.Action(entry, 'Active journey', 161, 151, 145, A.JourneyView.OpenCurrent)
     end
@@ -135,8 +136,8 @@ local function build()
                     select('entry')
                 end)
                 row.go = U.Action(row, 'Go', 96, 33, 76, function()
-                    local ok, reason = A.Navigation.ToPin(row.record)
-                    if ok then f:Hide() else f.status:SetText(reason) end
+                    local ok, reason, offered = A.Navigation.ToPin(row.record)
+                    if ok or offered then f:Hide() else f.status:SetText(reason) end
                 end)
                 row.remove = U.Action(row, 'Remove', 177, 33, 96, function()
                     if f.page == 'saved' then A.Destinations.Remove(row.record) else A.Destinations.Save(row.record) end

@@ -2,10 +2,12 @@
 local _,A=...
 local R={lines={},directions={},fragments={}};A.MinimapRoute=R
 local function number(v) return not (issecretvalue and issecretvalue(v)) and type(v)=='number' and v==v and math.abs(v)<math.huge end
-function R.Project(wx,wy,px,py,radius,width,height,facing)
+local function project(wx,wy,px,py,radius,width,height,c,s)
     local east,north=px-wx,wy-py -- HBD's horizontal world axis increases west.
-    local c,s=math.cos(facing),math.sin(facing)
     return (east*c+north*s)/radius*width/2,(-east*s+north*c)/radius*height/2
+end
+function R.Project(wx,wy,px,py,radius,width,height,facing)
+    return project(wx,wy,px,py,radius,width,height,math.cos(facing),math.sin(facing))
 end
 function R.Clip(x1,y1,x2,y2,width,height,shape)
     local rx,ry=width*.47,height*.47
@@ -44,6 +46,9 @@ local function arrowGap(x1,y1,x2,y2)
     if hi<1 then pieces[#pieces+1]={x1+dx*hi,y1+dy*hi,x2,y2} end
     return pieces
 end
+-- Cache only successful zone conversions for fixed walking points. Native
+-- world positions and the player's live bearing still update on every tick.
+local worldByPoint=setmetatable({},{__mode='k'})
 function R.Update()
     local style=A.RouteStyle
     style.HideLines(R.lines);style.HideLines(R.fragments);style.Hide(R.directions)
@@ -102,12 +107,19 @@ function R.Update()
     local progress=A.RouteProgress
     local active,fraction=progress.Split(plan,hbd,px,py,instance)
     local current=active or progress.Segment(plan)
+    local c,s=math.cos(facing),math.sin(facing)
+    local rx,ry=width*.47,height*.47
     local x1,y1
-    for j,point in ipairs(plan.points) do
-        local wx,wy,wi=progress.World(point,hbd)
+    for j=1,#plan.points+(plan.finalPin and 1 or 0) do
+        local point=plan.points[j] or plan.finalPin
+        local wx,wy,wi=progress.World(point,hbd,worldByPoint)
         local x2,y2
-        if wi==instance then x2,y2=R.Project(wx,wy,px,py,radius,width,height,facing) end
-        if x1 and x2 and not point.breakBefore then
+        if wi==instance then x2,y2=project(wx,wy,px,py,radius,width,height,c,s) end
+        -- Skip styling and clipping when both ends lie beyond the same edge.
+        -- Opposite offscreen ends can still cross the visible minimap.
+        if x1 and x2 and not point.breakBefore and not (
+            x1 < -rx and x2 < -rx or x1 > rx and x2 > rx or
+            y1 < -ry and y2 < -ry or y1 > ry and y2 > ry) then
             local i=j-1
             if i==active and fraction>0 then
                 local x=x1+(x2-x1)*fraction;local y=y1+(y2-y1)*fraction

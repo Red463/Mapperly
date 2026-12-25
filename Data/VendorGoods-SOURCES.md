@@ -1,6 +1,6 @@
 # Vendor goods
 
-The directory contains 12,418 regular vendor/item pairs for 892 of Mapperly’s 931 distinct outdoor merchant NPCs. Items are stored once by ID, with a category, an English name and a native client icon file ID. Merchants with no matched stock remain available by NPC name. Of 1,564 distinct items in the filtered stock, 1,485 had a match with all three fields.
+The directory contains 12,406 regular vendor/item pairs for 891 of Mapperly’s 930 distinct outdoor merchant NPCs. Items are stored once by ID, with a category, an English name and a native client icon file ID. Merchants with no matched stock remain available by NPC name. Of 1,564 distinct items in the filtered stock, 1,485 had a match with all three fields.
 
 ## Sources
 

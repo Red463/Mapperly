@@ -555,7 +555,7 @@ function mapping:GetZoneCoordinatesFromWorldInstance(east,north,instance,map)
  if x>=0 and x<=1 and y>=0 and y<=1 then return x,y end
 end
 LibStub=function() return mapping end
-assert(#A.BundledServices==165)
+assert(#A.BundledServices==164)
 A.LoadServices()
 local inn,mail=0,0
 for _,p in ipairs(A.ServicePins[1431]) do

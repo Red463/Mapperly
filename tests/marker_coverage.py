@@ -37,6 +37,7 @@ end
 local function flight(map,id) return find(map,'flight','flightNodeID',id) end
 for _,faction in ipairs({'Alliance','Horde'}) do
     side,class=faction,'MAGE'
+    assert(not find(1423,'inn','id',16256),'unconfirmed chapel innkeeper must not be advertised')
     local mask=side=='Alliance' and 1 or 2
     local count=0
     for id,node in pairs(A.FlightData.nodes) do
@@ -70,6 +71,11 @@ for _,faction in ipairs({'Alliance','Horde'}) do
     end
 end
 side='Alliance'
+-- A later real interaction should still be shown even if the snapshot is stale.
+local chapel={map=1423,x=.718,y=.485,name='Jessica Chambers',category='inn',access='A'}
+table.insert(A.db.observed,chapel)
+assert(find(1423,'inn','name',chapel.name)==chapel)
+table.remove(A.db.observed)
 local firebrew='Innkeeper Firebrew'
 -- A saved interaction in Ironforge is only 3.3 yards from the bundled inn.
 table.insert(A.db.observed,{map=1455,x=.185,y=.518,name=firebrew,category='inn',access='A'})

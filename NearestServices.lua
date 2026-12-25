@@ -50,8 +50,9 @@ function S.Candidates(kind,start)
     if kind=='inn' or kind=='mail' then
         for _,row in ipairs(A.BundledServices or {}) do
             if row.category==kind and type(row.access)=='string' and row.access:find(side,1,true) then
-                local p=project({worldX=row.y,worldY=row.x,instance=row.instance})
-                if p then p.name=row.name;add(p,row.source or 'Snapshot',row.id) end
+                local seen=kind=='inn' and A.NPCSightings and A.NPCSightings.Find(row.id,row.y,row.x,row.instance,side)
+                local p=project(seen or {worldX=row.y,worldY=row.x,instance=row.instance})
+                if p then p.name=row.name;add(p,seen and 'Observed' or row.source or 'Snapshot',row.id) end
             end
         end
     elseif kind=='flight' then

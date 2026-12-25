@@ -44,10 +44,11 @@ function A.NavigateCommand(message)
     local map
     if A.map and A.map:IsShown() then map=A.map:GetMapID()
     elseif C_Map and C_Map.GetBestMapForUnit then map=C_Map.GetBestMapForUnit('player') end
-    local ok,reason=A.Navigation.Start(map,x,y,name)
+    local ok,reason,offered=A.Navigation.Start(map,x,y,name)
+    if offered then return end
     if not ok then A.Print(reason);return end
     local target=A.Navigation.target
-    if target then A.Print(string.format('Navigating to %s: %s (%.2f, %.2f).',target.zone,target.name,target.x*100,target.y*100)) end
+    if target and not A.Navigation.pending then A.Print(string.format('Navigating to %s: %s (%.2f, %.2f).',target.zone,target.name,target.x*100,target.y*100)) end
     return true
 end
 wayHandler=function(message,editBox)

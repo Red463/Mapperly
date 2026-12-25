@@ -73,8 +73,10 @@ function A.InitStore(raw)
     db.allowSwimming=true
     if type(db.rememberJourney)~='boolean' then db.rememberJourney=true end
     db.roadPreferenceStrength=math.floor(A.Number(db.roadPreferenceStrength,1,5,3)+.5)
-    for _,key in ipairs({'useBoats','useZeppelins','useAirships','useFlights','useTrams','useLifts'}) do if type(db[key])~='boolean' then db[key]=true end end
+    for _,key in ipairs({'useBoats','useZeppelins','useAirships','useFlights','autoTakeFlights','useTrams','useLifts'}) do if type(db[key])~='boolean' then db[key]=true end end
     if type(db.flightKnowledge)~='table' then db.flightKnowledge={} end
+    if type(db.recordNPCs)~='boolean' then db.recordNPCs=true end
+    if A.NPCSightings then A.NPCSightings.Initialize(db) end
     for k,v in pairs(defaults) do
         if type(v)=='boolean' then if type(db[k])~='boolean' then db[k]=v end end
     end
@@ -169,6 +171,7 @@ function A.SameServiceLocation(a,b,discovery)
     return math.abs(dx)<=.003 and math.abs(dy)<=.003
 end
 function A.Observe(category,name)
+    if category~='mail' and A.db.recordNPCs==false then return end
     if not C_Map or not C_Map.GetBestMapForUnit or not C_Map.GetPlayerMapPosition then return end
     local map=C_Map.GetBestMapForUnit('player');if not map then return end
     local v=C_Map.GetPlayerMapPosition(map,'player');if not v then return end

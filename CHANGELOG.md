@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.21 - 2026-12-25
+
+- Smart routing can guide you to reachable ground within 300 yards of a blocked pin, then switch to a straight-line final approach. Both maps show the last stretch with dashes.
+- If no suitable approach is available, you can choose straight-line guidance for one trip. Cancel keeps your current route.
+- Shared dungeon markers now list each wing on its own row with the level range alongside it.
+- Mapperly remembers NPC locations when you interact with them. Nearby services and quest pickups and turn-ins can use those personal sightings.
+- Recording is on by default. Turn it off under Display > My Location. Use /mapperly npcs to check recording status.
+- Planned flights can depart automatically when you open the flight map. Hold Shift to choose manually.
+- Removed the unconfirmed Jessica Chambers inn and vendor at Light's Hope Chapel.
+
 ## 1.2.20 - 2026-12-19
 
 - Zone and continent maps now show raid icons only for Onyxia's Lair, Hyjal Summit and The Barrow Deeps. Both outdoor entrances to The Barrow Deeps remain visible.

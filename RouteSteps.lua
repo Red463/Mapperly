@@ -89,6 +89,7 @@ function R.Refresh()
     local destination=label((target or pending).name)
     local status=J and J.paused and 'Paused' or pending and (target and 'Updating route...' or 'Planning route...') or N.deferredRoutingTarget and 'New route queued until landing' or ''
     local instruction=plan and label(leg and leg.name) or target and 'Straight-line guidance to the destination' or 'Planning route...'
+    if target and target.finalApproach and not plan then instruction='Final approach: follow the arrow to your pin' end
     if plan and instruction=='' then instruction='Follow the route to the destination' end
     if leg and leg.kind=='transport' and J.transportMessage then instruction=J.transportMessage end
     if J and J.crossing then instruction='Continue through the zone crossing' end

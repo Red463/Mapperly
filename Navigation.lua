@@ -24,7 +24,8 @@ function N.Parse(x,y)
 end
 local function library() return LibStub and LibStub('HereBeDragons-2.0',true) end
 local function refresh()
-    if A.map and A.RefreshPins then A.RefreshPins() end
+    -- Map.OnShow rebuilds the pins when the player opens the map again.
+    if A.map and A.RefreshPins and A.map:IsShown() then A.RefreshPins() end
     if A.UpdateButtonStates then A.UpdateButtonStates() end
     if A.JourneyView then A.JourneyView.Refresh() end
     if A.MinimapRoute then A.MinimapRoute.Update() end
@@ -108,10 +109,23 @@ local function activate(candidate,plan)
     N.Tick();refresh()
     if A.RouteSteps then A.RouteSteps.Refresh() end
 end
-function N.RejectRequest(candidate,reason,options,start)
+function N.ShowFailure(id,candidate,reason,detail,preview)
+    local direct
+    if (detail=='blockedGoal' or detail=='blockedStart' or detail=='unmapped') and A.Journey.DirectPlan(candidate) then
+        direct=function()
+            if preview then return A.JourneyView.Preview(candidate,'direct') end
+            local plan,why=A.Journey.DirectPlan(candidate)
+            if not plan then return N.RejectRequest(candidate,why) end
+            return N.Start(candidate.map,candidate.x*100,candidate.y*100,candidate.name,{mode='direct'})
+        end
+    end
+    return A.PlanningStatus.Failed(id,candidate,reason,direct,preview)
+end
+function N.RejectRequest(candidate,reason,options,start,detail)
     if A.RouteReport then A.RouteReport.RecordRequest(candidate,reason,start) end
     if candidate and A.PlanningStatus and not (options and options.automatic) then
-        A.PlanningStatus.Failed(nil,candidate,reason)
+        local offered=N.ShowFailure(nil,candidate,reason,detail,options and options.preview)
+        return nil,reason,offered
     end
     return nil,reason
 end
@@ -146,7 +160,7 @@ function N.Start(map,x,y,name,options)
     end
     if A.Journey and (options and options.mode or A.db.navigationMode)~='direct' then
         local statusID
-        local accepted,reason,start=A.Journey.Request(candidate,function(plan)
+        local accepted,reason,start,detail=A.Journey.Request(candidate,function(plan)
             if A.Flights and A.Flights.OnTaxi()==true then
                 N.pending=nil;N.autoReplan=nil
                 if not (options and options.automatic) then N.deferredRoutingTarget=candidate end
@@ -155,15 +169,21 @@ function N.Start(map,x,y,name,options)
             end
             activate(candidate,plan)
             if statusID and A.PlanningStatus then A.PlanningStatus.Ready(statusID,candidate,plan) end
-        end,function(why)
+        end,function(why,kind)
             N.pending=nil;N.autoReplan=nil
             if options and options.sessionResume and A.JourneySession then A.JourneySession.Intent() end
-            if options and options.automatic then N.recoveryError=why else N.planningError=why;if A.Print then A.Print(why) end end
-            if not N.target and N.frame then waiting(why or 'No walking route found') end
-            if statusID and A.PlanningStatus then A.PlanningStatus.Failed(statusID,candidate,why) end
+            local offered=statusID and A.PlanningStatus and N.ShowFailure(statusID,candidate,why,kind)
+            if offered then
+                if not N.target and N.frame then N.frame:Hide() end
+            elseif options and options.automatic then N.recoveryError=why
+            else
+                N.planningError=why
+                if A.Print then A.Print(why) end
+                if not N.target and N.frame then waiting(why or 'No walking route found') end
+            end
             refresh()
-        end,options and options.continueJourney)
-        if not accepted then return N.RejectRequest(candidate,reason,options,start) end
+        end,options and options.continueJourney,options and options.automatic)
+        if not accepted then return N.RejectRequest(candidate,reason,options,start,detail) end
         intent(options)
         N.pending=candidate;N.autoReplan=options and options.automatic or nil;N.planningError=nil;N.deferredRoutingTarget=nil;N.Build()
         if not N.autoReplan and A.RouteRecovery then A.RouteRecovery.Clear() end
@@ -184,9 +204,9 @@ function N.ToPin(pin)
         pin=current
     end
     if not A.ValidPin(pin) then return nil,'This marker has no usable map coordinates.' end
-    local ok,reason=N.Start(pin.map,pin.x*100,pin.y*100,pin.name,{walkingOnly=pin.walkingOnly})
-    if not ok and A.Print then A.Print(reason) end
-    return ok,reason
+    local ok,reason,offered=N.Start(pin.map,pin.x*100,pin.y*100,pin.name,{walkingOnly=pin.walkingOnly})
+    if not ok and not offered and A.Print then A.Print(reason) end
+    return ok,reason,offered
 end
 local function restart(target,options)
     options.walkingOnly=target.walkingOnly
@@ -201,7 +221,7 @@ function N.CancelPlanning()
     N.Tick();refresh()
 end
 function N.Stop(arrived)
-    local approach=arrived and A.Journey and A.Journey.active and A.Journey.active.approachDistance
+    if not arrived and A.PlanningStatus then A.PlanningStatus.ClearOffer() end
     local pending=arrived and not N.autoReplan and N.pending or nil
     if A.PlanningJob and not pending then A.PlanningJob.Cancel() end
     if A.Journey then A.Journey.Clear() end
@@ -212,7 +232,7 @@ function N.Stop(arrived)
     GameTooltip:Hide();refresh()
     if pending then N.Build();waiting('Planning walking route...') end
     if arrived and A.Print then
-        A.Print(approach and string.format('Reached the mapped approach, about %.0f yd from your pin.',approach) or 'Arrived at your navigation destination.')
+        A.Print('Arrived at your navigation destination.')
     end
 end
 local function cancelAutomatic()
@@ -289,6 +309,16 @@ function N.Tick()
             -- Direct guidance updates the HUD immediately. Discard the old journey's bend or arrival.
             if N.target~=target or A.Journey.active~=walking then return end
         end
+        if reason=='finalApproach' then
+            -- Keep the original target and history. Only the guidance changes.
+            cancelAutomatic()
+            A.Journey.Clear()
+            if A.RouteRecovery then A.RouteRecovery.Clear() end
+            target.finalApproach=true
+            N.Tick();refresh()
+            if A.RouteSteps then A.RouteSteps.Refresh() end
+            return
+        end
         -- Boat/lift exits need not coincide with the precomputed shore point.
         -- Rebase from confirmed arrival ground before normal off-route recovery
         -- can mistake that transfer for a detour. Certified piers already join
@@ -333,11 +363,13 @@ function N.Tick()
     if heading==nil then waiting('Direction unavailable');return end
     local f=N.frame
     local following=not not walking
-    journeyLayout(f,walking)
+    journeyLayout(f,walking or target.finalApproach)
     if following then
         local status=A.Journey.transportMessage or (N.autoReplan and 'Updating route' or A.RouteRecovery and A.RouteRecovery.IsOffRoute() and 'Rejoin route' or A.Journey.inStructure and 'Tunnel passage' or A.Journey.crossing and 'Zone crossing' or A.Journey.index<#walking.points and 'Next turn' or walking.approachDistance and 'Approach' or 'Destination')
         f.remaining:SetText(string.format('%s  |  %d yd remaining',status,math.floor(remaining+.5)))
         f.remaining:Show()
+    elseif target.finalApproach then
+        f.remaining:SetText('Final approach');f.remaining:Show()
     else f.remaining:Hide() end
     f.bearing=N.Bearing(dx,dy)
     f.label:SetFontObject('GameFontNormalLarge')
@@ -371,6 +403,7 @@ end
 function N.SetSmartRouting(enabled)
     local mode=enabled and 'terrain' or 'direct'
     if A.db.navigationMode==mode then return true end
+    if A.PlanningStatus then A.PlanningStatus.ClearOffer() end
     local target=N.pending or N.deferredRoutingTarget or N.target
     local leg=A.Journey and A.Journey.Leg()
     A.db.navigationMode=mode

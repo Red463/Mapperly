@@ -19,6 +19,11 @@ URL='https://github.com/Karrz1/TrinityCore/releases/download/forever-tdb-2026-10
 SHA256='373cdca7963927d4d67933032b4b858a811eae0af960d4de4ff19833a88d4f41'
 WORLD='TDB_full_world_forever_2026_10_14.sql'
 HOTFIX='TDB_full_hotfixes_forever_2026_10_14.sql'
+# (NPC entry, creature GUID) in this snapshot only. Keep real discoveries
+# and other spawns eligible. See Data/Services-SOURCES.md for evidence.
+EXCLUDED_SERVICE_SPAWNS = {
+    (16256, 20054188),  # Jessica Chambers, Light's Hope Chapel
+}
 # Reviewed additions to the October snapshot. World north/east match the
 # SQL fields below. See Data/Services-SOURCES.md for evidence per record.
 COMMUNITY_INNS = [
@@ -98,7 +103,9 @@ def build():
         category='inn' if table=='creature' else 'mail';entry=int(r['id'])
         template=templates.get((category,entry))
         if not template: continue
-        if category=='inn' and r.get('npcflag') is not None and not int(r['npcflag'])&65536: continue
+        if category=='inn':
+            if (entry,int(r['guid'])) in EXCLUDED_SERVICE_SPAWNS: continue
+            if r.get('npcflag') is not None and not int(r['npcflag'])&65536: continue
         name,faction=template
         if category=='mail': faction=addons.get(entry,0)
         x,y=number(r,'position_x'),number(r,'position_y')

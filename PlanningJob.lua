@@ -61,11 +61,14 @@ local function record(job,state,result,reason)
 end
 function J.Cancel() if active then record(active,'cancelled') end;active=nil end
 function J.IsRunning() return active~=nil end
+function J.IsAutomatic() return active and active.automatic end
 function J.Checkpoint()
     local job=active
     if not job then return end
     job.checkpoints=job.checkpoints+1
-    if job.checkpoints>=8 or clock()-job.began>=4 then coroutine.yield() end
+    local elapsed=clock()-job.began
+    if job.checkpoints>=8 or elapsed>=job.sliceMS or
+        job.automatic and elapsed<=0 and job.checkpoints>=4 then coroutine.yield() end
 end
 function J.Step()
     local job=active;if not job then return end
@@ -97,10 +100,13 @@ function J.Step()
         elseif job.failed then job.failed(ok and reason or tostring(result)) end
     end
 end
-function J.Start(work,done,failed,target,start)
+function J.Start(work,done,failed,target,start,automatic)
     J.Cancel()
     serial=serial+1
     active={thread=coroutine.create(work),done=done,failed=failed,started=clock(),start=position(start,positionKeys),destination=position(target,destinationKeys),
+        -- Automatic updates run while the player is moving. Bound work even
+        -- if the only available clock stays frozen for the entire frame.
+        automatic=automatic,sliceMS=automatic and .8 or 4,
         progress={id=serial,stage='Preparing route',paths=0,cells=0,lastCells=0,slices=0,workMS=0,peakSliceMS=0}}
     if not frame then
         frame=CreateFrame('Frame',nil,UIParent)

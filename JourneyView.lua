@@ -144,7 +144,7 @@ function V.Refresh(progressOnly)
     V.progressKey=style and style.Key(plan)
     V.progressIndex,V.progressFraction,V.progressPixels=nil,nil,0
     if A.BoatLinks and progressOnly~=true then A.BoatLinks.Update() end
-    if not plan or not A.map or not A.db.showJourneyRoute then return end
+    if not plan or not A.map or not A.map:IsShown() or not A.db.showJourneyRoute then return end
     if #plan.points>2049 then return end -- Never replace omitted bends with unsafe shortcuts.
     local canvas=A.map:GetCanvas()
     if not V.overlay then
@@ -189,8 +189,8 @@ function V.Refresh(progressOnly)
     end
     if A.RouteProgress then V.progressIndex,V.progressFraction=A.RouteProgress.Split(plan) end
     local split=true
-    for i=1,#plan.points-1 do
-        local a,b=plan.points[i],plan.points[i+1]
+    for i=1,#plan.points-1+(plan.finalPin and 1 or 0) do
+        local a,b=plan.points[i],plan.points[i+1] or plan.finalPin
         if not b.breakBefore and not schematic[i] then
             local ax,ay=V.Project(a,map);local bx,by=V.Project(b,map)
             if ax and bx then
@@ -302,19 +302,21 @@ end
 function V.WriteSummary()
     local plan=V.plan
     if plan.kind=='direct' then
-        V.summary:SetText(string.format('%s\nStraight-line distance: %d yd\nSmart routing is off; terrain is not checked.',plan.name or 'Destination',math.floor(plan.distance+.5)))
+        V.summary:SetText(string.format('%s\nStraight-line distance: %d yd\nThis route does not check terrain.',plan.name or 'Destination',math.floor(plan.distance+.5)))
         V.warning:SetText('Straight-line guidance does not avoid obstacles. Start uses your current position.')
     else
-        V.summary:SetText(string.format('%s\nWalking distance: %d yd || About %d min %s\nTerrain coverage: %s',plan.name or 'Destination',math.floor(plan.distance+.5),math.max(1,math.ceil(plan.estimatedSeconds/60)),plan.hasTransports and 'including transport' or 'on foot',plan.coverage or 'unknown'))
+        local distanceLabel=plan.finalPin and 'Total distance' or 'Walking distance'
+        V.summary:SetText(string.format('%s\n%s: %d yd || About %d min %s\nTerrain coverage: %s',plan.name or 'Destination',distanceLabel,math.floor(plan.distance+.5),math.max(1,math.ceil(plan.estimatedSeconds/60)),plan.hasTransports and 'including transport' or 'on foot',plan.finalPin and 'partial' or plan.coverage or 'unknown'))
         local policy=plan.swimmingFallback and (plan.swimmingFallbackReason=='budget' and 'Dry-route search reached its limit; swimming is permitted on this route.' or 'A dry route could not be confirmed; swimming is permitted on this route.') or A.db.avoidSwimming and 'Dry routes are preferred; swimming remains available if needed.' or 'Swimming is allowed.'
         if plan.hasCityGuidance then policy='Indoor city access uses direction markers; follow the walkways. '..policy end
         if plan.hasPortalGuidance then policy='City tram access uses portal bearings; follow the streets to the marker. '..policy end
-        V.warning:SetText(plan.hasTransports and 'Transport estimate includes waiting. Manual boarding and disembarking are required. '..policy or 'Terrain estimate: check obstacles in game. '..policy..' Start replans from your current position.')
+        if plan.finalPin then
+            V.warning:SetText('The dashed final approach ignores obstacles. '..(plan.hasTransports and 'Board and disembark manually. ' or '')..policy)
+        else
+            V.warning:SetText(plan.hasTransports and 'Transport estimate includes waiting. Manual boarding and disembarking are required. '..policy or 'Terrain estimate: check obstacles in game. '..policy..' Start replans from your current position.')
+        end
     end
     local text={}
-    if plan.approachDistance then
-        text[#text+1]=string.format('Route ends %.0f yd from your pin on mapped ground.',plan.approachDistance)
-    end
     for i,leg in ipairs(plan.legs or {}) do
         local row=leg.transport
         local cost=row and row.kind=='flight' and (' ('..A.Flights.Fare(row.fare,row.fareEstimated)..')') or ''
@@ -353,9 +355,9 @@ function V.CancelPreview()
     V.plan=nil;V.candidate=nil;V.followActive=false;V.followDirect=false
     if A.navigationWindow then A.navigationWindow.status:SetText('Routing preference changed.') end
 end
-function V.Preview(candidate)
+function V.Preview(candidate,mode)
     local drawer=A.drawerKey=='navigate' and A.map:IsShown() and 'navigate' or nil
-    if A.db.navigationMode=='direct' then
+    if (mode or A.db.navigationMode)=='direct' then
         local plan,reason=A.Journey.DirectPlan(candidate)
         if not plan then return A.Navigation.RejectRequest(candidate,reason) end
         V.Show(plan,candidate,drawer)
@@ -366,16 +368,16 @@ function V.Preview(candidate)
         return A.Navigation.RejectRequest(candidate,'A route is already being planned. Wait or stop it first.')
     end
     local statusID
-    local accepted,reason=A.Journey.Request(candidate,function(plan)
+    local accepted,reason,start,detail=A.Journey.Request(candidate,function(plan)
         if not drawer or (A.drawerKey==drawer and A.map:IsShown()) then V.Show(plan,candidate,drawer) end
         if statusID and A.PlanningStatus then A.PlanningStatus.Ready(statusID,candidate,plan) end
         if A.navigationWindow then A.navigationWindow.status:SetText('Walking preview ready.') end
-    end,function(reason)
-        A.Print(reason)
-        if statusID and A.PlanningStatus then A.PlanningStatus.Failed(statusID,candidate,reason) end
-        if A.navigationWindow then A.navigationWindow.status:SetText(reason or 'No walking route found.') end
+    end,function(reason,kind)
+        local offered=statusID and A.PlanningStatus and A.Navigation.ShowFailure(statusID,candidate,reason,kind,true)
+        if not offered then A.Print(reason) end
+        if A.navigationWindow then A.navigationWindow.status:SetText(offered and '' or reason or 'No walking route found.') end
     end)
-    if not accepted then return A.Navigation.RejectRequest(candidate,reason) end
+    if not accepted then return A.Navigation.RejectRequest(candidate,reason,{preview=true},start,detail) end
     if A.PlanningStatus then statusID=A.PlanningStatus.Begin(candidate,true) end
     return accepted,reason
 end

@@ -87,10 +87,11 @@ function UI.Refresh(f,keepScroll)
         u.empty:SetText(#records==0 and why or '');u.empty:SetShown(#records==0)
         list:Render(records,function(row,p)
             A.SetPinTexture(row.icon,'quest',nil,24);row.title:SetText(p.label);row.title:SetWidth(list.width-44)
-            local source=p.source=='native' and 'Game' or 'Snapshot'
+            local source=p.source=='native' and 'Game' or p.source=='observed' and 'Seen' or 'Snapshot'
             row.detail:SetText(string.format('%s  |  %.1f, %.1f  |  %s',p.zone,p.x*100,p.y*100,source))
             row.detail:SetWidth(list.width-44)
-            tooltip(row,p.label,p.questTitle..'\n'..p.zone..'\n'..(p.source=='native' and 'Current game quest data.' or 'Bundled Forever database snapshot; may be incomplete or outdated.')..(p.progressUnknown and '\nIndividual objective progress is unavailable; check your quest log.' or '')..(p.catalog and '\n'..p.availabilityReason or '')..'\nIf the exact point is blocked, smart routing uses permitted ground within 30 yd and labels it as an approach.')
+            local origin=p.source=='native' and 'Current game quest data.' or p.source=='observed' and 'Recorded at your NPC interaction.' or 'Bundled Forever database snapshot. This may be incomplete or outdated.'
+            tooltip(row,p.label,p.questTitle..'\n'..p.zone..'\n'..origin..(p.progressUnknown and '\nIndividual objective progress is unavailable. Check your quest log.' or '')..(p.catalog and '\n'..p.availabilityReason or '')..'\nIf the exact point is blocked, smart routing uses permitted ground within 30 yd and labels it as an approach.')
             if not row.preview then
                 row.preview=U.Action(row,'Preview route',5,33,144,function() act(f,row.record,true) end)
                 row.go=U.Action(row,'Go',154,33,119,function() act(f,row.record,false) end)

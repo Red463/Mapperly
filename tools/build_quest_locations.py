@@ -105,13 +105,15 @@ def extract(input_rows, factions=None):
                 spawns[kind, integer(r, 'id')].append((integer(r, 'map'), point))
     groups = defaultdict(list)
 
-    def record(qid, kind, label, instance, point, provenance, objective=None, faction=None):
+    def record(qid, kind, label, instance, point, provenance, objective=None, faction=None, npc_id=None):
         r = dict(kind=kind, label=label, worldX=point[0], worldY=point[1],
                  instance=instance, source='snapshot', provenance=provenance)
         if objective:
             r['objectiveID'] = integer(objective, 'ID')
         if faction:
             r['faction'] = faction
+        if npc_id:
+            r['npcID'] = npc_id
         groups[qid, kind, integer(objective or {}, 'ID')].append(r)
 
     points = defaultdict(list)
@@ -158,7 +160,8 @@ def extract(input_rows, factions=None):
                 stats['excludedUnknownOrHostileTurninRelations'] += 1
                 continue
             for instance, point in spawns[kind, entry]:
-                record(qid, 'turnin', names.get((kind, entry), 'Quest turn-in'), instance, point, kind + '_questender/' + kind, faction=faction)
+                record(qid, 'turnin', names.get((kind, entry), 'Quest turn-in'), instance, point,
+                       kind + '_questender/' + kind, faction=faction, npc_id=entry if kind == 'creature' else None)
     result = defaultdict(list)
     for (qid, kind, oid), records in sorted(groups.items()):
         result[qid].extend(bounded(records, MAX_PER_OBJECTIVE if kind == 'objective' else MAX_TURNINS, stats))

@@ -112,6 +112,10 @@ local function buildLocationPing(page)
         A.db.locationPingCount=count.default
         A.SyncSettings()
     end)
+    local recording=U.Card(page,10,258,306,70)
+    check(recording,'recordNPCs','Record NPC locations',5,4)
+    U.Label(recording,'Use local sightings for services and quests.',9,33,'GameFontDisableSmall')
+    U.Label(recording,'View saved locations with /mapperly npcs.',9,48,'GameFontDisableSmall')
 end
 
 local function buildDisplay(display)

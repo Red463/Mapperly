@@ -59,6 +59,8 @@ def extract(rows, factions):
         excluded_guids.update(group_spawns[group])
     directory = defaultdict(dict)
     for guid, entry, instance, (east, north), override in spawns:
+        if (entry, guid) in services.EXCLUDED_SERVICE_SPAWNS:
+            continue
         if guid in excluded_guids or entry in excluded_entries or entry not in templates:
             continue
         name, specialty, flags, access, trainer_class = templates[entry]

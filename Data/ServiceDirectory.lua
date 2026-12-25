@@ -739,7 +739,6 @@ A.ServiceDirectory={
   {category="vendor",id=15125,name="Kosco Copperpinch",x=-836.217,y=-3538.05,access="AH",specialty="Smokywood Pastures"},
   {category="vendor",id=15126,name="Rutherford Twing",x=-845.512,y=-3507.93,access="H",specialty="Defilers Supply Officer",repairs=true},
   {category="vendor",id=15127,name="Samuel Hawke",x=-1218.48,y=-2521.56,access="A",specialty="League of Arathor Supply Officer",repairs=true},
-  {category="vendor",id=16256,name="Jessica Chambers",x=2300.9,y=-5345.09,access="AH",specialty="Innkeeper"},
   {category="vendor",id=16376,name="Craftsman Wilhelm",x=2261.17,y=-5321.3,access="AH",specialty="Brotherhood of the Light",repairs=true},
   {category="vendor",id=17598,name="Renn'az",x=-622.67,y=-4533.81,access="H",specialty="Ammunition Vendor"},
   {category="vendor",id=29538,name="Hexil Garrot",x=293.418,y=380.908,access="AH",specialty="Tools of the Trade",repairs=true},

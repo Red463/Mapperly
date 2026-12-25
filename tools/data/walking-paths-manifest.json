@@ -12,10 +12,10 @@
     "Data/HarbourAccess.lua": "e9f30810364de89165b5ad9507c3fc3e788134a10f85091de89679a78460dfd5",
     "Data/Flights.lua": "e1bb75df87ed4095c79ef140a38d1c6f207454ab8d14cef53935559371ba5b3f",
     "Data/Transports.lua": "c9a06f19beac1a8c3f5d44c7e4ab4ff21dc3d242fb32bc09516a8d818ae50ca2",
-    "Data/LocalTransports.lua": "fac08d46dc9fc13f360a97e9f933a5f80e437d6872ccbe5062bc1fc54e7d1301",
+    "Data/LocalTransports.lua": "8ebd3ca651856d9be2e2d4f3292d15acdaf52d98fcb98c623e5ed1cc02136983",
     "Roads.lua": "fffbcfe45dbcb9d0993c543a566b7929417b224098bbb97e8949dba2b9eacba2",
     "Water.lua": "39d8b7f1442375229753e6f5b06a0753a7ee7cde3fb777e144cd6da21fc6793f",
-    "Terrain.lua": "dec6f52e90bb76e4e64b7ab18e2c28cc65733dc25431061b0fca0e6f73f543b9",
+    "Terrain.lua": "9b9a4d83ae55709b44d7ea306f69161cc26e7bf71717a8998d61ce4a899089b5",
     "WalkingRegions.lua": "052e6c91bcaac4ae76d5c37dd8e72e58bd5a7eef6e051bac35e8fa076360b951",
     "PathReuse.lua": "11629ab42bcd24e216dff367037ef1e5f98d43cf35754429e91b54fa0a21ef65"
   },
@@ -91,5 +91,27 @@
     },
     "retainedPaths": 2536,
     "method": "Fresh searches for the listed zones. Every retained signature and segment revalidated in allowed-swimming mode."
+  },
+  "revalidation": {
+    "method": "Retained original allowed-mode search geometry: every resolved revision-1 signature unchanged and every segment validated with explicit allowSwimming=true. No new optimality/search claim.",
+    "paths": 3544,
+    "previousInputs": {
+      "Data/Terrain.lua": "b52c3275f761a1f0c38f25f06ec2372a9a4c432a690ecaea9fca873f748a5acb",
+      "Data/Water.lua": "99caf6d1a019b9a9457af04fbb881cb823df47c86e7c16f4eb8cd623d424c87c",
+      "Data/GroundCorrections.lua": "c56eb304e5d8e436206485670d81611a5e3c626a9237743633ef4be017c5c9fc",
+      "Data/WalkingRegions.lua": "847b4d8fa4c3eb99ddaec6fe43721af99a044bdc931706002d8e45712f6383d7",
+      "Data/Roads.lua": "bbe71ea01361c9599e56894bfa0b1c1119b5a043cac36e577c42a24fddf57c3f",
+      "Data/RoadsSupplement.lua": "08cdc53bbb74fbd2c1a27d51cb2ec7e786f633048e12bfd62a5cc970eaff9749",
+      "Data/Crossings.lua": "519cc4c13ca1e162629d5075c4efa0e97786eba5f4b9caab2c18a92ce8027bf6",
+      "Data/HarbourAccess.lua": "e9f30810364de89165b5ad9507c3fc3e788134a10f85091de89679a78460dfd5",
+      "Data/Flights.lua": "e1bb75df87ed4095c79ef140a38d1c6f207454ab8d14cef53935559371ba5b3f",
+      "Data/Transports.lua": "c9a06f19beac1a8c3f5d44c7e4ab4ff21dc3d242fb32bc09516a8d818ae50ca2",
+      "Data/LocalTransports.lua": "b2df70094f5b974cbd9fb48212c8eb07a1c3a2fb45db56cc1372fe1c4ad03e91",
+      "Roads.lua": "fffbcfe45dbcb9d0993c543a566b7929417b224098bbb97e8949dba2b9eacba2",
+      "Water.lua": "39d8b7f1442375229753e6f5b06a0753a7ee7cde3fb777e144cd6da21fc6793f",
+      "Terrain.lua": "70d875d569dbae0c1bede95b3ebc93557cb8d954d2e2ebe8763673e96f1749f6",
+      "WalkingRegions.lua": "052e6c91bcaac4ae76d5c37dd8e72e58bd5a7eef6e051bac35e8fa076360b951",
+      "PathReuse.lua": "11629ab42bcd24e216dff367037ef1e5f98d43cf35754429e91b54fa0a21ef65"
+    }
   }
 }

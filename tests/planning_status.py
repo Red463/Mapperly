@@ -72,6 +72,8 @@ assert(S.frame:IsShown() and S.frame.state=='running' and N.pending,'Alt-right-c
 while J.IsRunning() do J.Step() end
 assert(S.frame.state=='ready' and N.target.x==.9)
 local target,plan=N.target,A.Journey.active
+-- The two disconnected test maps have no exits to the live world.
+A.ZoneExitLocations={}
 A.CrossingData={version=1,maps={
  [1431]={west=1000,north=1000,width=1000,height=1000,instance=0,name='Duskwood'},
  [1429]={west=500,north=1000,width=1000,height=1000,instance=0,name='Elwynn'}},edges={}}
@@ -133,8 +135,9 @@ local S,J=A.PlanningStatus,A.PlanningJob
 local goal={map=1443,x=.395107,y=.936345,name='Desolace'}
 J.Start(function() coroutine.yield() end)
 local id=S.Begin(goal)
-S.Ready(id,goal,{distance=1594,legs={{}},approachDistance=70.71})
-assert(S.frame.state=='ready' and S.frame.phase:GetText()=='Route ends 71 yd from your pin')
+S.Ready(id,goal,{distance=1665,legs={{kind='walk'},{kind='direct'}},approachDistance=70.71,finalPin=goal})
+assert(S.frame.state=='ready' and S.frame.phase:GetText()=='Final 71 yd in a straight line')
+assert(S.frame.detail:GetText():find('1 walking leg',1,true))
 assert(S.frame.countdown:IsShown() and not S.frame.copyReport:IsShown())
 J.Cancel()
 ''')

@@ -20,6 +20,14 @@ FACTIONS = {12: dict(FactionGroup=2, FriendGroup=2, EnemyGroup=4)}
 
 
 class ServiceDirectoryTests(unittest.TestCase):
+    def test_missing_chapel_spawn_does_not_exclude_other_spawns(self):
+        rows = fixture()
+        rows[0][1].update(entry='16256', name='Jessica Chambers', npcflag='128')
+        rows[1][1].update(id='16256', guid='20054188')
+        self.assertEqual(directory.extract(rows, FACTIONS), {})
+        rows[1][1]['guid'] = '15'
+        self.assertEqual(directory.extract(rows, FACTIONS)[0][0]['id'], 16256)
+
     def test_distinct_capabilities_world_axes_and_faction(self):
         rows = fixture()
         rows.append(('creature', dict(rows[-1][1], guid='15')))

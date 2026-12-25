@@ -1,6 +1,14 @@
 # Standalone service-location dataset
 
-`Services.lua` contains 56 inn locations and 109 mailboxes. The snapshot supplies 47 inns and all mailboxes. Nine additional inns have `source="Community"`. The addon performs no downloads and imports no other addon at runtime. Questie and QuestieDB are not data sources for this dataset.
+`Services.lua` contains 55 inn locations and 109 mailboxes. The snapshot supplies 46 inns and all mailboxes. Nine additional inns have `source="Community"`. The addon performs no downloads and imports no other addon at runtime. Questie and QuestieDB are not data sources for this dataset.
+
+## Light's Hope Chapel review, 23 December 2026
+
+The October snapshot places Jessica Chambers (NPC 16256, creature GUID 20054188) at 71.8, 48.5 on Forever map 1423. A player found her missing at the chapel. [Wowhead Forever comments](https://www.wowhead.com/forever/npc=16256/jessica-chambers#comments) also report her absence. The inn and vendor generators skip this specific spawn until it can be confirmed. A real inn interaction can still add a personal discovery.
+
+The [Wowhead map](https://www.wowhead.com/forever/npc=16256/jessica-chambers) shows 81.4, 58.2 and 81.6, 58.0. Nearby [Leonid](https://www.wowhead.com/forever/npc=11036/leonid-barthalomew-the-revered) appears at both 71.8, 48.4 and 81.6, 57.8. [Georgia](https://www.wowhead.com/forever/npc=12636/georgia) and [Khaelyn](https://www.wowhead.com/forever/npc=12617/khaelyn-steelwing) show the same offset. Copying Jessica's percentages directly onto the Forever map would move the pin roughly 500 yards from the chapel.
+
+Across 13 [Efficient Games NPC datasets](https://github.com/JIVESCORP/eg-link-output-wowf/tree/main/data/wowf) from 70790 through 71542, 45 of the original 56 innkeepers had a recorded interaction within 16 yards of the bundled location. Eleven, including Jessica, lacked observations. Lack of observations alone does not justify removing a service.
 
 ## Additional inns reviewed 14 December 2026
 
@@ -48,7 +56,7 @@ Faction classification uses the local Forever **1.60.1.70959** `FactionTemplate`
 
 - Original DB2 SHA-256: `41122e9c640d08a29bc39904d659fabbf3103287eb2bc5378b4e7705f4c4ecc4`.
 - CSV SHA-256: `963a24a4a32acd76dea04ac337e037f45d72e2c6a403e3826dfcfc95e28b746d`.
-- Snapshot inn access includes 19 Alliance, 20 Horde and 8 shared. With community inns the totals are 22 Alliance, 23 Horde and 11 shared.
+- Snapshot inn access includes 19 Alliance, 20 Horde and 7 shared. With community inns the totals are 22 Alliance, 23 Horde and 10 shared.
 - Mailbox access: 26 Alliance, 21 Horde, 62 shared.
 - Unclassified access records: 0.
 

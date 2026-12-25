@@ -34,6 +34,10 @@ function S.Sync()
     if A.zeppelinsCheck then A.zeppelinsCheck:SetChecked(A.db.useZeppelins) end
     if A.airshipsCheck then A.airshipsCheck:SetChecked(A.db.useAirships) end
     if A.flightsCheck then A.flightsCheck:SetChecked(A.db.useFlights) end
+    if A.autoTakeFlightsCheck then
+        A.autoTakeFlightsCheck:SetChecked(A.db.autoTakeFlights)
+        A.autoTakeFlightsCheck:SetEnabled(A.db.useFlights)
+    end
     if A.tramsCheck then A.tramsCheck:SetChecked(A.db.useTrams) end
     if A.liftsCheck then A.liftsCheck:SetChecked(A.db.useLifts) end
     for _,kind in ipairs({'tram','lift'}) do
@@ -192,13 +196,13 @@ end
 
 local function buildTravel(card)
     A.Dialogs.Label(card,'Travel methods for routing',10,6,'GameFontNormal')
-    local guidance=A.Dialogs.Label(card,'Mapperly can use any method you leave on when planning a route. Turn a method off to exclude it.',10,23,'GameFontHighlightSmall')
-    guidance:SetSize(286,36);guidance:SetWordWrap(true);guidance:SetJustifyH('LEFT');guidance:SetJustifyV('TOP')
+    local guidance=A.Dialogs.Label(card,'Choose which travel methods Mapperly can use.',10,23,'GameFontHighlightSmall')
+    guidance:SetSize(286,16);guidance:SetJustifyH('LEFT');guidance:SetJustifyV('TOP')
     for i,item in ipairs({{'boat','Boats','boatsCheck'},{'zeppelin','Zeppelins','zeppelinsCheck'},
         {'airship','Airships','airshipsCheck'},{'flight','Flight paths','flightsCheck'},
         {'tram','Trams','tramsCheck'},{'lift','Lifts','liftsCheck'}}) do
         local kind=item[1]
-        local b=check(card,item[3],item[2],7+((i-1)%2)*145,61+math.floor((i-1)/2)*25,function(on)
+        local b=check(card,item[3],item[2],7+((i-1)%2)*145,40+math.floor((i-1)/2)*25,function(on)
             A.Navigation.SetTransportPreference(kind,on);S.Sync()
         end)
         if kind=='tram' or kind=='lift' then
@@ -210,8 +214,12 @@ local function buildTravel(card)
             end)
         end
     end
-    S.flightStatus=hint(card,'',10,140,286,14)
-    hint(card,'Visit flight masters to record routes and fares. Select flights and board other transports yourself.',10,157,286,28)
+    local auto=check(card,'autoTakeFlightsCheck','Automatically take planned flights',7,115,function(on)
+        A.db.autoTakeFlights=on
+    end)
+    tooltip(auto,'Automatically take planned flights','Right-click the flight master on your active route to pay the fare and fly. Hold Shift to choose manually.')
+    S.flightStatus=hint(card,'',10,141,286,14)
+    hint(card,'Visit flight masters to record routes and fares. Hold Shift to choose a flight manually.',10,157,286,28)
 end
 
 local function buildTools(card)

@@ -70,6 +70,8 @@ local function buildPool(map, wx, wy, instance, side, classToken, classID, obser
         if spawn.trainerClass and spawn.trainerClass ~= classID then return end
         -- Database spawns store north/east. Map navigation uses east/north.
         local x, y = spawn.y, spawn.x
+        local seen = spawn.category ~= 'mail' and A.NPCSightings and A.NPCSightings.Find(spawn.id,x,y,instance,side)
+        if seen then x,y=seen.worldX,seen.worldY end
         if not within(x, y, wx, wy, poolRadiusSquared) then return end
         local category = spawn.category
         local key = string.format('%s:%d:%d:%.3f:%.3f', category == 'mail' and 'object' or 'npc', instance, spawn.id, x, y)
@@ -134,8 +136,10 @@ local function playerServices()
     local observed = A.db.observed
     if not cache or cache.map ~= map or cache.side ~= side or cache.classToken ~= classToken or cache.classID ~= classID
         or cache.observed ~= observed or cache.observedCount ~= #observed
+        or cache.revision ~= (A.NPCSightings and A.NPCSightings.revision) or cache.recording ~= A.db.recordNPCs
         or not within(wx, wy, cache.centerX, cache.centerY, refreshMargin^2) then
         cache = buildPool(map, wx, wy, instance, side, classToken, classID, observed)
+        cache.revision,cache.recording = A.NPCSightings and A.NPCSightings.revision,A.db.recordNPCs
     end
     if cache.x ~= wx or cache.y ~= wy then
         cache.x, cache.y, cache.results, cache.byRole = wx, wy, {}, nil

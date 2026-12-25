@@ -26,17 +26,39 @@ function A.PlacesForMap(map)
         local p={map=map,x=x,y=y,name=name,category=category,description=description,kind=kind}
         if A.ValidPin(p) then result[#result+1]=p;return p end
     end
+    local function entrance(v,entries,category)
+        if #entries==0 then return end
+        local names,rows={},{}
+        local title=entries[1][2]:match('^(.-) %- ')
+        for i,d in ipairs(entries) do
+            local detail=d[4] and d[5] and (d[4]..'–'..d[5]) or (d[3] and 'Raid' or 'Dungeon')
+            names[i]=d[2]..' ('..detail..')'
+            if #entries>1 then
+                if title and d[2]:match('^(.-) %- ')~=title then title=nil end
+                rows[i]={name=d[2],detail=detail}
+            end
+        end
+        -- Navigation and saved destinations keep the complete entrance label.
+        local pin=add(v[1],v[2],v[3],table.concat(names,', '),category,nil,v.map)
+        if pin and #rows>1 then
+            if title then
+                for _,row in ipairs(rows) do row.name=row.name:sub(#title+4) end
+            end
+            pin.entranceTitle=title or (category=='raid' and 'Raids' or 'Dungeons')
+            pin.entranceRows=rows
+        end
+        return pin
+    end
     for _,v in ipairs(A.MapPlaces.instances) do
         local dungeons,raids={},{}
         for _,d in ipairs(v[4]) do
             if not d[3] or liveRaids[d[1]] then
-                local names=d[3] and raids or dungeons
-                local detail=d[4] and d[5] and (d[4]..'–'..d[5]) or (d[3] and 'Raid' or 'Dungeon')
-                names[#names+1]=d[2]..' ('..detail..')'
+                local entries=d[3] and raids or dungeons
+                entries[#entries+1]=d
             end
         end
-        local dungeon=#dungeons>0 and add(v[1],v[2],v[3],table.concat(dungeons,', '),'dungeon',nil,v.map)
-        local raid=#raids>0 and add(v[1],v[2],v[3],table.concat(raids,', '),'raid',nil,v.map)
+        local dungeon=entrance(v,dungeons,'dungeon')
+        local raid=entrance(v,raids,'raid')
         if dungeon and raid then dungeon.sharedEntrance=true;raid.sharedEntrance=true end
     end
     for _,v in ipairs(A.MapPlaces.transports) do

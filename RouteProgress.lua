@@ -21,15 +21,24 @@ function P.Segment(plan)
     return j.index - 1
 end
 
-function P.World(point, hbd)
+function P.World(point, hbd, cache)
     if finite(point.worldX) and finite(point.worldY) and finite(point.instance) then
         return point.worldX, point.worldY, point.instance
     end
     local map = point.mapID
     if not finite(map) then map = point.map end
     if not finite(point.x) or not finite(point.y) or not finite(map) then return end
+    local cached = cache and cache[point]
+    if cached and cached.hbd == hbd and cached.x == point.x and cached.y == point.y and cached.map == map then
+        return cached.wx, cached.wy, cached.instance
+    end
     local ok, x, y, instance = pcall(hbd.GetWorldCoordinatesFromZone, hbd, point.x, point.y, map)
-    if ok and finite(x) and finite(y) and finite(instance) then return x, y, instance end
+    if ok and finite(x) and finite(y) and finite(instance) then
+        if cache then
+            cache[point] = {hbd=hbd, x=point.x, y=point.y, map=map, wx=x, wy=y, instance=instance}
+        end
+        return x, y, instance
+    end
 end
 
 -- Only project onto the follower's chosen segment. Later bends sometimes

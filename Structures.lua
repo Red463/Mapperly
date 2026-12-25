@@ -68,9 +68,16 @@ end
 function S.Access(p,requireHeight)
     local d=A.StructureData;local network=A.TravelNetwork
     if not d or not network then return end
+    local x,y,instance=network.World(p)
+    if not x then return end
     for id,row in pairs(d.corridors) do
-        if row.endpointAccess and S.Get({structure=id,a=row.a,b=row.b}) and S.Contains(p,id,requireHeight) then
-            local path=S.Path(id,row.a);local x,y,instance=network.World(p)
+        -- Even a curved deck cannot extend farther from its first point
+        -- than its full length plus the permitted lateral tolerance.
+        local start=row.worldA
+        local nearby=not start or not row.distance or
+            (x-start[1])^2+(y-start[2])^2<=(row.distance+(row.radius or 2.5)+.001)^2
+        if row.endpointAccess and nearby and S.Get({structure=id,a=row.a,b=row.b}) and S.Contains(p,id,requireHeight) then
+            local path=S.Path(id,row.a)
             local best,index,projection,offset
             for i=2,#path do
                 local a,b=path[i-1],path[i];local dx,dy=b.worldX-a.worldX,b.worldY-a.worldY

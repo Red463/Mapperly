@@ -72,7 +72,8 @@ class VendorGoodsTests(unittest.TestCase):
         end
         for _,k in ipairs({'arrows','bullets','food','drink','bags','supplies','reagents',
             'equipment','recipes','consumables','other','pets','mounts','fishing'}) do assert(types[k]) end
-        assert(sellers==892 and distinct==1485 and count==12418)
+        assert(not vendors[16256] and not stock[16256],'missing chapel merchant still advertised')
+        assert(sellers==891 and distinct==1485 and count==12406)
         """)
 
 

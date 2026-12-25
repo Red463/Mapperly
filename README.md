@@ -8,9 +8,17 @@ Mapperly works on its own with standard maps. Install the separate **Mapperly HD
 
 A cleaner world map for **WoW Forever**. Compact and enlarged views, painted location markers, custom notes and coordinate navigation, styled to fit the original game.
 
-**Version: 1.2.20** | **Interface: 16001**
+**Version: 1.2.21** | **Interface: 16001**
 
 [Download the latest release](https://github.com/Red463/Mapperly/releases/latest) | [Report an issue](https://github.com/Red463/Mapperly/issues)
+
+## Personal NPC locations
+
+Recording starts enabled. In **Settings > Display > My Location**, use **Record NPC locations** to pause recording and the use of personal NPC corrections. Saved sightings stay on your computer in MapperlyDB. No uploads or external addon are required.
+
+Use `/mapperly npcs` to see the saved count, `/mapperly npcs 352` to see a specific NPC's coordinates, or `/mapperly npcs on` and `/mapperly npcs off` to change the setting.
+
+When you open an NPC interaction outside combat on a supported map, Mapperly records the NPC's position when available. Otherwise it saves your interaction point as an approximation. Each faction uses its own sightings. A nearby sighting can update the closest matching service, quest pickup or turn-in within 200 yards. Roaming NPCs may move again. Flight paths, landing points and quest objective areas stay unchanged. The history holds up to eight locations per NPC and 4,096 total.
 
 Version 1.2.20 hides unreleased raids on zone and continent maps. Dungeon searches now exclude raids. See the [changelog](CHANGELOG.md) for the full release notes.
 
@@ -35,7 +43,7 @@ Open Destinations from the arrow toolbar button, enter coordinates and choose **
 
 Mapperly ships validated walking connections between fixed travel points in 48 zones and retains a bounded session cache across zone changes. Prepared paths match the chosen road mode and current terrain data; arbitrary player/destination approaches and missing pairs still use live terrain searches. Flight unlocks, faction and fares remain character-specific runtime checks.
 
-The journey preview lists walking and supported transport legs. Boats, zeppelins, airships, the verified Great Lift, bundled Deeprun Tram and this character's recorded flight offerings can form part of a journey. Boarding and choosing a flight remain manual. The tram needs no player trip recording: walk through the source city portal, ride and exit the destination portal, then continue walking. City access uses normal walking paths where available and a labeled portal bearing across indoor mask gaps. Ironforge also uses labeled city-direction guidance for normal destinations when indoor terrain data cannot provide a path.
+The journey preview lists walking and supported transport legs. Boats, zeppelins, airships, the verified Great Lift, bundled Deeprun Tram and this character's recorded flight offerings can form part of a journey. Right-click the flight master on your active route to take the planned flight automatically. Hold Shift to choose manually. Board other transports yourself. The tram needs no player trip recording: walk through the source city portal, ride and exit the destination portal, then continue walking. City access uses normal walking paths where available and a labeled portal bearing across indoor mask gaps. Ironforge also uses labeled city-direction guidance for normal destinations when indoor terrain data cannot provide a path.
 
 Open **Destinations > Quests** to search your active quest log by name or ID. Choose **Locations**, then **Preview** or **Go** beside a known objective, turn-in or travel waypoint. **Game** identifies live native quest data; **Snapshot** identifies the bundled Forever database, which may be incomplete or outdated. Some completed sub-objectives cannot be identified individually and are labeled accordingly. Quests without verified locations explain why no destination is offered. Searching does not change quest selection, map view or current navigation. Questie is not required.
 
@@ -47,7 +55,11 @@ If an exact quest point is blocked, smart routing can stop at permitted ground w
 
 Choose **Find quests** in that tab to search quests you have not accepted by English name or ID. Results distinguish **Possible pickup**, **Unavailable**, and **Availability unconfirmed**, using known snapshot requirements and this character's live status. Choose **Locations** to see recorded starters. Known restrictions disable pickup routing; unconfirmed results can navigate to a recorded starter with a clear reminder to check requirements in-game. The catalogue includes unused or inaccessible snapshot content, and many quests have no verified starter. It does not guarantee live availability or infer item drops. Already active quests remain in **Active**.
 
-Planning into unknown/blocked terrain fails explicitly and preserves the previous destination. Once following a route, stepping into a restricted player cell keeps the arrow, route and current waypoint active. Swimming is allowed by default. Enable **Avoid swimming** in Navigation > Routing to try a dry itinerary first and retry with swimming permitted if none is found. Unknown liquid coverage and unmodeled bridges may require that retry. These masks do not guarantee collision-free travel through buildings, bridges, caves or fences. Coverage and remaining live checks are on the [implementation checklist](docs/navigation-checklist.md).
+If a pin is outside mapped walking terrain, Smart routing looks for reachable ground within **300 yards**. Follow the solid route to that point. The arrow then switches to **Final approach** and points straight to the original pin. This dashed section on the map and minimap ignores terrain, so you may need to go around obstacles. The preview includes both legs.
+
+When your starting point is blocked or Mapperly can't find a suitable approach, it offers **Use straight line** if direct guidance is available. This applies only to the current trip. **Cancel** keeps your current route. When previewing, **Preview line** shows the straight line without starting navigation.
+
+Once following a route, stepping into a restricted player cell keeps the arrow, route and current waypoint active. Swimming is allowed by default. Enable **Avoid swimming** in Navigation > Routing to try a dry itinerary first and retry with swimming permitted if none is found. Unknown liquid coverage and unmodeled bridges may require that retry. These masks do not guarantee collision-free travel through buildings, bridges, caves or fences. Coverage and remaining live checks are on the [implementation checklist](docs/navigation-checklist.md).
 
 The walking navigation arrow points toward the next route turn. Its primary distance is to that turn; total route distance is shown separately underneath. Rejoining safely farther along advances guidance after sustained proximity. A sustained detour triggers a throttled background replan, keeping your destination and previous route until a replacement succeeds. Pausing or switching to direct guidance disables this recovery.
 
@@ -120,7 +132,7 @@ Waypoint commands use the viewed map while it is open, otherwise your character'
 
 ## Coverage and compatibility
 
-Mapperly includes **56 inns and 109 mailboxes**. Nine inns supplement the public Forever server snapshot with approximate community locations in Azshara, Mount Hyjal, Riverglades and Shen'dralas. Interacting with services records additional discoveries and merges nearby duplicates. Mapperly does not read Questie/QuestieDB. See [service data provenance](Data/Services-SOURCES.md).
+Mapperly includes **55 inns and 109 mailboxes**. Nine inns supplement the public Forever server snapshot with approximate community locations in Azshara, Mount Hyjal, Riverglades and Shen'dralas. Interacting with services records additional discoveries and merges nearby duplicates. Mapperly does not read Questie/QuestieDB. See [service data provenance](Data/Services-SOURCES.md).
 
 The flight layer covers **35 regular Alliance stops and 34 regular Horde stops**. Both factions see Ratchet, Marshal's Refuge, Summit of Eternity and Tainted Foothills. Druids also see their Nighthaven flight. A visible marker does not unlock a journey.
 
@@ -136,11 +148,11 @@ Mapperly warns if EnhanceQoL's mover is enabled for World Map. To prevent positi
 
 Scheduled journeys now include **25 directed boat, zeppelin and airship links across 12 services**, with faction-appropriate choices in Navigation settings. Follow the walking route to the land approach, board manually and follow the travel/disembarking instructions. Through sailings keep you aboard at intermediate stops. Travel choices changed aboard take effect after landing. Blue map/minimap lines show native sailing pieces; total times include planning assumptions, not live timetables. See [transport sources and limits](Data/Transports-SOURCES.md).
 
-**Interactive travel connections:** enable the desired transport/flight layers and their **On continents** options in Location layers. On world/continent maps, hover a marker to highlight available outgoing connections; click it to choose a destination, then **Preview** or **Navigate**. The chooser uses current method preferences, faction policy, this character's recorded flights and known fare affordability. It plans to the chosen destination using enabled travel methods; it does not force the clicked boat or flight. Boarding remains manual. **Settings ? Navigation ? Routing ? Show travel connections** enables an optional background network, **off by default**. It uses smooth schematic curves with a fine blue stroke and dark underlay; return trips are drawn once. These curves show which stops connect, not exact flight or sailing paths. Active journeys and marker-hover previews are independent; continent hover previews retain native geometry where available. Rendering is bounded. The redesigned network is switched off once on upgrade; subsequent choices are remembered.
+**Interactive travel connections:** enable the desired transport/flight layers and their **On continents** options in Location layers. On world/continent maps, hover a marker to highlight available outgoing connections; click it to choose a destination, then **Preview** or **Navigate**. The chooser uses current method preferences, faction policy, this character's recorded flights and known fare affordability. It plans to the chosen destination using enabled travel methods; it does not force the clicked boat or flight. Previewing a connection never buys a flight. **Settings ? Navigation ? Routing ? Show travel connections** enables an optional background network, **off by default**. It uses smooth schematic curves with a fine blue stroke and dark underlay; return trips are drawn once. These curves show which stops connect, not exact flight or sailing paths. Active journeys and marker-hover previews are independent; continent hover previews retain native geometry where available. Rendering is bounded. The redesigned network is switched off once on upgrade; subsequent choices are remembered.
 
 **The Great Lift** connects the Barrens and Thousand Needles in either direction, with its own default-on Lifts setting. Access and boarding are manual; navigation checks the destination floor or checked clear exit ground before resuming walking. Clear exit areas also support clients that return no usable altitude. Its 120-second planning allowance is an estimate. The bundled Deeprun Tram supports both city directions through its separate Trams setting; other capital lifts are not included. See [local transport coverage](Data/LocalTransports-SOURCES.md).
 
-**Discovered flights** are enabled in Navigation settings. Open flight masters to record this character's offered routes and quoted fares; only those directed itineraries can be planned. Select flights manually in the normal flight window. The navigation arrow waits while flying, resumes on a verified landing and can update after an early landing. Journey previews show historical quoted/estimated fares and flight totals. Native geometry covers 65 masters/286 directed segments; Freewind Post currently supports proven boarding outward but has no verified arrival handoff. Platform/building access is manual. See [flight sources and limits](Data/Flights-SOURCES.md).
+**Discovered flights** are enabled in Navigation settings. Open flight masters to record this character's offered routes and quoted fares; only those directed itineraries can be planned. When the next step is a flight, right-click the matching flight master to pay the fare and fly. Hold **Shift** as the flight map opens to choose manually. To keep choosing manually, turn off **Settings → Navigation → Travel → Automatically take planned flights**. This setting is on by default. Mapperly leaves the choice to you if the offer is unclear, the fare exceeds the planned amount or it cannot verify that you can afford the flight. The navigation arrow waits while flying, resumes on a verified landing and can update after an early landing. Journey previews show historical quoted/estimated fares and flight totals. Native geometry covers 65 masters/286 directed segments; Freewind Post currently supports proven boarding outward but has no verified arrival handoff. Platform/building access is manual. See [flight sources and limits](Data/Flights-SOURCES.md).
 
 **On-screen route steps** show up to ten journey legs while playing, with completed steps muted and the current step highlighted. Longer journeys keep the current step inside the visible ten-step window. Drag the panel to move it; minus shows only the current step and plus restores the full list. Closing the panel keeps navigation running. Restore it with **Settings â†’ Navigation â†’ On-screen route steps**. Its position, visibility and collapsed state are saved, and it hides automatically when navigation ends. On the world map, a continuous teal line follows the road through turns. Ivory arrows show the way ahead, and the travelled part fades to a thinner slate line. The minimap shows travelled sections as slate dashes and uses a single direction arrow. Blue dots mark transport legs on both maps.
 
@@ -176,6 +188,8 @@ python tests/map_position.py
 python tests/way_command.py
 python tests/journey.py
 python tests/journey_navigation.py
+python tests/feathermoon_navigation.py
+python tests/auto_flights.py
 python tests/journey_ui.py
 python tests/minimap_route.py
 python tests/services_builder.py

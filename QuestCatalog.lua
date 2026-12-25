@@ -149,7 +149,8 @@ function C.Locations(id)
     local result,seen={},{}
     for _,starter in ipairs(meta.starters or {}) do
         if not starter.faction or starter.faction=='AH' or starter.faction==side then
-            local p=A.QuestNavigation.Project(starter)
+            local seenNPC=starter.npcID and A.NPCSightings and A.NPCSightings.Find(starter.npcID,starter.worldX,starter.worldY,starter.instance,side)
+            local p=A.QuestNavigation.Project(seenNPC or starter)
             if p then
                 local key=string.format('catalog:%d:%d:%.9f:%.9f',id,p.map,p.x,p.y)
                 if not seen[key] then
@@ -157,7 +158,7 @@ function C.Locations(id)
                     local info=read(C_Map and C_Map.GetMapInfo,p.map)
                     local label=text(starter.label);if label=='' then label='Quest starter' end
                     result[#result+1]={map=p.map,x=p.x,y=p.y,questID=id,questTitle=q.title,name=(q.title..' - '..label):sub(1,120),label=label,
-                        catalog=true,kind='queststart',source='snapshot',zone=info and text(info.name)~='' and info.name or 'Map '..p.map,key=key,
+                        catalog=true,kind='queststart',source=seenNPC and 'observed' or 'snapshot',zone=info and text(info.name)~='' and info.name or 'Map '..p.map,key=key,
                         available=q.available,availabilityStatus=q.status,availabilityReason=q.reason}
                 end
             end

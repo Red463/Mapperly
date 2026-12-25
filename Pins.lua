@@ -91,7 +91,13 @@ local function tooltip(self)
         self.hoverBaseLevel=self:GetFrameLevel()
         self:SetFrameLevel(self.hoverBaseLevel+20)
     end
-    GameTooltip:SetOwner(self,'ANCHOR_RIGHT');GameTooltip:SetText(self.data.name)
+    GameTooltip:SetOwner(self,'ANCHOR_RIGHT')
+    GameTooltip:SetText(self.data.entranceTitle or self.data.name)
+    if self.data.entranceRows then
+        for _,row in ipairs(self.data.entranceRows) do
+            GameTooltip:AddDoubleLine(row.name,row.detail,1,1,1,1,.82,0)
+        end
+    end
     if self.data.category=='dungeon' or self.data.category=='raid' then GameTooltip:Show();return end
     if self.data.category=='flight' then
         if self.flightStatus=='unlocked' then GameTooltip:AddLine('Unlocked on this character',.55,1,.55)

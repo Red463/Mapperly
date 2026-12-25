@@ -24,7 +24,6 @@ A.BundledServices={
  {category="inn",id=9356,name="Innkeeper Shul'kar",instance=0,x=-6650.1,y=-2149.41,access="H"},
  {category="inn",id=9501,name="Innkeeper Adegwa",instance=0,x=-912.374,y=-3524.92,access="H"},
  {category="inn",id=14731,name="Lard",instance=0,x=-622.033,y=-4583.4,access="H"},
- {category="inn",id=16256,name="Jessica Chambers",instance=0,x=2300.9,y=-5345.09,access="AH"},
  {category="inn",id=255894,name="Innkeeper Zizplink",instance=0,x=-8216.9,y=-5711.7,access="AH",mapID=2548,source="Community"},
  {category="inn",id=256675,name="Innkeeper Toka",instance=0,x=-7927.1,y=-4705.3,access="H",mapID=2548,source="Community"},
  {category="inn",id=257595,name="Barracks Master Harlan",instance=0,x=-9186.1,y=-5026.7,access="A",mapID=2548,source="Community"},

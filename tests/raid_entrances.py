@@ -43,6 +43,20 @@ assert(A.filterWindow.rows.raid.count:GetText()=='0','Blackrock has no live Fore
 local spire=assert(find('dungeon','Lower Blackrock Spire'))
 assert(spire==find('dungeon','Upper Blackrock Spire') and not spire.data.sharedEntrance and not spire.splitEntrance)
 assert(not find('raid','') and not find('dungeon','Molten Core') and not find('dungeon','Blackwing'))
+local function checkTooltip(pin,title,expected)
+    local rows={}
+    GameTooltip.AddDoubleLine=function(_,left,right) rows[#rows+1]=left..' '..right end
+    pin:OnMouseEnter()
+    assert(GameTooltip:GetText()==title,GameTooltip:GetText())
+    assert(table.concat(rows,', ')==expected,table.concat(rows,', '))
+    pin:OnMouseLeave()
+end
+checkTooltip(spire,'Dungeons','Lower Blackrock Spire 55–60, Upper Blackrock Spire 59–60')
+map=1444;A.RefreshPins()
+local dire=assert(find('dungeon','Dire Maul - East'))
+checkTooltip(dire,'Dire Maul','East 54–60, West 56–60, North 56–60')
+assert(dire.data.name:find('Dire Maul - North',1,true),'keep the full navigation label')
+map=1428;A.RefreshPins()
 -- Exercise shared doorway layout with a synthetic live raid and an
 -- unknown future raid at the same location as the Spire dungeons.
 local shared
@@ -58,6 +72,8 @@ assert(A.settingsLayerIcons.raid.texture:find('Small',1,true))
 local d=assert(find('dungeon','Lower Blackrock Spire'))
 local r=assert(find('raid','Onyxia'))
 assert(r.data.name=="Onyxia's Lair (60–60)",'inactive raid leaked into a shared tooltip')
+checkTooltip(r,r.data.name,'')
+checkTooltip(d,'Dungeons','Lower Blackrock Spire 55–60, Upper Blackrock Spire 59–60')
 assert(d.data.x==r.data.x and d.data.y==r.data.y)
 assert(r.icon.texture:sub(-4)=='Raid' and d.icon.texture:sub(-7)=='Dungeon')
 assert(d.left==-9 and d.right==9 and r.left==9 and r.right==-9)

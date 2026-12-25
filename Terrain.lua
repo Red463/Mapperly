@@ -128,7 +128,9 @@ function T.Approach(p,maxYards,options,region)
  local best,bestDistance;local work=0
  for y=max(0,cy-ry),min(z.h-1,cy+ry) do
   for x=max(0,cx-rx),min(z.w-1,cx+rx) do
-   work=work+1;if work>16384 then return nil,'budget' end
+   -- A 300-yard search spans roughly 147 by 147 native cells.
+   work=work+1;if work>24576 then return nil,'budget' end
+   if work%256==0 and T.Checkpoint then T.Checkpoint() end
    if cell(z,x,y) then
     local candidate={mapID=p.mapID,x=(x+.5)/z.w,y=(y+.5)/z.h};local d=yards(z,p,candidate)
     if d<=maxYards+1e-8 and (not bestDistance or d<bestDistance) and
@@ -226,6 +228,9 @@ function T.Path(a,b,options)
  if not number(budget) or budget<0 then return nil,'invalid budget' end
  budget=min(262144,floor(budget))
  local yield=type(options.yield)=='function' and options.yield
+ -- A single 256-cell batch can exceed the whole automatic update budget.
+ local automatic=A.PlanningJob and A.PlanningJob.IsAutomatic and A.PlanningJob.IsAutomatic()
+ local cellBatch,shortcutBatch=automatic and 16 or 256,automatic and 4 or 16
  local sx,sy=coordinates(z,a);local ex,ey=coordinates(z,b);local start=sy*z.w+sx;local goal=ey*z.w+ex
  local wx,wy=z.widthYards/z.w,z.heightYards/z.h
  local diagonal=sqrt(wx*wx+wy*wy)
@@ -272,7 +277,7 @@ function T.Path(a,b,options)
  local function charge()
   if work>=budget then return false end
   work=work+1
-  if work%256==0 then reportWork() end
+  if work%cellBatch==0 then reportWork() end
   return true
  end
  -- Integrate cost over cell-boundary crossings so smoothing cannot erase
@@ -378,7 +383,7 @@ function T.Path(a,b,options)
  while at<#raw do
   local nextIndex=at+1
   for i=min(#raw,at+64),at+2,-1 do
-   shortcuts=shortcuts+1;if shortcuts%16==0 and T.Checkpoint then T.Checkpoint() end
+   shortcuts=shortcuts+1;if shortcuts%shortcutBatch==0 and T.Checkpoint then T.Checkpoint() end
    if segment(z,raw[at],raw[i]) and (not roads or weighted(raw[at],raw[i])<=costs[i]-costs[at]+.000001) then nextIndex=i;break end
   end
   if not segment(z,raw[at],raw[nextIndex]) then return finish(nil,'unreachable') end

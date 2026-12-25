@@ -11,7 +11,9 @@ local function setCountdown(f,seconds)
     end
 end
 local function safe(text) return tostring(text or ''):gsub('|','||') end
-local function setReport(f,report)
+local function setReport(f,report,direct)
+    f.onDirect=direct
+    f.direct:SetShown(direct~=nil)
     f.failureReport=report
     f.copyReport:SetShown(report~=nil);f.reportHint:SetShown(report~=nil)
     f:SetHeight(report and 216 or 188)
@@ -42,7 +44,7 @@ local function build()
                 if A.Navigation.CancelPlanning then A.Navigation.CancelPlanning() else A.PlanningJob.Cancel() end
             end
             showCancelled(f)
-        else f:Hide() end
+        else S.Clear() end
     end)
     f.action:ClearAllPoints();f.action:SetPoint('BOTTOMRIGHT',f,'BOTTOMRIGHT',-18,12)
     f.countdown=U.Label(f,'',0,0,'GameFontHighlightSmall')
@@ -51,6 +53,11 @@ local function build()
         if f.failureReport then A.RouteReport.Open(f.failureReport) end
     end)
     f.copyReport:ClearAllPoints();f.copyReport:SetPoint('RIGHT',f.action,'LEFT',-8,0)
+    f.direct=U.Action(f,'Use straight line',0,0,156,function()
+        local accept=f.onDirect
+        if accept then S.Clear();accept() end
+    end)
+    f.direct:ClearAllPoints();f.direct:SetPoint('BOTTOMLEFT',f,'BOTTOMLEFT',18,12)
     setReport(f,nil)
     if A.Theme then A.Theme.ButtonRole(f.action,'primary') end
     f:SetScript('OnUpdate',function(_,elapsed) S.Update(elapsed) end)
@@ -78,14 +85,14 @@ function S.Ready(id,candidate,plan)
     local f=S.frame;if not id or not f or f.jobID~=id then return end
     setReport(f,nil)
     f.state='ready';f.title:SetText('Route ready')
-    f.phase:SetText(plan.approachDistance and string.format('Route ends %.0f yd from your pin',plan.approachDistance) or 'Navigation updated')
+    f.phase:SetText(plan.approachDistance and string.format('Final %.0f yd in a straight line',plan.approachDistance) or 'Navigation updated')
     local walks,transports=0,0
-    for _,leg in ipairs(plan.legs or {}) do if leg.kind=='transport' then transports=transports+1 else walks=walks+1 end end
+    for _,leg in ipairs(plan.legs or {}) do if leg.kind=='transport' then transports=transports+1 elseif leg.kind~='direct' then walks=walks+1 end end
     f.detail:SetText(string.format('%d yd  |  %d walking leg%s%s',math.floor((plan.distance or 0)+.5),walks,walks==1 and '' or 's',transports>0 and string.format('  |  %d transport',transports) or ''))
     actionText(f,'Dismiss')
     if f.preview then f.phase:SetText('Preview ready');f:Hide() else setCountdown(f,5) end
 end
-function S.Failed(id,candidate,reason)
+function S.Failed(id,candidate,reason,direct,preview)
     local f=S.frame
     if id and (not f or f.jobID~=id) then return end
     reason=reason or 'No walking route was found.'
@@ -105,10 +112,18 @@ function S.Failed(id,candidate,reason)
     local detail=safe(reason)
     if id and f.flightRoutes~=nil then detail=detail..'\n'..safe(f.flightNote or string.format('Recorded flight routes considered: %d.',f.flightRoutes)) end
     f.phase:SetText('Previous navigation is unchanged.');f.detail:SetText(detail)
-    setReport(f,report)
-    actionText(f,'Dismiss');position(f);f:Show();f:Raise()
+    if direct then
+        f.title:SetText(preview and 'Preview straight-line guidance?' or 'Use straight-line guidance?')
+        f.direct:SetText(preview and 'Preview line' or 'Use straight line')
+        f.destination:SetText(string.format('%.1f, %.1f   %s',candidate.x*100,candidate.y*100,safe(candidate.name)))
+        f.detail:SetText(detail..'\nThe arrow ignores obstacles and points straight to your pin. This choice applies only to this trip.')
+    end
+    setReport(f,report,direct)
+    actionText(f,direct and 'Cancel' or 'Dismiss');position(f);f:Show();f:Raise()
+    return direct~=nil
 end
 function S.Clear() if S.frame then S.frame:Hide();setReport(S.frame,nil);S.frame.jobID=nil;S.frame.state=nil end end
+function S.ClearOffer() if S.frame and S.frame.onDirect then S.Clear() end end
 function S.Update(elapsed)
     local f=S.frame;if not f or not f:IsShown() then return end
     elapsed=type(elapsed)=='number' and math.max(0,elapsed) or 0

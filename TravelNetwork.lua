@@ -50,12 +50,13 @@ function P.CanImproveWithStructure(a,b,limit,points)
         end
         return best,arc
     end
-    for _,e in ipairs(d.edges or {}) do if e.structure and A.Structures and A.Structures.Get(e) then
+    for _,e in ipairs(d.edges or {}) do if e.structure and A.Structures then
         for direction=1,2 do
             local first,last=direction==1 and e.a or e.b,direction==1 and e.b or e.a
-            if first.mapID==a.mapID and last.mapID==b.mapID then
+            -- Validate terrain only for corridors on the relevant maps.
+            if first.mapID==a.mapID and last.mapID==b.mapID and e.distance then
                 local lower=(P.Distance(a,first) or math.huge)+e.distance+(P.Distance(last,b) or math.huge)
-                if lower<limit-.0001 then
+                if lower<limit-.0001 and A.Structures.Get(e) then
                     local firstDistance,firstArc=nearest(first);local lastDistance,lastArc=nearest(last)
                     -- A loose endpoint bearing mistakes road meanders for a
                     -- bridge detour. Require a potential shortcut of the actual
@@ -342,7 +343,9 @@ function P.Plan(a,b,options)
         for source in pairs(incoming[map] or {}) do if hops[source]==nil then hops[source]=hops[map]+1;reverseQueue[#reverseQueue+1]=source end end
         nextMap=nextMap+1
     end
-    if (hops[a.mapID] or 0)>=3 and not startAccess and not goalAccess then
+    -- Prove isolated same-zone destinations unreachable before an exhaustive
+    -- search spends the walking budget on unrelated exits.
+    if not startAccess and not goalAccess and ((hops[a.mapID] or 0)>=3 or P.SeparateGround(a,b)) then
         if A.PlanningJob then A.PlanningJob.Report('Checking reachable connections') end
         if regionNetworkConnected(graph,a,b,transports,options)==false then
             if options.walkingOnly then return nil,'No verified walking network connects the start and destination ground regions.' end
