@@ -736,6 +736,19 @@ for cycle=1,3 do
 end
 moving=false;A.UpdateOpacity();assert(A.map:GetAlpha()==.9)
 moving=true;A.UpdateOpacity();assert(A.map:GetAlpha()==.45)
+A.db.alpha=1;A.db.movingAlpha=1;A.UpdateOpacity()
+-- A fader registered after OnShow can write between the bar's .15s polls.
+deferred[A.map]=true
+for frame=1,30 do
+ nativeTick()
+ A.bar:GetScript('OnUpdate')(A.bar,1/60)
+ assert(A.map:GetAlpha()==1,'100% opacity dropped on frame '..frame)
+end
+A.map:Hide();A.map:SetAlpha(.5)
+assert(A.map:GetAlpha()==.5,'hidden map must allow native fade cleanup')
+A.map:Show();assert(A.map:GetAlpha()==1,'reopening must restore the selected opacity')
+A.db.movingAlpha=.45;A.UpdateOpacity()
+A.map:SetAlpha(1);assert(A.map:GetAlpha()==.45,'a competing write must not flash a translucent map')
 A.db.compact=false;A.UpdateOpacity();assert(A.map:GetAlpha()==1)
 PlayerMovementFrameFader=nil;IsPlayerMoving=nil
 A.db.compact=oldCompact;A.db.alpha=oldAlpha;A.db.movingAlpha=oldMoving;A.UpdateOpacity()

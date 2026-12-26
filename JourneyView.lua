@@ -355,7 +355,9 @@ function V.CancelPreview()
     V.plan=nil;V.candidate=nil;V.followActive=false;V.followDirect=false
     if A.navigationWindow then A.navigationWindow.status:SetText('Routing preference changed.') end
 end
-function V.Preview(candidate,mode)
+function V.Preview(requested,mode)
+    local candidate,why=A.Navigation.ResolveDestination(requested)
+    if not candidate then return A.Navigation.RejectRequest(requested,why,{preview=true}) end
     local drawer=A.drawerKey=='navigate' and A.map:IsShown() and 'navigate' or nil
     if (mode or A.db.navigationMode)=='direct' then
         local plan,reason=A.Journey.DirectPlan(candidate)

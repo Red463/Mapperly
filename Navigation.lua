@@ -23,6 +23,30 @@ function N.Parse(x,y)
     return x/100,y/100
 end
 local function library() return LibStub and LibStub('HereBeDragons-2.0',true) end
+local function overview(map)
+    return map==947 or A.IsOverviewMap and A.IsOverviewMap(map)
+end
+-- Azeroth uses a different projection for each continent. Follow the native
+-- map hit tests so overlapping zone rectangles never decide the destination.
+function N.ResolveDestination(pin)
+    local map,x,y=pin.map or pin.mapID,pin.x,pin.y
+    if not overview(map) then return pin end
+    local hbd=library()
+    if hbd and hbd.TranslateZoneCoordinates and C_Map.GetMapInfoAtPosition then
+        for depth=1,2 do
+            local info=C_Map.GetMapInfoAtPosition(map,x,y)
+            local child=info and info.mapID
+            if not number(child) or child<=0 or child==map then break end
+            local ok,cx,cy=pcall(hbd.TranslateZoneCoordinates,hbd,x,y,map,child)
+            if not ok or not number(cx) or not number(cy) or cx<0 or cx>1 or cy<0 or cy>1 then break end
+            map,x,y=child,cx,cy
+            if not overview(map) then
+                return {map=map,x=x,y=y,name=pin.name,walkingOnly=pin.walkingOnly}
+            end
+        end
+    end
+    return nil,'Could not identify the destination zone. Zoom in and choose a point on the zone map.'
+end
 local function refresh()
     -- Map.OnShow rebuilds the pins when the player opens the map again.
     if A.map and A.RefreshPins and A.map:IsShown() then A.RefreshPins() end
@@ -137,13 +161,15 @@ function N.Start(map,x,y,name,options)
     if nx==nil then return N.RejectRequest(nil,ny,options) end
     map=tonumber(map)
     if not number(map) or map<1 or map%1~=0 then return N.RejectRequest(nil,'Choose a map before entering coordinates.',options) end
-    local candidate={map=map,x=nx,y=ny,name=type(name)=='string' and name:sub(1,120) or nil}
+    local requested={map=map,x=nx,y=ny,name=type(name)=='string' and name:sub(1,120) or nil}
+    local candidate,why=N.ResolveDestination(requested)
+    if not candidate then return N.RejectRequest(requested,why,options) end
     local hbd=library()
     if not hbd or type(hbd.GetWorldCoordinatesFromZone)~='function' then return N.RejectRequest(candidate,'Map coordinates are not available yet. Try again shortly.',options) end
-    local ok,wx,wy,instance=pcall(hbd.GetWorldCoordinatesFromZone,hbd,nx,ny,map)
+    local ok,wx,wy,instance=pcall(hbd.GetWorldCoordinatesFromZone,hbd,candidate.x,candidate.y,candidate.map)
     if not ok or not number(wx) or not number(wy) or not number(instance) then return N.RejectRequest(candidate,'This map cannot be used for navigation. Open a zone or continent map.',options) end
-    local info=C_Map.GetMapInfo and C_Map.GetMapInfo(map)
-    local zone=info and info.name or 'Map '..map
+    local info=C_Map.GetMapInfo and C_Map.GetMapInfo(candidate.map)
+    local zone=info and info.name or 'Map '..candidate.map
     if not candidate.name or candidate.name:match('^%s*$') then candidate.name=zone end
     candidate.worldX,candidate.worldY,candidate.instance=wx,wy,instance
     candidate.category='navigation';candidate.zone=zone

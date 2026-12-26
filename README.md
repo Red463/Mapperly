@@ -8,7 +8,7 @@ Mapperly works on its own with standard maps. Install the separate **Mapperly HD
 
 A cleaner world map for **WoW Forever**. Compact and enlarged views, painted location markers, custom notes and coordinate navigation, styled to fit the original game.
 
-**Version: 1.2.21** | **Interface: 16001**
+**Version: 1.2.22** | **Interface: 16001**
 
 [Download the latest release](https://github.com/Red463/Mapperly/releases/latest) | [Report an issue](https://github.com/Red463/Mapperly/issues)
 
@@ -20,13 +20,13 @@ Use `/mapperly npcs` to see the saved count, `/mapperly npcs 352` to see a speci
 
 When you open an NPC interaction outside combat on a supported map, Mapperly records the NPC's position when available. Otherwise it saves your interaction point as an approximation. Each faction uses its own sightings. A nearby sighting can update the closest matching service, quest pickup or turn-in within 200 yards. Roaming NPCs may move again. Flight paths, landing points and quest objective areas stay unchanged. The history holds up to eight locations per NPC and 4,096 total.
 
-Version 1.2.20 hides unreleased raids on zone and continent maps. Dungeon searches now exclude raids. See the [changelog](CHANGELOG.md) for the full release notes.
+Version 1.2.22 fixes map opacity flicker and resolves waypoints on Azeroth and continent maps to their destination zones. See the [changelog](CHANGELOG.md) for the full release notes.
 
 Mapperly shows 84 bundled spirit healer locations on zone maps by default. Use the map toolbar’s **Filters** button to toggle **Spirit healers**. Version 1.2.10 restores the row label and keeps the full filter list visible. See the [changelog](CHANGELOG.md).
 
 ## Installation
 
-1. Download **Mapperly-1.2.20.zip** from the release page.
+1. Download **Mapperly-1.2.22.zip** from the release page.
 2. Extract the `Mapperly` folder into your WoW Forever `Interface/AddOns` directory.
 3. Restart the game or run `/reload` when updating an existing installation.
 4. Open the world map with **M**.
@@ -188,6 +188,7 @@ python tests/map_position.py
 python tests/way_command.py
 python tests/journey.py
 python tests/journey_navigation.py
+python tests/overview_navigation.py
 python tests/feathermoon_navigation.py
 python tests/auto_flights.py
 python tests/journey_ui.py

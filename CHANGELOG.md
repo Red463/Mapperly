@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.22 - 2026-12-26
+
+- Fixed a flicker when another fade changed the world map's opacity between updates, even with both opacity sliders at 100%.
+- Route planning and previews now use the destination zone when you select a waypoint on the Azeroth or continent map.
+- If the game can't identify the zone, Mapperly asks you to zoom in and keeps your current route.
+
 ## 1.2.21 - 2026-12-25
 
 - Smart routing can guide you to reachable ground within 300 yards of a blocked pin, then switch to a straight-line final approach. Both maps show the last stretch with dashes.
