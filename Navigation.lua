@@ -62,19 +62,34 @@ end
 local function rotate(f,angle)
     f.renderAngle=angle;f.icon:SetRotation(angle);f.shadow:SetRotation(angle)
 end
+local function labelStyle(text,font,r,g,b)
+    text:SetFontObject(font)
+    text:SetTextColor(r,g,b,1)
+    text:SetShadowColor(0,0,0,1)
+    text:SetShadowOffset(1,-1)
+end
 local function waiting(reason)
     local f=N.frame
-    f.bearing=nil;f.renderAngle=nil;f.icon:Hide();f.shadow:Hide()
-    if f.remaining then f.remaining:Hide() end
-    f.label:SetFontObject('GameFontNormal');f.label:SetText(reason);f:Show()
+    f.bearing=nil;f.renderAngle=nil
+    f.icon:Hide();f.shadow:Hide();f.compass:Hide()
+    f.remaining:Hide();f.destination:Hide()
+    if not f.waiting then
+        f.waiting=true
+        f.shade:SetSize(270,72)
+        labelStyle(f.label,'GameFontNormal',1,.85,.57)
+    end
+    f.label:SetText(reason);f:Show()
 end
-local function journeyLayout(f,walking)
-    local following=not not walking
-    local transit=following and A.Journey.Leg() and A.Journey.Leg().kind=='transport' or false
-    if f.following~=following or f.onTransport~=transit then
-        f.following=following;f.onTransport=transit;f.destination:ClearAllPoints()
-        f.destination:SetPoint('TOP',f,'TOP',0,transit and -130 or following and -96 or -78)
-        f:SetHeight(transit and 160 or 126);f.remaining:SetWidth(transit and 260 or 200)
+local function journeyLayout(f,detail)
+    local leg=detail and A.Journey and A.Journey.Leg()
+    local transit=leg and leg.kind=='transport' or false
+    if f.waiting or f.detail~=detail or f.onTransport~=transit then
+        f.waiting=nil
+        labelStyle(f.label,'GameFontNormalLarge',1,.973,.894)
+        f.detail=detail;f.onTransport=transit;f.destination:ClearAllPoints()
+        f.destination:SetPoint('TOP',f,'TOP',0,transit and -140 or detail and -103 or -86)
+        f:SetHeight(transit and 164 or 126);f.remaining:SetWidth(transit and 260 or 200)
+        f.shade:SetSize(transit and 328 or 254,transit and 126 or detail and 82 or 66)
     end
 end
 function N.Build()
@@ -95,12 +110,28 @@ function N.Build()
         if button=='RightButton' then N.Stop()
         elseif button=='LeftButton' and not self.wasDragged and A.ShowNavigationInput then A.ShowNavigationInput(N.target and N.target.map) end
     end)
-    f.shadow=f:CreateTexture(nil,'ARTWORK',nil,0);f.shadow:SetTexture('Interface\\AddOns\\Mapperly\\Media\\GuideArrow');f.shadow:SetSize(48,48);f.shadow:SetVertexColor(0,0,0,.7)
-    f.icon=f:CreateTexture(nil,'ARTWORK',nil,1);f.icon:SetTexture('Interface\\AddOns\\Mapperly\\Media\\GuideArrow');f.icon:SetSize(48,48);f.icon:SetPoint('TOP',f,'TOP',0,0)
-    f.shadow:SetPoint('CENTER',f.icon,'CENTER',2,-2)
-    f.label=f:CreateFontString(nil,'OVERLAY','GameFontNormalLarge');f.label:SetPoint('TOP',f,'TOP',0,-54);f.label:SetWidth(200);f.label:SetJustifyH('CENTER')
-    f.remaining=f:CreateFontString(nil,'OVERLAY','GameFontHighlightSmall');f.remaining:SetPoint('TOP',f,'TOP',0,-76);f.remaining:SetWidth(200);f.remaining:SetJustifyH('CENTER');f.remaining:Hide()
-    f.destination=f:CreateFontString(nil,'OVERLAY','GameFontHighlightSmall');f.destination:SetPoint('TOP',f,'TOP',0,-78);f.destination:SetWidth(200);f.destination:SetWordWrap(false);f.destination:SetJustifyH('CENTER')
+    local function art(name,level)
+        local texture=f:CreateTexture(nil,'ARTWORK',nil,level)
+        texture:SetTexture('Interface\\AddOns\\Mapperly\\Media\\'..name)
+        texture:SetSize(64,64)
+        texture:SetSnapToPixelGrid(false);texture:SetTexelSnappingBias(0)
+        return texture
+    end
+    f.shade=art('GuideShade',-2);f.shade:SetPoint('TOP',f,'TOP',0,-49);f.shade:SetSize(254,82)
+    f.compass=art('GuideCompass',-1);f.compass:SetPoint('TOP',f,'TOP',0,0)
+    f.icon=art('GuidePointer',1);f.icon:SetPoint('CENTER',f.compass,'CENTER',0,0)
+    f.shadow=art('GuidePointer',0);f.shadow:SetPoint('CENTER',f.icon,'CENTER',0,-1.5)
+    f.shadow:SetVertexColor(0,0,0,.46)
+    local function line(font,y)
+        local text=f:CreateFontString(nil,'OVERLAY',font)
+        text:SetPoint('TOP',f,'TOP',0,y);text:SetWidth(200);text:SetJustifyH('CENTER')
+        return text
+    end
+    f.label=line('GameFontNormalLarge',-64)
+    f.remaining=line('GameFontHighlightSmall',-86);f.remaining:Hide()
+    labelStyle(f.remaining,'GameFontHighlightSmall',.94,.93,.89)
+    f.destination=line('GameFontNormal',-103);f.destination:SetWordWrap(false)
+    labelStyle(f.destination,'GameFontNormal',1,.83,.52)
     f:SetScript('OnEnter',function(self)
         GameTooltip:SetOwner(self,'ANCHOR_RIGHT');GameTooltip:SetText('Mapperly navigation')
         if N.target then GameTooltip:AddLine(string.format('%s: %.4f, %.4f',N.target.zone,N.target.x*100,N.target.y*100),1,.82,0,true) end
@@ -127,7 +158,10 @@ local function activate(candidate,plan)
     if A.Journey then if plan then A.Journey.Install(plan) else A.Journey.Clear() end end
     if A.Destinations then A.Destinations.Remember(candidate) end
     N.Build();N.frame.bearing=nil;N.frame.renderAngle=nil
-    N.frame.destination:SetText(string.format('%s (%.1f, %.1f)',candidate.name,candidate.x*100,candidate.y*100))
+    -- Named destinations already expose exact coordinates in the tooltip.
+    local title=candidate.name
+    if title==candidate.zone then title=string.format('%s (%.1f, %.1f)',title,candidate.x*100,candidate.y*100) end
+    N.frame.destination:SetText(title)
     if A.JourneySession then A.JourneySession.Installed(candidate) end
     candidate.sessionResume=nil
     N.Tick();refresh()
@@ -278,7 +312,7 @@ function N.Tick()
     end
     if N.handoffPending then
         if N.pending==N.handoffPending and A.PlanningJob.IsRunning() then
-            N.Build();journeyLayout(N.frame,A.Journey.active);waiting('Updating walking route...');return
+            N.Build();waiting('Updating walking route...');return
         end
         N.handoffPending=nil
     end
@@ -355,11 +389,10 @@ function N.Tick()
             not N.pending and not N.deferredRoutingTarget and not A.PlanningJob.IsRunning() then
             local ok,why=restart(target,{mode='terrain',automatic=true,continueJourney=true})
             if ok and N.pending then
-                N.handoffPending=N.pending;journeyLayout(N.frame,walking);waiting('Updating walking route...');return
+                N.handoffPending=N.pending;waiting('Updating walking route...');return
             end
             if not ok then N.recoveryError=why end
         end
-        journeyLayout(N.frame,walking)
         if not bend then
             if reason=='arrived' then N.Stop(true) else waiting(reason) end
             return
@@ -388,20 +421,20 @@ function N.Tick()
     local heading=facing()
     if heading==nil then waiting('Direction unavailable');return end
     local f=N.frame
-    local following=not not walking
-    journeyLayout(f,walking or target.finalApproach)
-    if following then
+    local detail
+    if walking then
         local status=A.Journey.transportMessage or (N.autoReplan and 'Updating route' or A.RouteRecovery and A.RouteRecovery.IsOffRoute() and 'Rejoin route' or A.Journey.inStructure and 'Tunnel passage' or A.Journey.crossing and 'Zone crossing' or A.Journey.index<#walking.points and 'Next turn' or walking.approachDistance and 'Approach' or 'Destination')
-        f.remaining:SetText(string.format('%s  |  %d yd remaining',status,math.floor(remaining+.5)))
-        f.remaining:Show()
-    elseif target.finalApproach then
-        f.remaining:SetText('Final approach');f.remaining:Show()
-    else f.remaining:Hide() end
+        if status~='Destination' or walking.finalPin then
+            detail=string.format('%s  ·  %d yd remaining',status,math.floor(remaining+.5))
+        end
+    elseif target.finalApproach then detail='Final approach' end
+    journeyLayout(f,detail~=nil)
+    f.remaining:SetText(detail or '')
+    if detail then f.remaining:Show() else f.remaining:Hide() end
     f.bearing=N.Bearing(dx,dy)
-    f.label:SetFontObject('GameFontNormalLarge')
     f.label:SetText(string.format('%d yd',math.floor(distance+.5)))
     if f.renderAngle==nil then rotate(f,normalize(f.bearing-heading)) end
-    f.icon:Show();f.shadow:Show();f:Show()
+    f.compass:Show();f.icon:Show();f.shadow:Show();f.destination:Show();f:Show()
 end
 function N.Pause()
     cancelAutomatic()

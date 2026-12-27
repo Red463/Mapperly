@@ -146,7 +146,7 @@ function Q.RouteTarget(selected,mode)
     if not pin then return nil,why end
     if (mode or A.db and A.db.navigationMode)=='direct' or not A.Terrain or not A.Terrain.Zone(pin.map) then return pin end
     local exact={mapID=pin.map,x=pin.x,y=pin.y}
-    if A.Terrain.Segment(exact,exact) then return pin end
+    if A.Terrain.Segment(exact,exact) or A.CityMesh and A.CityMesh.CoversGoal(exact) then return pin end
     -- NPC and object coordinates can be inside a building or a prohibited
     -- root-terrain cell. Route only to nearby permitted ground; do not invent
     -- a walking segment through the excluded area to the exact quest point.

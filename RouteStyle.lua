@@ -1,13 +1,12 @@
 local _,A=...
 local S={};A.RouteStyle=S
-local teal={.075,.56,.60,1}
-local minimapTeal={.29,.79,.81,1}
-local ink={.035,.14,.16,.94}
-local slate={.49,.57,.63,.48}
-local fadedInk={.10,.14,.16,.38}
-local shapes={chevron=true,triangle=true,none=true}
+local turquoise={38/255,220/255,193/255,1}
+local ink={.025,.15,.18,.97}
+local trail={.53,.73,.72,.44}
+local fadedInk={.04,.14,.16,.32}
+local shapes={dart=true,chevron=true,triangle=true,none=true}
 
-function S.Color(key,mini)
+function S.Color(key)
     local custom=A.db and A.db[key]
     if type(custom)=='table' then
         local valid=true
@@ -15,20 +14,43 @@ function S.Color(key,mini)
             local n=custom[i]
             if type(n)~='number' or not (n>=0 and n<=1) then valid=false;break end
         end
-        if valid then return {custom[1],custom[2],custom[3],key=='routeCompletedColor' and slate[4] or 1} end
+        if valid then return {custom[1],custom[2],custom[3],key=='routeCompletedColor' and trail[4] or 1} end
     end
-    if key=='routeCompletedColor' then return slate end
-    return mini and minimapTeal or teal
+    if key=='routeCompletedColor' then return trail end
+    return turquoise
 end
 
 function S.Width()
     local width=A.db and A.db.routeLineWidth
-    return type(width)=='number' and width>=1 and width<=6 and math.floor(width) or 3
+    return type(width)=='number' and width>=1 and width<=6 and math.floor(width) or 5
 end
 
 function S.Shape()
     local shape=A.db and A.db.routeMarkerShape
-    return shapes[shape] and shape or 'chevron'
+    return shapes[shape] and shape or 'dart'
+end
+
+-- The route ends at the pointed tip. Keep the artwork above the actual
+-- waypoint, including when the map canvas is zoomed.
+S.pinOffset=7/16
+function S.PinTexture(size)
+    return 'Interface\\AddOns\\Mapperly\\Media\\Markers\\Route\\'..(size<=24 and 'Small\\' or '')..'Destination'
+end
+function S.ShowPin(view,anchor,x,y,size,unit)
+    local pin=view.destination
+    if not pin then
+        pin=view.overlay:CreateTexture(nil,'OVERLAY',nil,5)
+        view.destination=pin
+    end
+    if view.destinationSize~=size then
+        pin:SetTexture(S.PinTexture(size))
+        view.destinationSize=size
+    end
+    size=size*(unit or 1)
+    pin:ClearAllPoints()
+    pin:SetSize(size,size)
+    pin:SetPoint('CENTER',view.overlay,anchor,x,y+size*S.pinOffset)
+    pin:Show()
 end
 
 function S.Completed(plan,i)
@@ -50,10 +72,28 @@ function S.Chevron(x,y,dx,dy,size)
     return x-dx*size-dy*size*.6,y-dy*size+dx*size*.6,x-dx*size+dy*size*.6,y-dy*size-dx*size*.6
 end
 function S.Hide(pool)
+    if pool.darts then
+        for _,dart in ipairs(pool.darts) do dart:Hide() end
+    end
     for _,pair in ipairs(pool) do
         for _,line in ipairs(pair) do line:Hide() end
         for _,line in ipairs(pair.outline) do line:Hide() end
     end
+end
+
+local function showDart(pool,index,parent,options,x,y,dx,dy)
+    pool.darts=pool.darts or {}
+    local dart=pool.darts[index]
+    if not dart then
+        dart=parent:CreateTexture(nil,'OVERLAY',nil,3)
+        dart:SetTexture('Interface\\AddOns\\Mapperly\\Media\\RouteDart')
+        dart:SetSnapToPixelGrid(false);dart:SetTexelSnappingBias(0)
+        pool.darts[index]=dart
+    end
+    local size=(options.minimap and 15 or 18)*(options.worldUnit or 1)
+    dart:ClearAllPoints();dart:SetPoint('CENTER',parent,options.anchor,x,y)
+    dart:SetSize(size,size);dart:SetRotation(math.atan2(-dx,dy))
+    dart:Show()
 end
 function S.HideLines(pool)
     -- World-map lines are indexed by route point and may have gaps.
@@ -147,6 +187,52 @@ local function reserveGap(segments,i,first,last)
     end
 end
 
+-- Place gold pointers by screen distance along each visible walk. The line
+-- stays solid underneath, even when a bend spans several short segments.
+local function markDarts(segments,markers,parent,options)
+    local unit=options.worldUnit or 1
+    local spacing=options.dartSpacing or options.spacing
+    local nextAt,used,fromPlayer=spacing,0,false
+    local best,bestDistance
+    local last=segments[#segments]
+    local placed={}
+    local function visible(x,y)
+        local r=(options.minimap and 8 or 10)*unit
+        -- Keep the pin and its tip clear, including approaches from above.
+        if last and not options.noEndCap and (last[3]-x)^2+(last[4]+9*unit-y)^2<(20*unit)^2 then return false end
+        for i=1,#placed,2 do
+            if (placed[i]-x)^2+(placed[i+1]-y)^2<(24*unit)^2 then return false end
+        end
+        local inside=options.inside
+        return not inside or inside(x-r,y-r) and inside(x+r,y-r) and inside(x-r,y+r) and inside(x+r,y+r)
+    end
+    for _,s in ipairs(segments) do
+        if not s.connected then nextAt=spacing;fromPlayer=false end
+        if s.fromPlayer then fromPlayer=true end
+        if s.kind=='ahead' and s.length>0 then
+            local dx,dy=(s[3]-s[1])/s.length,(s[4]-s[2])/s.length
+            while nextAt<=s.length do
+                local x,y=s[1]+dx*nextAt,s[2]+dy*nextAt
+                if visible(x,y) then
+                    if options.minimap then
+                        if fromPlayer then return showDart(markers,1,parent,options,x,y,dx,dy) end
+                        local d=x*x+y*y
+                        if not bestDistance or d<bestDistance then bestDistance=d;best={x,y,dx,dy} end
+                    else
+                        used=used+1
+                        placed[2*used-1],placed[2*used]=x,y
+                        showDart(markers,used,parent,options,x,y,dx,dy)
+                        if used>=options.limit then return end
+                    end
+                end
+                nextAt=nextAt+spacing
+            end
+            nextAt=nextAt-s.length
+        end
+    end
+    if best then showDart(markers,1,parent,options,unpack(best)) end
+end
+
 local function markRoute(segments,markers,parent,options)
     local carry,used=0,0
     local best,index,position,glyph,fromPlayer,foundForward
@@ -181,12 +267,12 @@ local function subpixel(region)
     if region.SetTexelSnappingBias then region:SetTexelSnappingBias(0) end
 end
 
-local function paintStroke(line,parent,anchor,ax,ay,bx,by,color,edgeColor,width,border,world)
+local function paintStroke(line,parent,anchor,ax,ay,bx,by,color,edgeColor,width,border)
     local edge=line.routeCasing
     if not edge then
         edge=parent:CreateLine(nil,'OVERLAY');line.routeCasing=edge
         edge:SetDrawLayer('OVERLAY',-1);line:SetDrawLayer('OVERLAY',0)
-        if world then subpixel(line);subpixel(edge) end
+        subpixel(line);subpixel(edge)
     end
     edge:SetThickness(width+border);edge:SetColorTexture(unpack(edgeColor))
     line:SetThickness(width);line:SetColorTexture(unpack(color))
@@ -202,7 +288,7 @@ local function stroke(base,pool,parent,ax,ay,bx,by,gaps,used,anchor,color,edgeCo
     for i,piece in ipairs(pieces) do
         local line=base
         if i>1 then used=used+1;line=pool[used];if not line then line=parent:CreateLine(nil,'OVERLAY');pool[used]=line end end
-        paintStroke(line,parent,anchor,piece[1],piece[2],piece[3],piece[4],color,edgeColor,width,1.5*(unit or 1),unit)
+        paintStroke(line,parent,anchor,piece[1],piece[2],piece[3],piece[4],color,edgeColor,width,1.5*(unit or 1))
     end
     return used
 end
@@ -240,9 +326,9 @@ end
 
 function S.Render(segments,markers,fragments,parent,options)
     options.shape=S.Shape()
-    local widthFactor=S.Width()/3
-    local strokeWidth=options.strokeWidth*widthFactor
-    local aheadColor=S.Color('routeAheadColor',options.minimap)
+    local width=S.Width()
+    local strokeWidth=width*(options.minimap and .7 or options.worldUnit or 1)
+    local aheadColor=S.Color('routeAheadColor')
     local completedColor=S.Color('routeCompletedColor')
     local dotted,dashed=0,0
     for i,s in ipairs(segments) do
@@ -253,7 +339,8 @@ function S.Render(segments,markers,fragments,parent,options)
         if s.kind=='transport' then dotted=dotted+s.length
         elseif s.kind=='completed' then dashed=dashed+s.length end
     end
-    if options.shape~='none' then markRoute(segments,markers,parent,options) end
+    if options.shape=='dart' then markDarts(segments,markers,parent,options)
+    elseif options.shape~='none' then markRoute(segments,markers,parent,options) end
     -- A long visible route gets wider spacing instead of allocating thousands
     -- of decorative regions or cutting off the last half of a sailing leg.
     local mini,unit=options.minimap,options.worldUnit
@@ -261,8 +348,8 @@ function S.Render(segments,markers,fragments,parent,options)
     local dashPeriod=math.max(mini and 9 or 13,dashed/(mini and 48 or 360))
     local phase,usedDots,usedFragments,usedJoins=0,0,0,0
     fragments.dots=fragments.dots or {}
-    if unit then fragments.joins=fragments.joins or {} end
-    for _,s in ipairs(segments) do
+    fragments.joins=fragments.joins or {}
+    for i,s in ipairs(segments) do
         if not s.connected then phase=0 end
         if s.kind=='transport' then
             s.base:Hide()
@@ -275,7 +362,7 @@ function S.Render(segments,markers,fragments,parent,options)
                 local x,y=s[1]+(s[3]-s[1])*t,s[2]+(s[4]-s[2])*t
                 if not options.inside or options.inside(x,y) then
                     usedDots=usedDots+1
-                    dotAt(fragments.dots,usedDots,parent,options.anchor,x,y,(mini and 3.8 or 4.6*(unit or 1))*math.sqrt(widthFactor))
+                    dotAt(fragments.dots,usedDots,parent,options.anchor,x,y,(mini and 3.8 or 4.6*(unit or 1))*math.sqrt(width/5))
                 end
                 at=at+dotPeriod
             end
@@ -287,14 +374,18 @@ function S.Render(segments,markers,fragments,parent,options)
             for i=1,count-1 do s.gaps[i]={(i-.4)*period,i*period} end
             usedFragments=stroke(s.base,fragments,parent,s[1],s[2],s[3],s[4],s.gaps,
                 usedFragments,options.anchor,aheadColor,ink,strokeWidth,unit)
-        elseif unit then
+        elseif unit or s.kind=='ahead' and #s.gaps==0 then
             local completed=s.kind=='completed'
             local color,edgeColor=completed and completedColor or aheadColor,completed and fadedInk or ink
-            local width,border=strokeWidth-(completed and .65*unit*widthFactor or 0),1.5*unit
-            paintStroke(s.base,parent,options.anchor,s[1],s[2],s[3],s[4],color,edgeColor,width,border,true)
-            if s.connected then
+            local width,border=strokeWidth*(completed and .56 or 1),1.5*(unit or 1)
+            paintStroke(s.base,parent,options.anchor,s[1],s[2],s[3],s[4],color,edgeColor,width,border)
+            if s.connected and #segments[i-1].gaps==0 then
                 usedJoins=usedJoins+1
                 joinAt(fragments.joins,usedJoins,parent,options.anchor,s[1],s[2],color,edgeColor,width,border)
+            end
+            if i==#segments and s.kind=='ahead' and not options.noEndCap then
+                usedJoins=usedJoins+1
+                joinAt(fragments.joins,usedJoins,parent,options.anchor,s[3],s[4],color,edgeColor,width,border)
             end
         else
             local completed=s.kind=='completed'
@@ -309,7 +400,7 @@ function S.Render(segments,markers,fragments,parent,options)
             end
             usedFragments=stroke(s.base,fragments,parent,s[1],s[2],s[3],s[4],s.gaps,
                 usedFragments,options.anchor,completed and completedColor or aheadColor,
-                completed and fadedInk or ink,strokeWidth-(completed and .65*widthFactor or 0))
+                completed and fadedInk or ink,strokeWidth*(completed and .56 or 1))
         end
     end
 end

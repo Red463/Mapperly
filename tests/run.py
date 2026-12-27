@@ -5,8 +5,13 @@ root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root/'.test-deps'))
 from lupa.lua51 import LuaRuntime
 lua = LuaRuntime(unpack_returned_tuples=True)
-for path in root.rglob('*.lua'):
-    lua.execute('assert(loadstring(...))', path.read_text(encoding='utf-8-sig'))
+# Skip generated previews, intermediate terrain and local dependencies.
+for entry in root.iterdir():
+    if entry.name in ('output','dist','.test-deps','.git','.venv'):
+        continue
+    for path in (entry.rglob('*.lua') if entry.is_dir() else [entry]):
+        if path.suffix=='.lua':
+            lua.execute('assert(loadstring(...))', path.read_text(encoding='utf-8-sig'))
 lua.execute('A = {}; assert(loadstring(...))("Mapperly", A)', (root/'Store.lua').read_text())
 lua.execute('''
 local db=A.InitStore({scale=99, movingAlpha=-1, filters={mail=false}, notes=false})
@@ -360,7 +365,8 @@ local savedNoteCount=#A.db.notes
 A.Navigation.target={map=A.map:GetMapID(),x=.4,y=.6,name='Navigation destination',category='navigation'}
 A.RefreshPins()
 assert(#A.pinPool==1 and A.pinPool[1].data.category=='navigation','destination pin must remain visible with all location filters disabled')
-assert(A.pinPool[1].icon.texture:find('Markers',1,true) and A.pinPool[1].icon.texture:match('Destination$'),'destination must use the painted marker asset')
+assert(A.pinPool[1].icon.texture==A.RouteStyle.PinTexture(A.pinPool[1]:GetWidth()),'destination must use the route pin')
+assert(A.pinPool[1].icon.point[5]==A.pinPool[1]:GetWidth()*A.RouteStyle.pinOffset,'pin tip must match the destination')
 assert(A.pinPool[1].frameLevelType=='PIN_FRAME_LEVEL_WAYPOINT_LOCATION','destination must use the native waypoint layer')
 assert(not A.pinPool[1]:ShouldMouseButtonBePassthrough('RightButton'))
 A.pinPool[1]:OnClick('RightButton')

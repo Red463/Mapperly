@@ -1,5 +1,15 @@
 # Capital city walking routes
 
+## World walking update
+
+With the [regional packs](../Data/WorldMesh-SOURCES.md) enabled, the three sample sites in each of the six capitals now connect in both directions on the walking mesh. Run `python tests/world_mesh.py` to replay those routes, the zone handoffs and one local trip per supported map. These examples measure the selected routes and cannot establish coverage for every street or floor.
+
+## Stormwind mesh update
+
+The original survey below predates the dedicated [Stormwind walking mesh](../Data/CityMesh-SOURCES.md). The same six directed trips now use connected floors in both road settings. The three service positions are near Innkeeper Allison, the Old Town mailbox and High Priestess Laurena. Run `python tests/city_mesh.py` for the endpoint, floor, clearance, steering and recovery checks. The broader service sample uses one origin, the inn, and deduplicates by service name within the city bounds in that test.
+
+## Original terrain survey
+
 The six routable capital city maps were tested using the production journey planner. The tests used three points per city, all six directions between them, with transport disabled. Each trip was planned twice, with road preference off and at Strong. Road coverage is the percentage of walking distance on the addon's road overlay, sampled every two yards. These are offline planner checks. They do not establish that a character can physically walk a generated line.
 
 | Capital | Routes generated per setting | Road coverage, off | Road coverage, Strong | Bridge and passage findings from native build 70959 |

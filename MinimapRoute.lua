@@ -51,6 +51,7 @@ end
 local worldByPoint=setmetatable({},{__mode='k'})
 function R.Update()
     local style=A.RouteStyle
+    if R.destination then R.destination:Hide() end
     style.HideLines(R.lines);style.HideLines(R.fragments);style.Hide(R.directions)
     if not A.db or not A.JourneyView then return end
     -- Direct-bearing map lines follow the player even with the map reopened.
@@ -88,7 +89,7 @@ function R.Update()
     if R.overlay:GetParent()~=Minimap then R.overlay:SetParent(Minimap);R.overlay:SetAllPoints(Minimap) end
     R.overlay:SetFrameLevel(Minimap:GetFrameLevel()+2)
     local segments={};local split=true
-    local marks={minimap=true,spacing=35,limit=1,size=4.5,thickness=1.6,strokeWidth=2.5,anchor='CENTER',inside=function(x,y)
+    local marks={minimap=true,spacing=35,limit=1,size=4.5,thickness=1.6,anchor='CENTER',inside=function(x,y)
         return x*x+y*y>=144 and R.Clip(x,y,x,y,width,height,shape)~=nil
     end}
     local function append(x1,y1,x2,y2,kind,fromPlayer)
@@ -132,6 +133,21 @@ function R.Update()
             end
         else split=true end
         x1,y1=x2,y2
+    end
+    marks.noEndCap=true
+    -- Only show the true end of the route. Check the full glyph against
+    -- the minimap mask and leave the native player arrow unobstructed.
+    if x1 then
+        local function clear(x,y)
+            return R.Clip(x,y,x,y,width,height,shape)~=nil
+        end
+        local dy=math.max(0,math.abs(y1+16*style.pinOffset)-8)
+        if math.max(0,math.abs(x1)-6)^2+dy^2>=64 and clear(x1,y1)
+            and clear(x1-6,y1+15) and clear(x1+6,y1+15)
+            and clear(x1-6,y1+4) and clear(x1+6,y1+4) then
+            style.ShowPin(R,'CENTER',x1,y1,16)
+            marks.noEndCap=false
+        end
     end
     style.Render(segments,R.directions,R.fragments,R.overlay,marks)
 end

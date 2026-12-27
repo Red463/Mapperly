@@ -31,7 +31,15 @@ function R.Update(p,now,canReplan)
     end
     if state.lastCheck and now-state.lastCheck<.5 then return {} end
     state.lastCheck=now
-    if not A.Terrain.Segment(p,p) then state.join=nil;state.offSince=nil;return {} end
+    local segment=A.Terrain.Segment
+    local mesh=J.OnMesh and J.OnMesh()
+    if mesh then
+        -- The outdoor mask may be blocked under a perfectly usable street.
+        -- Rejoin only from the current floor, including at overlapping turns.
+        local nearZ=A.CityMesh.FloorHint(plan,J.index,p)
+        segment=function(a,b) return A.CityMesh.Segment(a,b,nearZ) end
+    end
+    if not segment(p,p) then state.join=nil;state.offSince=nil;return {} end
     if J.inStructure then
         -- Native floor targets use world coordinates and may lie under blocked
         -- root terrain. Only request recovery after leaving the corridor onto
@@ -67,7 +75,7 @@ function R.Update(p,now,canReplan)
             ambiguous=project(p,shared,shared,z)>12
         end
     end
-    if current>18 and best and not ambiguous and A.Terrain.Segment(p,best.point) and A.Terrain.Segment(p,plan.points[best.index]) then
+    if current>18 and best and not ambiguous and segment(p,best.point) and segment(p,plan.points[best.index]) then
         if not state.join or best.index<state.join.index or best.index>state.join.index+1 then
             state.join={index=best.index,since=now}
         else state.join.index=best.index end
@@ -76,10 +84,10 @@ function R.Update(p,now,canReplan)
             return {rejoined=true}
         end
     else state.join=nil end
-    local off=minimum>30 or not A.Terrain.Segment(p,nearest)
+    local off=minimum>30 or not segment(p,nearest) or mesh and not segment(p,plan.points[index])
     if not off then
         state.offSince=nil
-        return {onRoute=current<=12 and A.Terrain.Segment(p,plan.points[index])}
+        return {onRoute=current<=12 and segment(p,plan.points[index])}
     end
     state.offSince=state.offSince or now
     if canReplan~=false and now-state.offSince>=3 and (not state.lastAttempt or now-state.lastAttempt>=10) then

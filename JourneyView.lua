@@ -126,6 +126,7 @@ local function displaySegments(segments, unit)
 end
 
 function V.Refresh(progressOnly)
+    if V.destination then V.destination:Hide() end
     local style=A.RouteStyle
     if style then
         style.HideLines(V.lines);style.HideLines(V.fragments);style.Hide(V.directions)
@@ -158,7 +159,7 @@ function V.Refresh(progressOnly)
     local scale=canvas:GetEffectiveScale()
     local unit=finite(scale) and scale>0 and UIParent:GetEffectiveScale()/scale or 1
     local segments={}
-    local marks={worldUnit=unit,spacing=145*unit,limit=24,size=5.5*unit,thickness=1.7*unit,strokeWidth=3*unit,anchor='TOPLEFT',
+    local marks={worldUnit=unit,spacing=145*unit,dartSpacing=96*unit,limit=24,size=5.5*unit,thickness=1.7*unit,anchor='TOPLEFT',
         inside=function(x,y) return x>=3*unit and x<=width-3*unit and y<=-3*unit and y>=-height+3*unit end}
     local function segment(i,kind,ax,ay,bx,by,split)
         local entered,left
@@ -219,12 +220,23 @@ function V.Refresh(progressOnly)
         if not line then line=V.overlay:CreateLine(nil,'OVERLAY');V.lines[s.slot]=line end
         s.base=line
         if not style then
-            line:SetThickness(marks.strokeWidth)
+            line:SetThickness(5*unit)
             if s.kind=='transport' then line:SetColorTexture(.3,.75,1,.9) else line:SetColorTexture(1,.77,.18,.9) end
             line:SetStartPoint('TOPLEFT',V.overlay,s[1],s[2]);line:SetEndPoint('TOPLEFT',V.overlay,s[3],s[4]);line:Show()
         end
     end
     if style then style.Render(segments,V.directions,V.fragments,V.overlay,marks) end
+    -- The active route already has an interactive waypoint in Pins.lua.
+    -- An unaccepted preview needs its own temporary, noninteractive pin.
+    if style and V.window and V.window:IsShown() and V.plan==plan and not V.followActive and not V.followDirect then
+        local goal=plan.finalPin or plan.points[#plan.points]
+        if goal then
+            local x,y=V.Project(goal,map)
+            if x and x>=0 and x<=1 and y>=0 and y<=1 then
+                style.ShowPin(V,'TOPLEFT',x*width,-y*height,math.max(20,A.db.iconSize or 20),unit)
+            end
+        end
+    end
 end
 local progressDriver=CreateFrame('Frame',nil,UIParent);V.progressDriver=progressDriver;progressDriver:SetSize(1,1);progressDriver:EnableMouse(false)
 local progressElapsed=0

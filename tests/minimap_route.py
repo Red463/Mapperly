@@ -38,7 +38,12 @@ CreateFrame=function(kind,name,parent,...)
 end
 R.Update()
 assert(#R.lines==2 and R.lines[1]:IsShown(),'visible segments must leave a gap for the native player arrow')
-assert(R.lines[1].thickness==2.5,'minimap route should use a 2.5px core')
+assert(R.lines[1].thickness==3.5 and R.lines[1].routeCasing.thickness==5)
+assert(#R.directions==0 and R.lines[1].color[1]==38/255 and R.lines[1].color[2]==220/255)
+local dart=R.directions.darts[1]
+assert(#R.directions.darts==1 and dart:IsShown() and dart:GetWidth()==15)
+assert(dart.rotation==-math.pi/2,'the dart points east along the upcoming walk')
+assert(dart.point[4]^2+dart.point[5]^2>=225,'clear the player arrow')
 local first=R.lines[1].lineStart[3]
 radius=200;R.Update()
 assert(math.abs(R.lines[1].lineStart[3])<math.abs(first),'zoom/range changes must update the projection')
@@ -58,7 +63,9 @@ A.RouteStyle.Render=function(segments,...)
  visible=segments
  return render(segments,...)
 end
+A.db.routeMarkerShape='chevron'
 rotate='0';radius=100;R.Update()
+assert(not dart:IsShown(),'a marker style change must hide the dart')
 assert(#visible==2 and visible[1].kind=='completed' and visible[2].kind=='ahead','the player divides the current visible leg')
 assert(visible[1][1]<-80 and math.abs(visible[1][3])<.001 and math.abs(visible[2][1])<.001 and visible[2][3]>80,
  'the two styles must meet at the player projection, even with both endpoints offscreen')
@@ -87,14 +94,31 @@ assert(tip[3]>8 and math.abs(tip[4])<.001,'a close return leg cannot steal the c
 hairpin.points[1].worldX=-500;R.Update()
 assert(visible[1].fromPlayer and R.directions[1][1].lineStart[3]>8,
  'the current direction must also take priority just as the player starts the route')
+A.db.routeMarkerShape='dart';R.Update()
+assert(dart:IsShown() and dart.point[4]>8 and math.abs(dart.point[5])<.001 and dart.rotation==-math.pi/2,
+ 'the gold pointer follows the current walk through a switchback')
 displayed={points={{worldX=-380,worldY=-500,instance=0,transport=true},{worldX=-620,worldY=-500,instance=0,transport=true}}}
 R.Update()
+assert(not dart:IsShown(),'no walking pointer on a transport')
 assert(#R.fragments.dots>0 and not R.directions[1][1]:IsShown(),'transport draws dots and releases the walking chevron')
 for _,dot in ipairs(R.fragments.dots) do if dot:IsShown() then
  local x,y=dot.point[4],dot.point[5]
  assert(math.sqrt(x*x+y*y)-dot:GetWidth()/2>=8,'the full transport dot must clear the native player arrow')
 end end
 A.RouteStyle.Render=render
+A.db.routeMarkerShape='none'
+local tip={worldX=-560,worldY=-480,instance=0}
+displayed={points={{worldX=-500,worldY=-500,instance=0},{worldX=-540,worldY=-500,instance=0},tip}}
+R.Update()
+local pin=assert(R.destination)
+local x,y=R.Project(tip.worldX,tip.worldY,-500,-500,radius,Minimap:GetWidth(),Minimap:GetHeight(),0)
+assert(pin:IsShown() and pin.point[4]==x and pin.point[5]==y+7 and pin:GetWidth()==16)
+assert(R.fragments.joins[1].face:IsShown(),'minimap bends must have round joins')
+tip.worldX=-710;R.Update();assert(not pin:IsShown(),'never pin a clipped edge')
+tip.worldX=-500;tip.worldY=-510;R.Update();assert(not pin:IsShown(),'do not obscure the player')
+tip.worldX=-560;R.Update();assert(pin==R.destination and pin:IsShown())
+tip.instance=1;R.Update();assert(not pin:IsShown(),'hide an endpoint in another instance')
+tip.instance=0;R.Update()
 A.db.showMinimapRoute=false;R.Update()
 for _,region in ipairs(created) do assert(not region:IsShown(),'a hidden minimap route must release every stroke and marker') end
 A.db.showMinimapRoute=true;Minimap:Hide();R.Update();assert(not R.lines[1]:IsShown())

@@ -36,6 +36,9 @@ with ZipFile(out,'w',ZIP_DEFLATED) as archive:
         relative=path.relative_to(root)
         if any(part.startswith('.') or part=='__pycache__' for part in relative.parts):
             continue
+        if len(relative.parts)==2 and relative.parts[0] in {'Mapperly_Mesh_East','Mapperly_Mesh_West','Mapperly_Mesh_Islands'} and path.suffix in {'.lua','.toc'}:
+            archive.write(path,relative.as_posix())
+            continue
         include=(len(relative.parts)==1 and (relative.name in root_docs or path.suffix in {'.lua','.xml'}))
         include=include or relative.parts[0] in {'Data','Libs','Media'}
         include=include or (relative.parts[0]=='docs' and 'superpowers' not in relative.parts)

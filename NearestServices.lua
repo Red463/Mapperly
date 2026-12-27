@@ -86,10 +86,10 @@ function S.Candidates(kind,start)
     table.sort(rows,function(a,b) return a.lowerBound==b.lowerBound and a.serviceKey<b.serviceKey or a.lowerBound<b.lowerBound end)
     return rows
 end
-local function approach(pin)
+local function approach(pin,start)
     local target=copy(pin);local exact=point(pin)
     target.serviceExact={map=pin.map,x=pin.x,y=pin.y,name=pin.name}
-    if not pin.serviceApproach and A.Terrain.Segment(exact,exact) then return target end
+    if not pin.serviceApproach and (A.Terrain.Segment(exact,exact) or A.CityMesh and A.CityMesh.CoversGoal(exact,start)) then return target end
     local near
     if pin.serviceApproach then
         local x,y,instance=A.TravelNetwork.World(pin.serviceApproach);local m=A.CrossingData.maps[pin.map]
@@ -107,7 +107,7 @@ function S.Resolve(selected)
     local start,why=A.Journey.PlayerPosition();if not start then return nil,why end
     for _,pin in ipairs(S.Candidates(selected.serviceKind,start)) do
         if pin.serviceKey==selected.serviceKey then
-            local target=approach(pin)
+            local target=approach(pin,start)
             if target then return target end
             return nil,'No permitted approach remains within 30 yards of this service.'
         end
@@ -130,7 +130,7 @@ function S.Find(kind,start,options)
         local progress=A.PlanningJob.Progress();local spent=progress and progress.cells-initialCells or 0
         if checked>=cap or spent>=maxCells then uncertain=math.min(uncertain,pin.lowerBound);break end
         A.PlanningJob.Report('Checking nearby '..(S.categories[kind] or 'service'):lower(),{checked=index,total=#rows})
-        local target=approach(pin)
+        local target=approach(pin,start)
         if target then
             checked=checked+1
             local plan,why=A.Journey.Plan(start,target,{walkingOnly=true,preferRoads=A.db.preferRoads,roadPreferenceStrength=A.db.roadPreferenceStrength,maxWalkingCells=math.min(100000,maxCells-spent),liveStart=true})
@@ -150,7 +150,8 @@ function S.Request(kind,done,failed)
     if A.Transports and A.Transports.ShouldDefer and A.Transports.ShouldDefer() then return nil,'Finish the current transport ride before finding nearby services.' end
     local start,why=A.Journey.PlayerPosition();if not start then return nil,why end
     if not faction() then return nil,'Your faction is unavailable. Try again after loading.' end
-    if not A.Terrain.Zone(start.mapID or start.map) or not A.Terrain.Segment(point(start),point(start)) then return nil,'Move onto known walkable terrain before finding nearby services.' end
+    if not A.Terrain.Zone(start.mapID or start.map) or not (A.Terrain.Segment(point(start),point(start)) or
+        A.CityMesh and A.CityMesh.Segment(start,start)) then return nil,'Move onto known walkable terrain before finding nearby services.' end
     A.PlanningJob.Start(function() return S.Find(kind,start) end,done,failed,nil,start)
     return true
 end

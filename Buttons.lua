@@ -1,6 +1,6 @@
 local _,A=...
 function A.ToolbarTexture(asset,size)
-    if asset=='Navigate' then return 'Interface\\AddOns\\Mapperly\\Media\\GuideArrow' end
+    if asset=='Navigate' then return 'Interface\\AddOns\\Mapperly\\Media\\GuidePointer' end
     return 'Interface\\AddOns\\Mapperly\\Media\\Toolbar\\'..size..'\\'..asset
 end
 -- Solid charcoal controls with a thin bronze rim and no bevel or gradient.

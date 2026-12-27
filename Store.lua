@@ -54,6 +54,14 @@ function A.InitStore(raw)
     db.pendingTheme=nil
     if not A.ValidTheme(db.theme) then db.theme='gatherly' end
     if db.navigationMode~='terrain' and db.navigationMode~='direct' then db.navigationMode='terrain' end
+    -- Some older profiles persisted both original defaults. Upgrade only
+    -- that exact combination once, leaving all custom palettes intact.
+    if not db.routeStyleVersion then
+        if db.routeLineWidth==3 and db.routeMarkerShape=='chevron' and not db.routeAheadColor and not db.routeCompletedColor then
+            db.routeLineWidth=nil;db.routeMarkerShape=nil
+        end
+        db.routeStyleVersion=2
+    end
     if type(db.showJourneyRoute)~='boolean' then db.showJourneyRoute=true end
     if type(db.showMinimapRoute)~='boolean' then db.showMinimapRoute=true end
     -- The redesigned network is opt-in. The old layer defaulted on, so reset

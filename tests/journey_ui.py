@@ -51,6 +51,7 @@ local line=A.JourneyView.lines[1]
 local reached=math.abs(line.lineEnd[3]-300)<.0001 and math.abs(line.lineEnd[4]+480)<.0001
 assert(line.lineStart[3]==100 and line.lineStart[4]==-120 and reached,'the continuous stroke must reach the corner of the projected route')
 A.JourneyView.Show(plan,{map=1431,x=.7,y=.8,name='Walking test'})
+assert(not A.JourneyView.destination or not A.JourneyView.destination:IsShown(),'an active journey must not double its clickable pin')
 assert(A.JourneyView.window:IsShown() and A.JourneyView.summary:GetText():find('800',1,true))
 assert(A.JourneyView.pause:IsEnabled() and A.JourneyView.resume:IsEnabled(),'active journey controls must be exposed')
 local replacement={kind='walking',mapID=1431,name='Replanned test',coverage='complete',distance=500,estimatedSeconds=70,
@@ -60,6 +61,9 @@ A.JourneyView.Refresh()
 assert(A.JourneyView.plan==replacement and A.JourneyView.summary:GetText():find('500',1,true),'an open active preview must track the newly installed geometry and summary')
 A.JourneyView.Show(plan,{map=1431,x=.7,y=.8,name='A separate preview'})
 A.JourneyView.Refresh();assert(A.JourneyView.plan==plan,'replanning must not replace a separate candidate preview')
+local previewPin=A.JourneyView.destination
+assert(previewPin and previewPin:IsShown() and previewPin.point[4]==700)
+assert(math.abs(previewPin.point[5]-previewPin:GetWidth()*A.RouteStyle.pinOffset+480)<.001)
 
 local startNavigation=A.Navigation.Start
 local requested
@@ -141,8 +145,8 @@ V.Refresh()
 local past,ahead=V.lines[0],V.lines[1]
 assert(past:IsShown() and ahead:IsShown() and past.lineStart[3]==0 and math.abs(ahead.lineStart[3]-400)<.001,
  'the world map must fade the visible walked portion up to the projected player')
-assert(past.color[4]<ahead.color[4] and ahead.color[2]>ahead.color[1])
-assert(ahead.thickness==3 and ahead.routeCasing.thickness>ahead.thickness and ahead.routeCasing.thickness<=ahead.thickness+2)
+assert(past.color[4]<ahead.color[4] and ahead.color[1]==38/255 and ahead.color[2]==220/255 and ahead.color[3]==193/255)
+assert(ahead.thickness==5 and ahead.routeCasing.thickness>ahead.thickness and ahead.routeCasing.thickness<=ahead.thickness+2)
 assert(past.routeCasing.drawSublevel<past.drawSublevel and ahead.routeCasing.drawSublevel<ahead.drawSublevel)
 local refresh=V.Refresh;local redraws=0
 V.Refresh=function(...) redraws=redraws+1;return refresh(...) end

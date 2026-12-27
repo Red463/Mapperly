@@ -4,6 +4,16 @@ import sys
 root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root/'.test-deps'))
 from lupa.lua51 import LuaRuntime
+from PIL import Image
+
+for name, dimensions in [('GuidePointer',(128,128)), ('GuideCompass',(128,128)), ('GuideShade',(256,64))]:
+    with Image.open(root/'Media'/(name+'.tga')) as art:
+        assert art.size == dimensions and art.mode == 'RGBA'
+        alpha = art.getchannel('A')
+        assert alpha.getpixel((0,0)) == 0 and alpha.getpixel((dimensions[0]//2,dimensions[1]//2)) > 100
+        if name=='GuidePointer':
+            assert alpha.getpixel((64,32))==255 and alpha.getpixel((64,105))==0, 'zero bearing must point up'
+
 lua=LuaRuntime(unpack_returned_tuples=True)
 lua.execute((root/'tests/wow.lua').read_text())
 lua.execute('''
@@ -64,14 +74,21 @@ local angles={}
 for _,fps in ipairs({30,60,144}) do local a=0;for i=1,fps/2 do a=N.SmoothAngle(a,1.5,1/fps) end;angles[#angles+1]=a end
 near(angles[1],angles[2]);near(angles[2],angles[3])
 N.Tick();assert(N.frame:IsShown() and N.frame.icon:IsShown() and N.frame.label:GetText()=='707 yd')
+assert(N.frame.destination:GetText()=='Inn' and not N.frame.remaining:IsShown())
+assert(N.frame.icon.texture==A.ToolbarTexture('Navigate','Medium') and N.frame.icon.texture:match('GuidePointer$'))
+assert(N.frame.compass:IsShown() and N.frame.compass.texture:match('GuideCompass$'))
+assert(N.frame.compass:GetWidth()==64 and N.frame.icon:GetWidth()==64)
 assert(N.frame:GetFrameStrata()=='LOW','HUD must remain below map and dialogs')
 local before=N.frame.icon.rotation;facing=.8;N.Animate(1/60)
 assert(N.frame.icon.rotation~=before and N.frame.shadow.rotation==N.frame.icon.rotation)
+assert(not N.frame.compass.rotation,'only the pointer and shadow rotate')
 playerInstance=1;N.Tick()
 assert(N.target==first and not N.frame.icon:IsShown() and N.frame.label:GetText()=='Different continent / instance')
+assert(not N.frame.compass:IsShown() and not N.frame.destination:IsShown())
 playerInstance=0;playerX=nil;N.Tick()
 assert(N.target==first and not N.frame.icon:IsShown())
 playerX=0;N.Tick();assert(N.frame.icon:IsShown())
+assert(N.frame.compass:IsShown() and N.frame.destination:IsShown() and N.frame.label.textColor[1]==1)
 facing=nil;N.Tick();assert(not N.frame.icon:IsShown(),'unavailable facing must not leave a stale arrow')
 facing=0;N.Tick();assert(N.frame.icon:IsShown())
 issecretvalue=function(v) return v==123456 end

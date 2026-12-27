@@ -193,6 +193,7 @@ function S.Navigate(selected)
                     end
                 elseif A.Terrain.Zone(row.map) and not (A.CityNavigation and A.CityNavigation.Supports(destination))
                     and not A.Terrain.Segment(destination,destination)
+                    and not (A.CityMesh and A.CityMesh.CoversGoal(destination))
                     and not (A.Structures and A.Structures.Access(destination, false)) then
                     local nearby = A.Terrain.Approach(destination, 30)
                     if nearby then destination, name = nearby, name .. ' (approach)' end

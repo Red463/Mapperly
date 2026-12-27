@@ -5,6 +5,7 @@ root=Path(__file__).resolve().parents[1]
 lua=runpy.run_path(str(root/'tests/journey_ui.py'))['lua']
 lua.execute('''
 local S=assert(A.RouteStyle,'shared route progress styling must exist')
+A.db.routeMarkerShape='chevron'
 local J,V=A.Journey,A.JourneyView
 local plan={kind='walking',name='Progress test',mapID=1431,distance=400,estimatedSeconds=100,
  points={{mapID=1431,x=.1,y=.5},{mapID=1431,x=.3,y=.5},{mapID=1431,x=.5,y=.5},{mapID=1431,x=.9,y=.5}},legs={{kind='walk',name='Walk'}}}
@@ -38,6 +39,7 @@ V.Refresh=original
 lua=runpy.run_path(str(root/'tests/minimap_route.py'))['lua']
 lua.execute('''
 local R=A.MinimapRoute
+A.db.routeMarkerShape='chevron'
 radius=100;rotate='0';shape='ROUND';heading=0
 C_Minimap.GetViewRadius=function() return radius end
 A.db.showMinimapRoute=true

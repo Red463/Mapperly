@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.23 - 2026-12-27
+
+- Smart routing now uses 3D walking paths across 55 supported local maps, including all six capitals. Routes can follow streets, stairs, bridges and doorways.
+- Walking legs can use 3D paths to reach zone crossings and transport stops. Stormwind and Orgrimmar now favour the road through the city gates.
+- Quest and service routes can guide you to a nearby floor when a counter or other obstacle blocks the exact pin.
+- Both maps now show turquoise routes, gold arrows and matching destination pins. Adjust line colours, width and direction markers under Navigation > Display > Route style.
+- The new compass arrow shows the distance to your next turn. Hover for coordinates. On the final straight, the distance appears only once.
+- Install all four folders from the ZIP and restart WoW. The three regional packs load on demand. Existing terrain guidance remains available where 3D paths are unavailable.
+
 ## 1.2.22 - 2026-12-26
 
 - Fixed a flicker when another fade changed the world map's opacity between updates, even with both opacity sliders at 100%.

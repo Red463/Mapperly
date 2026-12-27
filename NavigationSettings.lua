@@ -116,8 +116,8 @@ local function buildDisplay(card)
     tooltip(links,'Travel connections','Shows available flights, boats and other transport links on continent and world maps. The curves connect stops schematically. Your journey and marker previews are shown separately.')
 end
 
-local markerNames={chevron='Chevron',triangle='Triangle',none='None'}
-local nextMarker={chevron='triangle',triangle='none',none='chevron'}
+local markerNames={dart='Dart',chevron='Chevron',triangle='Triangle',none='None'}
+local nextMarker={dart='chevron',chevron='triangle',triangle='none',none='dart'}
 
 local function redrawStyle()
     S.RefreshStyle()
@@ -163,6 +163,7 @@ end
 local function buildStyle(card)
     local U=A.Dialogs
     local sample=U.Card(card,8,4,290,34)
+    local sampleView={overlay=sample}
     local segments={
         {8,-23,60,-23,kind='completed'}, {60,-23,84,-12,kind='completed'},
         {84,-12,140,-12,kind='ahead'}, {140,-12,165,-22,kind='ahead'},
@@ -190,7 +191,8 @@ local function buildStyle(card)
         marker:SetText('Markers: '..markerNames[style.Shape()])
         style.Hide(markers);style.HideLines(fragments)
         style.Render(segments,markers,fragments,sample,{worldUnit=1,spacing=66,limit=3,size=5.5,
-            thickness=1.7,strokeWidth=3,anchor='TOPLEFT'})
+            thickness=1.7,anchor='TOPLEFT'})
+        style.ShowPin(sampleView,'TOPLEFT',278,-22,16)
     end
 end
 

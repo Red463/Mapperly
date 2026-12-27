@@ -1,0 +1,61 @@
+## Interface: 16001
+## Title: Mapperly 3D - East
+## LoadOnDemand: 1
+## Dependencies: Mapperly
+## Notes: Walking geometry for Mapperly, loaded as needed.
+## Version: 1.0.0
+Tiles1.lua
+Tiles2.lua
+Tiles3.lua
+Tiles4.lua
+Tiles5.lua
+Tiles6.lua
+Tiles7.lua
+Tiles8.lua
+Tiles9.lua
+Tiles10.lua
+Tiles11.lua
+Tiles12.lua
+Tiles13.lua
+Tiles14.lua
+Tiles15.lua
+Tiles16.lua
+Tiles17.lua
+Tiles18.lua
+Tiles19.lua
+Tiles20.lua
+Tiles21.lua
+Tiles22.lua
+Tiles23.lua
+Tiles24.lua
+Tiles25.lua
+Tiles26.lua
+Tiles27.lua
+Tiles28.lua
+Tiles29.lua
+Tiles30.lua
+Tiles31.lua
+Tiles32.lua
+Tiles33.lua
+Tiles34.lua
+Tiles35.lua
+Tiles36.lua
+Tiles37.lua
+Tiles38.lua
+Tiles39.lua
+Tiles40.lua
+Tiles41.lua
+Tiles42.lua
+Tiles43.lua
+Tiles44.lua
+Tiles45.lua
+Tiles46.lua
+Tiles47.lua
+Tiles48.lua
+Tiles49.lua
+Tiles50.lua
+Tiles51.lua
+Tiles52.lua
+Tiles53.lua
+Tiles54.lua
+Register.lua

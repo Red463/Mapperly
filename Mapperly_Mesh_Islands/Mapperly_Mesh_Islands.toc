@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: Mapperly 3D - Islands
+## LoadOnDemand: 1
+## Dependencies: Mapperly
+## Notes: Walking geometry for Mapperly, loaded as needed.
+## Version: 1.0.0
+Tiles1.lua
+Tiles2.lua
+Tiles3.lua
+Tiles4.lua
+Tiles5.lua
+Tiles6.lua
+Register.lua

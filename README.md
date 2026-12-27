@@ -8,7 +8,7 @@ Mapperly works on its own with standard maps. Install the separate **Mapperly HD
 
 A cleaner world map for **WoW Forever**. Compact and enlarged views, painted location markers, custom notes and coordinate navigation, styled to fit the original game.
 
-**Version: 1.2.22** | **Interface: 16001**
+**Version: 1.2.23** | **Interface: 16001**
 
 [Download the latest release](https://github.com/Red463/Mapperly/releases/latest) | [Report an issue](https://github.com/Red463/Mapperly/issues)
 
@@ -20,15 +20,15 @@ Use `/mapperly npcs` to see the saved count, `/mapperly npcs 352` to see a speci
 
 When you open an NPC interaction outside combat on a supported map, Mapperly records the NPC's position when available. Otherwise it saves your interaction point as an approximation. Each faction uses its own sightings. A nearby sighting can update the closest matching service, quest pickup or turn-in within 200 yards. Roaming NPCs may move again. Flight paths, landing points and quest objective areas stay unchanged. The history holds up to eight locations per NPC and 4,096 total.
 
-Version 1.2.22 fixes map opacity flicker and resolves waypoints on Azeroth and continent maps to their destination zones. See the [changelog](CHANGELOG.md) for the full release notes.
+Version 1.2.23 adds 3D walking paths across 55 supported local maps, turquoise routes with gold direction markers and a redesigned navigation compass. See the [changelog](CHANGELOG.md) for the full release notes.
 
 Mapperly shows 84 bundled spirit healer locations on zone maps by default. Use the map toolbar’s **Filters** button to toggle **Spirit healers**. Version 1.2.10 restores the row label and keeps the full filter list visible. See the [changelog](CHANGELOG.md).
 
 ## Installation
 
-1. Download **Mapperly-1.2.22.zip** from the release page.
-2. Extract the `Mapperly` folder into your WoW Forever `Interface/AddOns` directory.
-3. Restart the game or run `/reload` when updating an existing installation.
+1. Download **Mapperly-1.2.23.zip** from the release page.
+2. Extract `Mapperly`, `Mapperly_Mesh_East`, `Mapperly_Mesh_West` and `Mapperly_Mesh_Islands` side by side into your WoW Forever `Interface/AddOns` directory.
+3. Restart WoW so it discovers the new folders. Keep the three Mapperly 3D packs enabled for on-demand loading.
 4. Open the world map with **M**.
 
 Use the release ZIP for installation. GitHub's automatic source archives include development files and use a different outer folder name. Existing Mapperly preferences and notes are preserved when updating.
@@ -55,13 +55,17 @@ If an exact quest point is blocked, smart routing can stop at permitted ground w
 
 Choose **Find quests** in that tab to search quests you have not accepted by English name or ID. Results distinguish **Possible pickup**, **Unavailable**, and **Availability unconfirmed**, using known snapshot requirements and this character's live status. Choose **Locations** to see recorded starters. Known restrictions disable pickup routing; unconfirmed results can navigate to a recorded starter with a clear reminder to check requirements in-game. The catalogue includes unused or inaccessible snapshot content, and many quests have no verified starter. It does not guarantee live availability or infer item drops. Already active quests remain in **Active**.
 
+**3D walking** covers all 55 local navigation maps, including the six capitals. Extract `Mapperly`, `Mapperly_Mesh_East`, `Mapperly_Mesh_West` and `Mapperly_Mesh_Islands` side by side in Interface/AddOns. Keep the packs enabled so Smart routing can load each region on demand. Stormwind has its own detailed street data. See [world coverage and build details](Data/WorldMesh-SOURCES.md) and [Stormwind coverage](Data/CityMesh-SOURCES.md).
+
+The arrow checks for connected floors at turns, stairs, doorways and bridges. The planner can stop up to four yards from a pin behind a counter. Without altitude a pin on overlapping floors can be ambiguous. Cross-zone trips and approaches to transports use the same engine where possible. Existing terrain and access guidance remain available for uncovered areas or missing packs.
+
 If a pin is outside mapped walking terrain, Smart routing looks for reachable ground within **300 yards**. Follow the solid route to that point. The arrow then switches to **Final approach** and points straight to the original pin. This dashed section on the map and minimap ignores terrain, so you may need to go around obstacles. The preview includes both legs.
 
 When your starting point is blocked or Mapperly can't find a suitable approach, it offers **Use straight line** if direct guidance is available. This applies only to the current trip. **Cancel** keeps your current route. When previewing, **Preview line** shows the straight line without starting navigation.
 
 Once following a route, stepping into a restricted player cell keeps the arrow, route and current waypoint active. Swimming is allowed by default. Enable **Avoid swimming** in Navigation > Routing to try a dry itinerary first and retry with swimming permitted if none is found. Unknown liquid coverage and unmodeled bridges may require that retry. These masks do not guarantee collision-free travel through buildings, bridges, caves or fences. Coverage and remaining live checks are on the [implementation checklist](docs/navigation-checklist.md).
 
-The walking navigation arrow points toward the next route turn. Its primary distance is to that turn; total route distance is shown separately underneath. Rejoining safely farther along advances guidance after sustained proximity. A sustained detour triggers a throttled background replan, keeping your destination and previous route until a replacement succeeds. Pausing or switching to direct guidance disables this recovery.
+The ivory pointer rotates inside a fixed compass rim. The large distance is to your next turn. A smaller line shows route progress or transport instructions and disappears on the final straight. Hover for coordinates, drag the arrow to move it, left-click to edit or right-click to stop. Rejoining safely farther along advances guidance after sustained proximity. A sustained detour triggers a throttled background replan, keeping your destination and previous route until a replacement succeeds. Pausing or switching to direct guidance disables this recovery.
 
 Enable **Settings > Navigation > Routing > Prefer roads** to favor known roads during smart routing. Adjust **Strength** from Light to Strong to choose how readily routing accepts a longer road detour. Balanced retains the original preference. Both choices are saved; changing them replans your current smart destination. Strength is a preference, not a roads-only restriction or a guaranteed maximum detour. Missing road data uses normal terrain routing. Native road textures are hints: small dirt paths may be missing, and town paving may count as road.
 
@@ -154,7 +158,7 @@ Scheduled journeys now include **25 directed boat, zeppelin and airship links ac
 
 **Discovered flights** are enabled in Navigation settings. Open flight masters to record this character's offered routes and quoted fares; only those directed itineraries can be planned. When the next step is a flight, right-click the matching flight master to pay the fare and fly. Hold **Shift** as the flight map opens to choose manually. To keep choosing manually, turn off **Settings → Navigation → Travel → Automatically take planned flights**. This setting is on by default. Mapperly leaves the choice to you if the offer is unclear, the fare exceeds the planned amount or it cannot verify that you can afford the flight. The navigation arrow waits while flying, resumes on a verified landing and can update after an early landing. Journey previews show historical quoted/estimated fares and flight totals. Native geometry covers 65 masters/286 directed segments; Freewind Post currently supports proven boarding outward but has no verified arrival handoff. Platform/building access is manual. See [flight sources and limits](Data/Flights-SOURCES.md).
 
-**On-screen route steps** show up to ten journey legs while playing, with completed steps muted and the current step highlighted. Longer journeys keep the current step inside the visible ten-step window. Drag the panel to move it; minus shows only the current step and plus restores the full list. Closing the panel keeps navigation running. Restore it with **Settings â†’ Navigation â†’ On-screen route steps**. Its position, visibility and collapsed state are saved, and it hides automatically when navigation ends. On the world map, a continuous teal line follows the road through turns. Ivory arrows show the way ahead, and the travelled part fades to a thinner slate line. The minimap shows travelled sections as slate dashes and uses a single direction arrow. Blue dots mark transport legs on both maps.
+**On-screen route steps** show up to ten journey legs while playing, with completed steps muted and the current step highlighted. Longer journeys keep the current step inside the visible ten-step window. Drag the panel to move it; minus shows only the current step and plus restores the full list. Closing the panel keeps navigation running. Restore it with **Settings â†’ Navigation â†’ On-screen route steps**. Its position, visibility and collapsed state are saved, and it hides automatically when navigation ends. A turquoise line with a deep blue-green edge leads to a compass pin. Gold arrows show the direction of travel, with a single cue on the minimap. The line is 5 px on the world map and 3.5 px on the minimap. The travelled part fades to a thinner trail, dashed on the minimap. Blue dots mark transport legs. Choose **Navigation → Route style** to change the width, colours or optional direction markers.
 
 Boat legs include dashed port-to-port links across the ocean on the Azeroth overview. These are schematic travel connections, rather than exact sailing paths through loading transitions. Hover a visible boat marker on a world/continent overview to preview its outgoing service without changing navigation. Enable boat markers on overview maps through the location-layer settings; the existing visibility preference is preserved.
 
@@ -187,6 +191,9 @@ python tests/map_interactions.py
 python tests/map_position.py
 python tests/way_command.py
 python tests/journey.py
+python tests/city_mesh.py
+python tests/world_mesh.py
+python tests/world_mesh_data.py
 python tests/journey_navigation.py
 python tests/overview_navigation.py
 python tests/feathermoon_navigation.py

@@ -93,6 +93,7 @@ assert(N.frame.remaining and N.frame.remaining:GetText():find('remaining'),'tota
 p.x=.8;p.y=.8
 N.Tick()
 assert(A.Journey.index==3 and N.frame.bearing>0 and N.frame.bearing<math.pi/2,'at a bend guidance must advance along the next route leg')
+assert(not N.frame.remaining:IsShown(),'on the final straight the HUD should show distance only once')
 local original=hbd.GetPlayerWorldPosition
 hbd.GetPlayerWorldPosition=function() return nil end
 N.Tick();assert(N.frame.icon:IsShown(),'walking direction should not depend on a second world-position feed')

@@ -122,18 +122,27 @@ local function validEdge(edge)
     if not ab or not ba or not length or length>120.001 then return end
     if A.Terrain.Segment(a,ba) and A.Terrain.Segment(ab,b) then return length end
 end
-local function assemble(last,a,b,options)
+local function assemble(last,a,b,options,refine)
     if A.PlanningJob then A.PlanningJob.Report('Finishing journey') end
     local chain={};local cursor=last
     while cursor.previous do table.insert(chain,1,cursor);cursor=cursor.previous end
     local d=data();local plan={kind='walking',multiZone=true,mapID=a.mapID,destinationMapID=b.mapID,
         name=options.name or 'Destination',distance=last.g,estimatedSeconds=last.g/options.speed,coverage='complete',points={},legs={}}
     for _,step in ipairs(chain) do
-        local points=step.walk;local map=points[1].mapID
-        local legLength=step.length+(step.bridge and step.bridge.distance or 0)
+        local points,length=refine(step.walk,step.length)
+        plan.distance=plan.distance+length-step.length
+        plan.estimatedSeconds=plan.distance/options.speed
+        local map=points[1].mapID
+        local legLength=length+(step.bridge and step.bridge.distance or 0)
         local leg={kind='walk',mapID=map,points=points,distance=legLength,estimatedSeconds=legLength/options.speed,
             name=points.portalInstruction or points.cityInstruction or 'Walk through '..d.maps[map].name,first=#plan.points+1,portalGuidance=points.portalGuidance,cityGuidance=points.cityGuidance}
         if points.portalGuidance then plan.hasPortalGuidance=true end
+        if points[1].meshOffset then
+            leg.cityMesh=true;leg.meshOffset=points[1].meshOffset;plan.hasMesh=true
+            if step==last and leg.meshOffset>.1 then
+                leg.name=string.format('Walk to within %.1f yd of %s',leg.meshOffset,plan.name)
+            end
+        end
         if points.cityGuidance then plan.hasCityGuidance=true;plan.coverage='city guidance' end
         for _,p in ipairs(points) do plan.points[#plan.points+1]=p end
         leg.last=#plan.points
@@ -141,6 +150,7 @@ local function assemble(last,a,b,options)
             plan.hasTransports=true
         elseif step.bridge then
             leg.exitAim=P.Transform(step.bridge.to,map);leg.exitDistance=step.bridge.distance;leg.exitStructure=step.bridge.structure
+            leg.meshGate=step.bridge.meshGate
             if step.bridge.structure then
                 leg.exitPath=step.bridge.path or A.Structures.Path(step.bridge.structure,step.bridge.from)
                 leg.corridorStart=leg.last
@@ -152,7 +162,7 @@ local function assemble(last,a,b,options)
         if step.bridge and step.bridge.transport then
             local row=step.bridge.transport
             if row.automaticTram then leg.name='Walk through the '..row.fromName..' tram portal' end
-            leg.distance=step.length;leg.estimatedSeconds=step.length/options.speed
+            leg.distance=length;leg.estimatedSeconds=length/options.speed
             local method=({flight='Flight',boat='Boat',zeppelin='Zeppelin',airship='Airship',tram='Tram',lift='Lift'})[row.kind] or 'Transport'
             local transit={kind='transport',name=method..': '..row.name,
                 mapID=row.a.mapID,transport=row,first=#plan.points+1,distance=0,estimatedSeconds=row.planningSeconds,points={}}
@@ -192,7 +202,7 @@ local function assemble(last,a,b,options)
             if leg.kind=='walk' then
                 plan.distance=plan.distance+leg.distance
                 if i>1 and plan.legs[i-1].kind=='transport' then
-                    local p=plan.points[leg.first];plan.points[leg.first]={mapID=p.mapID,x=p.x,y=p.y,breakBefore=true}
+                    local p=plan.points[leg.first];plan.points[leg.first]={mapID=p.mapID,x=p.x,y=p.y,z=p.z,poly=p.poly,breakBefore=true}
                 end
             end
         end
@@ -287,7 +297,20 @@ function P.Plan(a,b,options)
     end
     local bound=A.TravelBounds and A.TravelBounds.Build(b,transports,options.speed)
     local function heuristic(p) return bound and bound(p) or math.min(P.Distance(p,b) or 0,minimum) end
-    local graph={}
+    local graph,gateDestination={},{}
+    if A.CityMesh and A.CityMesh.Gate then
+        local function addGate(from,to)
+            gateDestination[from.mapID]=to.mapID
+            graph[from.mapID]=graph[from.mapID] or {}
+            table.insert(graph[from.mapID],{key='gate:'..from.mapID,from=from,to=to,
+                distance=P.Distance(from,to),meshGate=true})
+        end
+        for _,map in ipairs({a.mapID,b.mapID}) do
+            local city,road=A.CityMesh.Gate(map)
+            if city then addGate(city,road);addGate(road,city) end
+            if a.mapID==b.mapID then break end
+        end
+    end
     for i,e in ipairs(d.edges or {}) do
         if A.PlanningJob then A.PlanningJob.Report('Checking zone connections',{checked=i,total=#d.edges}) end
         local length=validEdge(e)
@@ -303,7 +326,7 @@ function P.Plan(a,b,options)
                 local from,to=direction==1 and e.a or e.b,direction==1 and e.b or e.a
                 graph[from.mapID]=graph[from.mapID] or {}
                 table.insert(graph[from.mapID],{key=i..':'..direction,from=from,to=to,distance=length,structure=e.structure,
-                    deferBridge=deferBridge})
+                    deferBridge=deferBridge,fallbackGate=not e.structure and gateDestination[from.mapID]==to.mapID})
             end
         end
         if i%16==0 and A.Terrain.Checkpoint then A.Terrain.Checkpoint() end
@@ -347,7 +370,8 @@ function P.Plan(a,b,options)
     -- search spends the walking budget on unrelated exits.
     if not startAccess and not goalAccess and ((hops[a.mapID] or 0)>=3 or P.SeparateGround(a,b)) then
         if A.PlanningJob then A.PlanningJob.Report('Checking reachable connections') end
-        if regionNetworkConnected(graph,a,b,transports,options)==false then
+        if regionNetworkConnected(graph,a,b,transports,options)==false and
+            not (A.WorldMesh and (A.WorldMesh.Get(a.mapID) or A.WorldMesh.Get(b.mapID))) then
             if options.walkingOnly then return nil,'No verified walking network connects the start and destination ground regions.' end
             return nil,'No verified route connects these areas with your current travel settings.'
         end
@@ -367,19 +391,35 @@ function P.Plan(a,b,options)
         end
         if A.Trams then return A.Trams.Access(from,to,transports,allowed) end
     end
+    -- Rank long itineraries with existing ground paths. Spend the detailed
+    -- search budget on selected legs, not on every possible flight approach.
+    local deferMesh=mixed or (hops[a.mapID] or 0)>1
+    local pending={}
+    local function meshPath(ctx,limit)
+        local points,length=A.CityMesh.Path(ctx,{maxWalkingCells=limit,preferRoads=options.preferRoads,
+            roadPreferenceStrength=options.roadPreferenceStrength})
+        spent=spent+(ctx.work or 0)
+        return points,length
+    end
+    local function refine(points,length)
+        local ctx=pending[points]
+        if ctx and cellBudget>spent then
+            local walk,actual=meshPath(ctx,math.min(16384,cellBudget-spent))
+            if walk then return walk,actual end
+        end
+        return points,length
+    end
     local function groundPath(from,to,allowPortal)
         if (startAccess and from==a or goalAccess and to==b) and from.mapID==to.mapID and math.abs(from.x-to.x)<1e-10 and math.abs(from.y-to.y)<1e-10 then return {from},0 end
         if from==a and to==b and startAccess and goalAccess and startAccess.structure==goalAccess.structure then return nil,'Use the certified bridge deck' end
         if from==a and A.Flights and A.Flights.ContextValid(options.boardingContext,a) and from.mapID==to.mapID and math.abs(from.x-to.x)<1e-8 and math.abs(from.y-to.y)<1e-8 then return {from},0 end
         if options.candidatePoints and from==a and to==b then return options.candidatePoints,options.candidateDistance end
+        local separate
         if A.WalkingRegions then
             local first,last=A.WalkingRegions.Get(from),A.WalkingRegions.Get(to)
-            if first and last and first~=last then
-                local access,length=portalPath(from,to,allowPortal);if access then return access,length end
-                return nil,'disconnected ground regions'
-            end
+            separate=first and last and first~=last
         end
-        local key=string.format('%d:%.17g,%.17g:%.17g,%.17g',from.mapID,from.x,from.y,to.x,to.y)..(allowPortal==false and ':strict' or ':portal')
+        local key=string.format('%d:%.17g,%.17g,%s:%.17g,%.17g,%s',from.mapID,from.x,from.y,tostring(from.z),to.x,to.y,tostring(to.z))..(allowPortal==false and ':strict' or ':portal')
         local allowance=math.min(262144,cellBudget-spent,probing and math.min(16384,probeBudget-probeSpent) or math.huge)
         local known=paths[key]
         if known and (known[1] or known[2]~='budget' or allowance<=(known.allowance or 0)) then return known[1],known[2] end
@@ -389,10 +429,34 @@ function P.Plan(a,b,options)
         end
         calls=calls+1;if probing then probeCalls=probeCalls+1 end;local previous=0
         if A.Terrain.Checkpoint then A.Terrain.Checkpoint() end
-        local points,length=A.Terrain.Path(from,to,{maxExpansions=allowance,preferRoads=options.preferRoads,roadPreferenceStrength=options.roadPreferenceStrength,yield=function(count)
-            local used=count-previous;spent=spent+used;if probing then probeSpent=probeSpent+used end;previous=count
-            if A.Terrain.Checkpoint then A.Terrain.Checkpoint() end
-        end})
+        local points,length
+        -- Keep certified dock corridors on their proven approach. Elsewhere
+        -- elevations may connect cells which the terrain labels separate.
+        local ctx=allowPortal~=false and not (options.triedMesh and from==a and to==b)
+            and A.CityMesh and A.CityMesh.Endpoints(from,to)
+        if ctx and to~=b and ctx.goal.offset>1.5 then ctx=nil end
+        local remaining=allowance
+        local function tryMesh()
+            points,length=meshPath(ctx,remaining)
+            local used=ctx.work or 0
+            remaining=remaining-used
+            if probing then probeSpent=probeSpent+used end
+            ctx=nil
+        end
+        if ctx and (not deferMesh or separate) then tryMesh() end
+        if not points then
+            if remaining<=0 then length='budget'
+            elseif separate then length='disconnected ground regions'
+            else
+                points,length=A.Terrain.Path(from,to,{maxExpansions=remaining,preferRoads=options.preferRoads,roadPreferenceStrength=options.roadPreferenceStrength,yield=function(count)
+                    local used=count-previous;spent=spent+used;remaining=remaining-used
+                    if probing then probeSpent=probeSpent+used end;previous=count
+                    if A.Terrain.Checkpoint then A.Terrain.Checkpoint() end
+                end})
+            end
+        end
+        if ctx and not points and remaining>0 and length~='budget' then tryMesh() end
+        if ctx and points then pending[points]=ctx end
         if not points then
             local access,accessLength=portalPath(from,to,allowPortal)
             if access then points,length=access,accessLength end
@@ -470,7 +534,9 @@ function P.Plan(a,b,options)
     local direct={}
     for _,e in ipairs(graph[a.mapID] or {}) do if e.to.mapID==b.mapID then direct[#direct+1]=e end end
     local function cost(e) return e.seconds and e.seconds*options.speed or e.distance end
-    table.sort(direct,function(x,y) return (P.Distance(a,x.from) or 0)+cost(x)+(P.Distance(x.to,b) or 0)<(P.Distance(a,y.from) or 0)+cost(y)+(P.Distance(y.to,b) or 0) end)
+    table.sort(direct,function(x,y)
+        if x.fallbackGate~=y.fallbackGate and (x.fallbackGate or y.fallbackGate) then return not x.fallbackGate end
+        return (P.Distance(a,x.from) or 0)+cost(x)+(P.Distance(x.to,b) or 0)<(P.Distance(a,y.from) or 0)+cost(y)+(P.Distance(y.to,b) or 0) end)
     local bestGoal
     if options.candidatePoints then bestGoal={previous=initial,walk=options.candidatePoints,length=options.candidateDistance,g=options.candidateDistance,f=options.candidateDistance,key='goal'} end
     -- Preserve the quick adjacent-zone case for walking-only graphs. Mixed
@@ -482,7 +548,7 @@ function P.Plan(a,b,options)
             if last then
                 local arrival={previous=initial,walk=first,length=one,bridge=e,g=one+cost(e),fare=fare(e)}
                 local candidate={previous=arrival,walk=last,length=two,g=arrival.g+two,f=arrival.g+two,key='goal',fare=fare(e)}
-                if not mixed and (not bestGoal or candidate.g<bestGoal.g) or mixed and candidate.g<=minimum then return assemble(candidate,a,b,options) end
+                if not mixed and (not bestGoal or candidate.g<bestGoal.g) or mixed and candidate.g<=minimum then return assemble(candidate,a,b,options,refine) end
                 if not bestGoal or candidate.g<bestGoal.g then bestGoal=candidate end
             end
         end
@@ -507,14 +573,23 @@ function P.Plan(a,b,options)
     -- impossible approach to the same crossing. Consult the same ground
     -- regions used by localPath before spending a terrain search on its prefix.
     local filterRegions=(hops[a.mapID] or 0)>=3 and A.WalkingRegions
+    local possible={}
     local function impossibleJoin(from,to)
         local first,last=region(from),region(to)
         if not first or not last or first<=0 or last<=0 or first==last then return false end
         if options.candidatePoints and from==a and to==b then return false end
         if dockStarts[pointKey(from)] or dockEnds[pointKey(to)] then return false end
-        return not portalPath(from,to)
+        local row=possible[from]
+        if not row then row={};possible[from]=row end
+        if row[to]==nil then
+            row[to]=not not (portalPath(from,to) or A.CityMesh and A.CityMesh.Endpoints(from,to))
+        end
+        return not row[to]
     end
     local function eligible(e,p,phase)
+        -- The older crossing may look shorter because terrain can cut
+        -- through walls. Retain it for trips that cannot use the street.
+        if e.fallbackGate and phase~=2 then return false end
         return (phase==2 or options.candidatePoints or not e.deferBridge or startAccess and startAccess.structure==e.structure or goalAccess and goalAccess.structure==e.structure) and
             (phase==2 or mixed or e.structure or hops[e.to.mapID] and hops[p.mapID] and hops[e.to.mapID]<hops[p.mapID])
     end
@@ -596,12 +671,12 @@ function P.Plan(a,b,options)
                 actual=actual+step.length+(step.bridge and cost(step.bridge) or 0);step.g=actual;step.f=actual
             end
             if complete then
-                if not probing and not checked then return assemble(candidate,a,b,options) end
+                if not probing and not checked then return assemble(candidate,a,b,options,refine) end
                 if not bestGoal or candidate.g<bestGoal.g then bestGoal=candidate end
                 if probing then
                     local lower=optimisticItinerary(phase,true)
                     local tolerance=deferredProbes and 1.20 or (hops[a.mapID] or 0)>=5 and 1.05 or 1
-                    if lower and bestGoal.g<=lower.g*tolerance+.000001 then return assemble(bestGoal,a,b,options) end
+                    if lower and bestGoal.g<=lower.g*tolerance+.000001 then return assemble(bestGoal,a,b,options,refine) end
                     if not checked then break end
                 end
             end
@@ -622,7 +697,7 @@ function P.Plan(a,b,options)
         iterations=iterations+1
         if iterations%32==0 and A.Terrain.Checkpoint then A.Terrain.Checkpoint() end
         if #frontier>8192 then
-            if bestGoal then return assemble(bestGoal,a,b,options) end
+            if bestGoal then return assemble(bestGoal,a,b,options,refine) end
             return nil,'Walking network search reached its limit.'
         end
         local at=1;for i=2,#frontier do
@@ -661,10 +736,10 @@ function P.Plan(a,b,options)
                 end
             end
         elseif not closed[current.key] and current.g==scores[current.key] then
-            if current.key=='goal' then return assemble(current,a,b,options) end
+            if current.key=='goal' then return assemble(current,a,b,options,refine) end
             closed[current.key]=true;work=work+1
             if work>512 then
-                if bestGoal then return assemble(bestGoal,a,b,options) end
+                if bestGoal then return assemble(bestGoal,a,b,options,refine) end
                 return nil,'Walking network search reached its limit.'
             end
             if current.p.mapID==b.mapID then

@@ -9,6 +9,7 @@ function A.SetPinTexture(texture,category,kind,size)
     local directory=media..(size and (size<=24 and 'Small\\' or 'Medium\\') or '')
     if type(texture.SetSnapToPixelGrid)=='function' then texture:SetSnapToPixelGrid(true) end
     if type(texture.SetTexelSnappingBias)=='function' then texture:SetTexelSnappingBias(0) end
+    if category=='navigation' and A.RouteStyle and texture:SetTexture(A.RouteStyle.PinTexture(size or 32)) then return end
     if not texture:SetTexture(directory..(name or textures[category] or textures.notes)) then texture:SetTexture('Interface\\Minimap\\Tracking\\Innkeeper') end
 end
 A.pinPool={}
@@ -67,23 +68,32 @@ function MapperlyMapPinMixin:OnAcquired(data)
     -- below active quests and group/player arrows, and survives native relayering.
     local overview=A.IsOverviewMap(data.map)
     self:UseFrameLevelType(data.category=='navigation' and 'PIN_FRAME_LEVEL_WAYPOINT_LOCATION' or overview and 'PIN_FRAME_LEVEL_AREA_POI' or 'PIN_FRAME_LEVEL_GOSSIP')
-    self:SetSize(A.db.iconSize,A.db.iconSize)
+    local destination=data.category=='navigation' and A.RouteStyle
+    local size=destination and math.max(20,A.db.iconSize) or A.db.iconSize
+    self:SetSize(size,size)
     self:SetPosition(data.x,data.y)
     -- At shared entrances move the art and hit boxes only.
-    if data.sharedEntrance and visible('dungeon',overview) and visible('raid',overview) then
+    if destination then
+        local dy=size*A.RouteStyle.pinOffset
+        self.icon:ClearAllPoints()
+        self.icon:SetPoint('TOPLEFT',self,'TOPLEFT',0,dy)
+        self.icon:SetPoint('BOTTOMRIGHT',self,'BOTTOMRIGHT',0,dy)
+        self:SetHitRectInsets(0,0,-dy,dy)
+        self.offsetIcon=true
+    elseif data.sharedEntrance and visible('dungeon',overview) and visible('raid',overview) then
         local dx=(data.category=='raid' and .5 or -.5)*A.db.iconSize
         self.icon:ClearAllPoints()
         self.icon:SetPoint('TOPLEFT',self,'TOPLEFT',dx,0)
         self.icon:SetPoint('BOTTOMRIGHT',self,'BOTTOMRIGHT',dx,0)
         self:SetHitRectInsets(dx,-dx,0,0)
-        self.splitEntrance=true
-    elseif self.splitEntrance then
+        self.offsetIcon=true
+    elseif self.offsetIcon then
         self.icon:ClearAllPoints()
         self.icon:SetAllPoints(self)
         self:SetHitRectInsets(0,0,0,0)
-        self.splitEntrance=nil
+        self.offsetIcon=nil
     end
-    A.SetPinTexture(self.icon,data.category=='notes' and data.icon or data.category,data.kind,A.db.iconSize)
+    A.SetPinTexture(self.icon,data.category=='notes' and data.icon or data.category,data.kind,size)
     if A.map.AddMaskableTexture then A.map:AddMaskableTexture(self.icon) end
 end
 local function tooltip(self)

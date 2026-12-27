@@ -14,7 +14,7 @@ FILES=['Store.lua','Data/Terrain.lua','Data/GroundCorrections.lua','Data/Walking
  'Data/Flights.lua','Data/WalkingPaths.lua','Roads.lua','Data/Water.lua','Water.lua',
  'Data/WalkingPortals.lua','TerrainPortals.lua','Terrain.lua','PathReuse.lua','Structures.lua','WalkingRegions.lua','PlanningJob.lua',
  'TravelBounds.lua','TravelNetwork.lua','Flights.lua','Transports.lua','Trams.lua',
- 'CityNavigation.lua','Journey.lua']
+ 'CityNavigation.lua','Data/CityMesh.lua','WorldMesh.lua','CityMesh.lua','Journey.lua']
 TOWNS=[
  ('Goldshire',1429,42.3,66.6,'Alliance'),('Eastvale',1429,83.7,69.4,'Alliance'),
  ('Sentinel Hill',1436,56,47,'Alliance'),('Darkshire',1431,77,44,'Alliance'),
