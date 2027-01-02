@@ -8,7 +8,7 @@ Mapperly works on its own with standard maps. Install the separate **Mapperly HD
 
 A cleaner world map for **WoW Forever**. Compact and enlarged views, painted location markers, custom notes and coordinate navigation, styled to fit the original game.
 
-**Version: 1.2.23** | **Interface: 16001**
+**Version: 1.2.24** | **Interface: 16001**
 
 [Download the latest release](https://github.com/Red463/Mapperly/releases/latest) | [Report an issue](https://github.com/Red463/Mapperly/issues)
 
@@ -20,13 +20,13 @@ Use `/mapperly npcs` to see the saved count, `/mapperly npcs 352` to see a speci
 
 When you open an NPC interaction outside combat on a supported map, Mapperly records the NPC's position when available. Otherwise it saves your interaction point as an approximation. Each faction uses its own sightings. A nearby sighting can update the closest matching service, quest pickup or turn-in within 200 yards. Roaming NPCs may move again. Flight paths, landing points and quest objective areas stay unchanged. The history holds up to eight locations per NPC and 4,096 total.
 
-Version 1.2.23 adds 3D walking paths across 55 supported local maps, turquoise routes with gold direction markers and a redesigned navigation compass. See the [changelog](CHANGELOG.md) for the full release notes.
+Version 1.2.24 warns when Polestar covers HD map artwork and helps you rejoin a walking route after a detour. See the [changelog](CHANGELOG.md) for the full release notes.
 
 Mapperly shows 84 bundled spirit healer locations on zone maps by default. Use the map toolbar’s **Filters** button to toggle **Spirit healers**. Version 1.2.10 restores the row label and keeps the full filter list visible. See the [changelog](CHANGELOG.md).
 
 ## Installation
 
-1. Download **Mapperly-1.2.23.zip** from the release page.
+1. Download **Mapperly-1.2.24.zip** from the release page.
 2. Extract `Mapperly`, `Mapperly_Mesh_East`, `Mapperly_Mesh_West` and `Mapperly_Mesh_Islands` side by side into your WoW Forever `Interface/AddOns` directory.
 3. Restart WoW so it discovers the new folders. Keep the three Mapperly 3D packs enabled for on-demand loading.
 4. Open the world map with **M**.
@@ -148,7 +148,10 @@ Dungeon, flight and transport metadata is bundled from OpenMap. Recommended zone
 
 The map keeps native pin providers so Questie, Gatherly, RareScanner and other map addons can continue drawing their own markers. Mapperly filters affect its own pins. Other addons that resize or replace the map can conflict. Compatibility depends on the addon mix; please include it with bug reports.
 
-Mapperly warns if EnhanceQoL's mover is enabled for World Map. To prevent position resets, open `/eqol` > Interface > Mover > World, untick **World Map**, then `/reload`. Other mover features can remain enabled. Mapperly reads the active configuration without changing it; the warning appears once per session on map open and waits during combat or other dialogs.
+Mapperly checks for two map conflicts when you open the map. Each warning appears once per session and waits until combat ends and other Mapperly dialogs close. Mapperly leaves both addons' settings unchanged.
+
+- **Polestar** can cover HD artwork with standard textures in unexplored areas. Open `/polestar options` > Map > Rares, travel & zones > Zones and coordinates and set **Unexplored areas** to **Hidden**. You can leave Mapperly’s map reveal enabled. Both Polestar reveal modes trigger the warning unless Lite mode is active.
+- **EnhanceQoL** can reset the map position. Open `/eqol` > Interface > Mover > World, untick **World Map**, then `/reload`. Other mover features can remain enabled.
 
 Scheduled journeys now include **25 directed boat, zeppelin and airship links across 12 services**, with faction-appropriate choices in Navigation settings. Follow the walking route to the land approach, board manually and follow the travel/disembarking instructions. Through sailings keep you aboard at intermediate stops. Travel choices changed aboard take effect after landing. Blue map/minimap lines show native sailing pieces; total times include planning assumptions, not live timetables. See [transport sources and limits](Data/Transports-SOURCES.md).
 

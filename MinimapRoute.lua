@@ -106,7 +106,7 @@ function R.Update()
         end
     end
     local progress=A.RouteProgress
-    local active,fraction=progress.Split(plan,hbd,px,py,instance)
+    local active,fraction,_,live=progress.Split(plan,hbd,px,py,instance)
     local current=active or progress.Segment(plan)
     local c,s=math.cos(facing),math.sin(facing)
     local rx,ry=width*.47,height*.47
@@ -116,6 +116,7 @@ function R.Update()
         local wx,wy,wi=progress.World(point,hbd,worldByPoint)
         local x2,y2
         if wi==instance then x2,y2=project(wx,wy,px,py,radius,width,height,c,s) end
+        if live and j==active+1 then x1,y1,split=0,0,true end
         -- Skip styling and clipping when both ends lie beyond the same edge.
         -- Opposite offscreen ends can still cross the visible minimap.
         if x1 and x2 and not point.breakBefore and not (

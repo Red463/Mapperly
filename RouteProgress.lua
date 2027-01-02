@@ -52,6 +52,10 @@ function P.Split(plan, hbd, px, py, instance)
     if leg and leg.kind == 'transport' then return end
     if A.RouteRecovery and A.RouteRecovery.IsOffRoute() then return end
     if A.Flights and (A.Flights.worldReady == false or A.Flights.OnTaxi() == true) then return end
+    -- A validated detour replaces only the active stroke. The installed
+    -- points still own the completed trail and the remaining walking legs.
+    local live = A.RouteRecovery and A.RouteRecovery.Connector and A.RouteRecovery.Connector(plan)
+    if live then return index, 0, 0, live end
 
     if not hbd then
         hbd = LibStub and LibStub('HereBeDragons-2.0', true)

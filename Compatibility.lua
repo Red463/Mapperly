@@ -17,25 +17,59 @@ function C.Detect()
     local ok,entry=pcall(get,'WorldMapFrame')
     return ok and type(entry)=='table' and entry.defaultEnabled~=false or false
 end
+local function polestarReveal()
+    -- Polestar resolves profile and layout defaults even when no value is saved.
+    local addon=tableValue(_G.Polestar)
+    if not addon or type(addon.Get)~='function' then return false end
+    if addon.LiteMode then
+        local ok,lite=pcall(addon.LiteMode)
+        if not ok or lite then return false end
+    end
+    local ok,mode=pcall(addon.Get,'maps.reveal')
+    return ok and (mode=='on' or mode=='tint')
+end
+local warnings={
+    {
+        detect=C.Detect,name='MapperlyCompatibilityWindow',
+        title='Map position conflict',subtitle='EnhanceQoL World Map mover',
+        body="EnhanceQoL's World Map mover is enabled. Both addons manage the same window, which can make Mapperly snap back or reset after changing settings.\n\nIn /eqol: Interface > Mover > World, untick World Map, then /reload.",
+        hint='Other EnhanceQoL mover features can stay enabled.',
+    },
+    {
+        detect=polestarReveal,name='MapperlyPolestarWarning',
+        title='Map reveal conflict',subtitle='Polestar unexplored areas',
+        body="Polestar draws standard artwork over unexplored areas. This can cover Mapperly's HD maps and leave only the edges looking sharp.\n\nOpen /polestar options and go to Map > Rares, travel & zones > Zones and coordinates. Set Unexplored areas to Hidden.",
+        hint="You can keep Mapperly's map reveal and other Polestar features enabled.",
+    },
+}
+local function createWarning(warning)
+    local U=A.Dialogs
+    local f=U.Window(warning.name,warning.title,warning.subtitle,540,350)
+    f.body=U.Label(f,warning.body,28,110,'GameFontHighlightSmall')
+    f.body:SetSize(484,136);f.body:SetWordWrap(true);f.body:SetJustifyH('LEFT')
+    local hint=U.Label(f,warning.hint,28,260,'GameFontDisableSmall');hint:SetWidth(484)
+    f.done=U.Action(f,'Got it',400,300,112,function()f:Hide()end)
+    f.detect=warning.detect
+    return f
+end
 function C.Check()
-    local active=C.Detect()
-    if not active then
-        if C.frame then C.frame:Hide() end
+    if not C.ready or not A.db then return false end
+    if C.frame and C.frame:IsShown() then
+        if not C.frame.detect() then C.frame:Hide() end
         return false
     end
-    if not C.ready or C.warned or not A.db or not A.map or not A.map:IsShown() then return false end
+    if not A.map or not A.map:IsShown() then return false end
     if InCombatLockdown and InCombatLockdown() then return false end
     if A.Announcements and A.Announcements.IsBusy() then return false end
-    local U=A.Dialogs;local f=C.frame
-    if not f then
-        f=U.Window('MapperlyCompatibilityWindow','Map position conflict','EnhanceQoL World Map mover',540,350);C.frame=f
-        f.body=U.Label(f,"EnhanceQoL's World Map mover is enabled. Both addons manage the same window, which can make Mapperly snap back or reset after changing settings.\n\nIn /eqol: Interface > Mover > World, untick World Map, then /reload.",28,110,'GameFontHighlightSmall')
-        f.body:SetSize(484,136);f.body:SetWordWrap(true);f.body:SetJustifyH('LEFT')
-        local hint=U.Label(f,'Other EnhanceQoL mover features can stay enabled.',28,260,'GameFontDisableSmall');hint:SetWidth(484)
-        f.done=U.Action(f,'Got it',400,300,112,function()f:Hide()end)
+    for _,warning in ipairs(warnings) do
+        if not warning.shown and warning.detect() then
+            warning.frame=warning.frame or createWarning(warning)
+            C.frame=warning.frame
+            A.Dialogs.Show(C.frame)
+            warning.shown=C.frame:IsShown()
+            return warning.shown
+        end
     end
-    U.Show(f)
-    if f:IsShown() then C.warned=true;return true end
     return false
 end
 local events=CreateFrame('Frame',nil,UIParent);C.events=events

@@ -143,7 +143,7 @@ function V.Refresh(progressOnly)
     end
     local plan=V.DisplayPlan()
     V.progressKey=style and style.Key(plan)
-    V.progressIndex,V.progressFraction,V.progressPixels=nil,nil,0
+    V.progressIndex,V.progressFraction,V.progressPixels,V.livePoint=nil,nil,0,nil
     if A.BoatLinks and progressOnly~=true then A.BoatLinks.Update() end
     if not plan or not A.map or not A.map:IsShown() or not A.db.showJourneyRoute then return end
     if #plan.points>2049 then return end -- Never replace omitted bends with unsafe shortcuts.
@@ -188,10 +188,14 @@ function V.Refresh(progressOnly)
             end
         end
     end
-    if A.RouteProgress then V.progressIndex,V.progressFraction=A.RouteProgress.Split(plan) end
+    if A.RouteProgress then
+        local index,fraction,_,live=A.RouteProgress.Split(plan)
+        V.progressIndex,V.progressFraction,V.livePoint=index,fraction,live
+    end
     local split=true
     for i=1,#plan.points-1+(plan.finalPin and 1 or 0) do
         local a,b=plan.points[i],plan.points[i+1] or plan.finalPin
+        if V.livePoint and i==V.progressIndex then a=V.livePoint;split=true end
         if not b.breakBefore and not schematic[i] then
             local ax,ay=V.Project(a,map);local bx,by=V.Project(b,map)
             if ax and bx then
@@ -246,7 +250,16 @@ progressDriver:SetScript('OnUpdate',function(_,dt)
         local displayed=V.window and V.window:IsShown() and V.plan or A.Journey.active
         if V.progressKey~=A.RouteStyle.Key(displayed) then V.Refresh(true);return end
         if displayed==A.Journey.active and A.RouteProgress and #displayed.points<=2049 then
-            local index,fraction,length=A.RouteProgress.Split(displayed)
+            local index,fraction,length,live=A.RouteProgress.Split(displayed)
+            if live or V.livePoint then
+                if live==V.livePoint then return end
+                if live and V.livePoint then
+                    local canvas,map=A.map:GetCanvas(),A.map:GetMapID()
+                    local x,y=V.Project(live,map);local u,v=V.Project(V.livePoint,map)
+                    if x and u and ((x-u)*canvas:GetWidth())^2+((y-v)*canvas:GetHeight())^2<9 then return end
+                end
+                V.Refresh(true);return
+            end
             local delta=math.abs((fraction or 0)-(V.progressFraction or 0))
             if index~=V.progressIndex or index and delta>0 and (fraction==1 or fraction==0 or delta*length>=4 and delta*V.progressPixels>=3) then V.Refresh(true) end
         end

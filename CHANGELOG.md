@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.24 - 2027-01-02
+
+- Mapperly warns once per session when Polestar's map reveal can cover HD artwork. To keep HD maps visible, open /polestar options and set Unexplored areas to Hidden.
+- After a detour on foot, the world map, minimap and navigation arrow can guide you to a reachable turn ahead on your route.
+- Mapperly checks nearby turns as you move, so short detours can avoid a full route calculation.
+
 ## 1.2.23 - 2026-12-27
 
 - Smart routing now uses 3D walking paths across 55 supported local maps, including all six capitals. Routes can follow streets, stairs, bridges and doorways.

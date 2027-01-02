@@ -164,10 +164,24 @@ function M.FloorHint(plan,index,p)
     local t=max(0,min(1,(dx*x+dy*y)/max(.000001,dx*dx+dy*dy)))
     return a.z+t*(b.z-a.z)
 end
+-- Steering and recovery trace several lines from the same player position.
+-- Reuse just that floor lookup. Every destination still needs its own trace.
+local origin={}
+local function startSurface(mesh,a,nearZ)
+    if a.poly then return surface(mesh,a,nearZ) end
+    if origin.mesh==mesh and origin.x==a.x and origin.y==a.y and origin.z==a.z and origin.hint==nearZ then
+        return origin.point
+    end
+    local s=locate(mesh,a,nearZ)
+    if s then
+        origin.mesh,origin.x,origin.y,origin.z,origin.hint,origin.point=mesh,a.x,a.y,a.z,nearZ,s
+    end
+    return s
+end
 function M.Segment(a,b,nearZ)
     local mesh=getMesh(a.mapID)
     if not mesh or b.mapID~=a.mapID then return false end
-    local s=surface(mesh,a,nearZ)
+    local s=startSurface(mesh,a,nearZ)
     local t=s and (a==b and s or surface(mesh,b,s.z))
     return t and clear(mesh,s,t) or false
 end
